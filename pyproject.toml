@@ -31,6 +31,9 @@ dependencies = [
     "websockets>=12.0",
 ]
 
+[project.scripts]
+ptcg = "ptcgbench.harbor.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["ptcgbench*"]
