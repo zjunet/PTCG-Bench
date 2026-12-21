@@ -9,6 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
+    procps \
     tmux \
     asciinema \
     && rm -rf /var/lib/apt/lists/*
@@ -16,6 +17,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN useradd -m -s /bin/bash agent \
     && mkdir -p /app \
     && chown -R agent:agent /app
+
+# Pre-install Claude Code native CLI for `agent` so Harbor skips slow runtime apt/npm setup.
+RUN su - agent -c 'curl -fsSL https://downloads.claude.ai/claude-code-releases/bootstrap.sh | bash && echo "export PATH=\"\$HOME/.local/bin:\$PATH\"" >> ~/.bashrc && ~/.local/bin/claude --version'
 
 COPY ptcgbench/harbor/cli.py /usr/local/bin/ptcg
 RUN sed -i '1i #!/usr/bin/env python3' /usr/local/bin/ptcg \

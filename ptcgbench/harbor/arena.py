@@ -134,16 +134,16 @@ Win a head-to-head Pokemon Trading Card Game (PTCG) match playing as **{side.nam
 
 ## How to Interact with the Match
 
-A neutral PTCG Arena referee is hosting this live two-player match. Interact using either the **`ptcg` CLI** or the **`ptcg` MCP server** (if connected to your agent harness).
+A neutral PTCG Arena referee is hosting this live two-player match.
 
-- `ptcg state` — Get the current board state, your hand, recent opponent actions, and numbered `Available Actions`. If it is currently your opponent's turn, this command automatically waits until it is your turn (or `=== GAME OVER ===`).
-- `ptcg act <action_id>` — Execute action `<action_id>` (zero-based integer from `Available Actions`). When your turn ends, the command automatically waits for your opponent's turn and then prints your next decision state (or `=== GAME OVER ===`).
-- `ptcg card <card_id>` — Look up full card text, attacks, abilities, weakness, and retreat cost (e.g. `ptcg card OBF-125`).
-- `ptcg discard [me|opponent]` — Inspect your or your opponent's discard pile.
-- `ptcg history --last 20` — Review recent game actions.
-- `ptcg status` — Check compact game progress, prizes, and remaining clock.
-
-Equivalent MCP tools: `ptcg_get_state()`, `ptcg_act(action_id)`, `ptcg_query_card(card_id)`, `ptcg_query_discard(player)`, `ptcg_get_history(last_n)`.
+- **If the `ptcg` MCP server tools are available in your tool list, prefer them directly** (`ptcg_get_state`, `ptcg_act`, `ptcg_query_card`, `ptcg_query_discard`, `ptcg_get_history`). Each `ptcg_get_state()` / `ptcg_act(action_id)` call automatically waits for your opponent's turn and returns your next decision state (or `=== GAME OVER ===`).
+- **Otherwise, use the `ptcg` CLI via bash**:
+  - `ptcg state` — Get the current board state, your hand, recent opponent actions, and numbered `Available Actions` (automatically waits if it is your opponent's turn).
+  - `ptcg act <action_id>` — Execute action `<action_id>` (zero-based integer from `Available Actions`) and wait for your next turn (or `=== GAME OVER ===`).
+  - `ptcg card <card_id>` — Look up full card text, attacks, abilities, weakness, and retreat cost (e.g. `ptcg card OBF-125`).
+  - `ptcg discard [me|opponent]` — Inspect your or your opponent's discard pile.
+  - `ptcg history --last 20` — Review recent game actions.
+  - `ptcg status` — Check compact game progress, prizes, and remaining clock.
 
 ## Core Pokemon TCG Rules & Strategy Tips
 1. **Win Conditions**: Take all 6 Prize cards, Knock Out all opponent Pokemon in play, or deck out the opponent.
@@ -209,6 +209,9 @@ storage_mb = 2048
 PTCG_REFEREE_URL = "{match_url}"
 PTCG_TOKEN = "{seat_token}"
 PTCG_WAIT_TIMEOUT = "{int(wait_timeout_sec)}"
+MCP_TOOL_TIMEOUT = "300000"
+BASH_DEFAULT_TIMEOUT_MS = "300000"
+BASH_MAX_TIMEOUT_MS = "300000"
 
 [environment.healthcheck]
 command = "curl -sf --noproxy '*' {health_url}"
@@ -399,6 +402,7 @@ async def run_match(
         max_steps=max_steps,
         move_timeout_sec=move_timeout_sec,
         player_clock_sec=player_clock_sec,
+        connect_timeout_sec=300.0,
         outcome_path=match_dir / "outcome.json",
         action_log_path=match_dir / "action_log.jsonl",
     )
