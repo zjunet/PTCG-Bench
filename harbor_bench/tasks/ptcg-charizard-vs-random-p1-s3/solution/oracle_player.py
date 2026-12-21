@@ -22,15 +22,25 @@ _STRONG_ATTACKERS = {"Charizard ex", "Radiant Charizard", "Pidgeot ex"}
 _PIVOT_POKEMON = {"Cleffa", "Manaphy", "Pidgey", "Bidoof", "Jirachi", "Rotom V", "Lumineon V"}
 
 
-def _req(method: str, path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+def _req_once(method: str, path: str, payload: dict[str, Any] | None = None) -> tuple[int, dict[str, Any]]:
     url = os.environ.get("PTCG_REFEREE_URL", DEFAULT_BASE_URL).rstrip("/") + path
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     headers = {"Accept": "application/json"}
     if data is not None:
         headers["Content-Type"] = "application/json"
+    token = os.environ.get("PTCG_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with _OPENER.open(req, timeout=30.0) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    with _OPENER.open(req, timeout=45.0) as resp:
+        return getattr(resp, "status", 200), json.loads(resp.read().decode("utf-8"))
+
+
+def _req(method: str, path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    status, data = _req_once(method, path, payload)
+    while status == 202 or data.get("status") == "waiting":
+        status, data = _req_once("GET", "/api/state")
+    return data
 
 
 def _has_bench_attacker(payload: dict[str, Any]) -> bool:

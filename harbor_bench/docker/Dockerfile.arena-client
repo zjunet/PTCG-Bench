@@ -1,0 +1,25 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Lightweight client-only image for Two-Seat Harbor Arena battles.
+# Contains ZERO ptcg-engine source code or game state; communicates strictly
+# with the host Arena Referee Server over HTTP/MCP using a per-seat token.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    tmux \
+    asciinema \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -s /bin/bash agent \
+    && mkdir -p /app \
+    && chown -R agent:agent /app
+
+COPY ptcgbench/harbor/cli.py /usr/local/bin/ptcg
+RUN sed -i '1i #!/usr/bin/env python3' /usr/local/bin/ptcg \
+    && chmod 0755 /usr/local/bin/ptcg
+
+WORKDIR /app
+CMD ["sh", "-c", "sleep infinity"]

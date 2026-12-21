@@ -1,7 +1,9 @@
-"""Ultra-lightweight stdlib-only CLI client for the PTCG Harbor Referee Server.
+"""Ultra-lightweight stdlib-only CLI client for PTCG Harbor Referee & Arena Servers.
 
 Uses only the Python standard library so every invocation starts in ~30ms
-and has zero dependency on ptcg-engine internals.
+and has zero dependency on ptcg-engine internals. Supports both single-agent
+local referee mode and two-seat Arena mode (Bearer token + transparent
+long-polling on HTTP 202 waiting responses).
 """
 
 from __future__ import annotations
@@ -10,6 +12,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -22,23 +25,36 @@ def _base_url() -> str:
     return os.environ.get("PTCG_REFEREE_URL", DEFAULT_BASE_URL).rstrip("/")
 
 
-def _request(
+def _auth_token() -> str | None:
+    token = os.environ.get("PTCG_TOKEN", "").strip()
+    return token or None
+
+
+def _max_wait_sec() -> float:
+    return float(os.environ.get("PTCG_WAIT_TIMEOUT", "600"))
+
+
+def _request_once(
     method: str,
     path: str,
     payload: dict[str, Any] | None = None,
-    timeout: float = 30.0,
-) -> dict[str, Any]:
+    timeout: float = 45.0,
+) -> tuple[int, dict[str, Any]]:
     url = f"{_base_url()}{path}"
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     headers = {"Accept": "application/json"}
     if data is not None:
         headers["Content-Type"] = "application/json"
+    token = _auth_token()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    # Bypass host/container proxies for localhost referee calls.
+    # Bypass host/container proxies for direct localhost / host.docker.internal referee calls.
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     try:
         with opener.open(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            status = getattr(resp, "status", 200)
+            return status, json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
         print(f"Referee HTTP error ({exc.code}): {body}", file=sys.stderr)
@@ -46,6 +62,23 @@ def _request(
     except urllib.error.URLError as exc:
         print(f"Cannot reach PTCG referee at {url}: {exc.reason}", file=sys.stderr)
         sys.exit(1)
+
+
+def _request_with_long_poll(
+    method: str,
+    path: str,
+    payload: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Execute request and transparently retry GET /api/state while referee returns 202 waiting."""
+    deadline = time.monotonic() + _max_wait_sec()
+    status, data = _request_once(method, path, payload=payload)
+    while status == 202 or data.get("status") == "waiting":
+        if time.monotonic() >= deadline:
+            print("Timed out waiting for opponent turn.", file=sys.stderr)
+            sys.exit(1)
+        # Never re-POST /api/act; poll /api/state until it is our turn or game over.
+        status, data = _request_once("GET", "/api/state")
+    return data
 
 
 def _emit(data: dict[str, Any], *, as_json: bool, text_key: str = "rendered") -> int:
@@ -59,7 +92,7 @@ def _emit(data: dict[str, Any], *, as_json: bool, text_key: str = "rendered") ->
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ptcg",
-        description="Interact with the local PTCG Harbor referee (indexed mode).",
+        description="Interact with the PTCG Harbor referee / arena server (indexed mode).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -100,28 +133,28 @@ def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
 
     if args.command == "state":
-        data = _request("GET", "/api/state")
+        data = _request_with_long_poll("GET", "/api/state")
         sys.exit(_emit(data, as_json=args.json, text_key="rendered"))
 
     if args.command == "act":
-        data = _request("POST", "/api/act", {"action_id": args.action_id})
+        data = _request_with_long_poll("POST", "/api/act", {"action_id": args.action_id})
         sys.exit(_emit(data, as_json=args.json, text_key="rendered"))
 
     if args.command == "card":
         encoded = urllib.parse.quote(args.card_id, safe="")
-        data = _request("GET", f"/api/card/{encoded}")
+        _, data = _request_once("GET", f"/api/card/{encoded}")
         sys.exit(_emit(data, as_json=args.json, text_key="text"))
 
     if args.command == "discard":
-        data = _request("GET", f"/api/discard/{args.player}")
+        _, data = _request_once("GET", f"/api/discard/{args.player}")
         sys.exit(_emit(data, as_json=args.json, text_key="text"))
 
     if args.command == "history":
-        data = _request("GET", f"/api/history?last_n={args.last}")
+        _, data = _request_once("GET", f"/api/history?last_n={args.last}")
         sys.exit(_emit(data, as_json=args.json, text_key="text"))
 
     if args.command == "status":
-        data = _request("GET", "/api/status")
+        _, data = _request_once("GET", "/api/status")
         if args.json:
             print(json.dumps(data, ensure_ascii=False, indent=2))
         else:
