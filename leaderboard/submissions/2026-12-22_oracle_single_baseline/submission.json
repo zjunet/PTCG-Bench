@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "submission_id": "2026-12-22_oracle_single_baseline",
+  "submitted_at": "2026-12-22T05:55:30.830494+00:00",
+  "submitter": "ptcg-bench",
+  "mode": "single_agent",
+  "agent_label": "oracle",
+  "trajectory_url": null,
+  "notes": "Official Harbor Oracle baseline verification across 5 single-agent tasks.",
+  "matches": [
+    {
+      "match_id": "ptcg-charizard-vs-heuristic-p2-s__PFBnrAo",
+      "opponent": "baseline:charizard_heuristic",
+      "deck1": "charizard_ex",
+      "deck2": "charizard_ex",
+      "agent_side": "player2",
+      "seed": 5,
+      "result": "win",
+      "validity": "valid"
+    },
+    {
+      "match_id": "ptcg-charizard-vs-random-p1-s1__WhbMZF9",
+      "opponent": "baseline:random",
+      "deck1": "charizard_ex",
+      "deck2": "charizard_ex",
+      "agent_side": "player1",
+      "seed": 1,
+      "result": "win",
+      "validity": "valid"
+    },
+    {
+      "match_id": "ptcg-charizard-vs-random-p1-s9__MvQx5Wt",
+      "opponent": "baseline:random",
+      "deck1": "charizard_ex",
+      "deck2": "charizard_ex",
+      "agent_side": "player1",
+      "seed": 9,
+      "result": "win",
+      "validity": "valid"
+    },
+    {
+      "match_id": "ptcg-charizard-vs-random-p2-s5__sfZSFKc",
+      "opponent": "baseline:random",
+      "deck1": "charizard_ex",
+      "deck2": "charizard_ex",
+      "agent_side": "player2",
+      "seed": 5,
+      "result": "win",
+      "validity": "valid"
+    },
+    {
+      "match_id": "ptcg-charizard-vs-random-p2-s6__zM3foB2",
+      "opponent": "baseline:random",
+      "deck1": "charizard_ex",
+      "deck2": "charizard_ex",
+      "agent_side": "player2",
+      "seed": 6,
+      "result": "win",
+      "validity": "valid"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{"ts": 1797912100.868, "event": "opponent_action", "turn": 0, "step": 1, "action": "Player1 chose card: [Pidgey (MEW-016)]"}
+{"ts": 1797912101.673, "event": "agent_action", "turn": 0, "step": 2, "action_id": 1, "action": "Player2 chose card: [Radiant Charizard (CRZ-020)]"}
+{"ts": 1797912101.675, "event": "agent_action", "turn": 0, "step": 3, "action_id": 1, "action": "Player2 played item [Buddy-Buddy Poffin]"}
+{"ts": 1797912101.676, "event": "agent_action", "turn": 0, "step": 4, "action_id": 31, "action": "Player2 chose cards: [Pidgey (MEW-016)], [Charmander (PAF-007)]"}
+{"ts": 1797912101.677, "event": "agent_action", "turn": 0, "step": 5, "action_id": 4, "action": "Player2 played [Charmander] to the Bench"}
+{"ts": 1797912101.678, "event": "agent_action", "turn": 0, "step": 6, "action_id": 0, "action": "Player2 attached [Mist Energy] to [Radiant Charizard (Active, HP=160/160)]"}
+{"ts": 1797912101.68, "event": "agent_action", "turn": 0, "step": 7, "action_id": 0, "action": "Player2 played item [Ultra Ball]"}
+{"ts": 1797912101.68, "event": "auto_action", "turn": 0, "step": 8, "action": "[only legal action] Player2 chose cards: [Counter Catcher (PAR-160)], [Boss's Orders (PAL-265)]"}
+{"ts": 1797912101.682, "event": "agent_action", "turn": 0, "step": 9, "action_id": 1, "action": "Player2 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797912101.682, "event": "auto_action", "turn": 1, "step": 10, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.682, "event": "opponent_action", "turn": 1, "step": 11, "action": "Player1 attached tool [Defiance Band] to [Pidgey (Active, HP=50/50)]"}
+{"ts": 1797912101.682, "event": "opponent_action", "turn": 1, "step": 12, "action": "Player1 played item [Ultra Ball]"}
+{"ts": 1797912101.682, "event": "opponent_action", "turn": 1, "step": 13, "action": "Player1 chose cards: [Counter Catcher (PAR-160)], [Ultra Ball (PAF-091)]"}
+{"ts": 1797912101.682, "event": "opponent_action", "turn": 1, "step": 14, "action": "Player1 chose card: [Lumineon V (BRS-040)]"}
+{"ts": 1797912101.682, "event": "opponent_action", "turn": 1, "step": 15, "action": "Player1 attached [Fire Energy] to [Pidgey (Active, HP=50/50)]"}
+{"ts": 1797912101.682, "event": "opponent_action", "turn": 1, "step": 16, "action": "Player1 played [Pidgey] to the Bench"}
+{"ts": 1797912101.682, "event": "opponent_action", "turn": 1, "step": 17, "action": "Player1 retreated [Pidgey (Active, retreat cost=1)]"}
+{"ts": 1797912101.683, "event": "opponent_action", "turn": 1, "step": 18, "action": "Player1 chose card: [Pidgey (Bench #1, HP=50/50)]"}
+{"ts": 1797912101.683, "event": "opponent_action", "turn": 1, "step": 19, "action": "Player1 chose card: [Fire Energy (SVE-002)]"}
+{"ts": 1797912101.683, "event": "opponent_action", "turn": 2, "step": 20, "action": "Player1 passed the turn"}
+{"ts": 1797912101.684, "event": "agent_action", "turn": 2, "step": 21, "action_id": 0, "action": "Player2 attached [Fire Energy] to [Radiant Charizard (Active, HP=160/160, Energy=[COLORLESS])]"}
+{"ts": 1797912101.684, "event": "auto_action", "turn": 3, "step": 22, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.684, "event": "opponent_action", "turn": 4, "step": 23, "action": "Player1 passed the turn"}
+{"ts": 1797912101.685, "event": "agent_action", "turn": 4, "step": 24, "action_id": 0, "action": "Player2 played supporter [Arven]"}
+{"ts": 1797912101.687, "event": "agent_action", "turn": 4, "step": 25, "action_id": 5, "action": "Player2 chose card: [Rare Candy (PAF-089)]"}
+{"ts": 1797912101.688, "event": "agent_action", "turn": 4, "step": 26, "action_id": 1, "action": "Player2 chose card: [Defiance Band (SVI-169)]"}
+{"ts": 1797912101.689, "event": "agent_action", "turn": 4, "step": 27, "action_id": 0, "action": "Player2 played item [Rare Candy]"}
+{"ts": 1797912101.689, "event": "auto_action", "turn": 4, "step": 28, "action": "[only legal action] Player2 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797912101.69, "event": "agent_action", "turn": 4, "step": 29, "action_id": 0, "action": "Player2 chose card: [Charmander (Bench #2, HP=70/70)]"}
+{"ts": 1797912101.692, "event": "agent_action", "turn": 4, "step": 30, "action_id": 16, "action": "Player2 chose cards: [Fire Energy (SVE-002)], [Fire Energy (SVE-002)], [Fire Energy (SVE-002)]"}
+{"ts": 1797912101.693, "event": "agent_action", "turn": 4, "step": 31, "action_id": 2, "action": "Player2 chose card: [Charizard ex (Bench #2, HP=330/330)]"}
+{"ts": 1797912101.695, "event": "agent_action", "turn": 4, "step": 32, "action_id": 2, "action": "Player2 chose card: [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE])]"}
+{"ts": 1797912101.696, "event": "agent_action", "turn": 4, "step": 33, "action_id": 2, "action": "Player2 chose card: [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE, FIRE])]"}
+{"ts": 1797912101.699, "event": "agent_action", "turn": 4, "step": 34, "action_id": 2, "action": "Player2 attached tool [Defiance Band] to [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE, FIRE, FIRE])]"}
+{"ts": 1797912101.699, "event": "auto_action", "turn": 5, "step": 35, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.699, "event": "opponent_action", "turn": 5, "step": 36, "action": "Player1 played [Jirachi] to the Bench"}
+{"ts": 1797912101.699, "event": "opponent_action", "turn": 6, "step": 37, "action": "Player1 passed the turn"}
+{"ts": 1797912101.699, "event": "auto_action", "turn": 7, "step": 38, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.699, "event": "opponent_action", "turn": 7, "step": 39, "action": "Player1 played supporter [Arven]"}
+{"ts": 1797912101.699, "event": "opponent_action", "turn": 7, "step": 40, "action": "Player1 chose card: [Counter Catcher (PAR-160)]"}
+{"ts": 1797912101.699, "event": "opponent_action", "turn": 7, "step": 41, "action": "Player1 chose no cards (select 0)"}
+{"ts": 1797912101.699, "event": "opponent_action", "turn": 7, "step": 42, "action": "Player1 played [Lumineon V] to the Bench"}
+{"ts": 1797912101.699, "event": "opponent_action", "turn": 7, "step": 43, "action": "Player1 chose card: [Boss's Orders (PAL-265)]"}
+{"ts": 1797912101.699, "event": "opponent_action", "turn": 8, "step": 44, "action": "Player1 passed the turn"}
+{"ts": 1797912101.701, "event": "agent_action", "turn": 8, "step": 45, "action_id": 1, "action": "Player2 played [Lumineon V] to the Bench"}
+{"ts": 1797912101.702, "event": "agent_action", "turn": 8, "step": 46, "action_id": 2, "action": "Player2 chose card: [Arven (OBF-186)]"}
+{"ts": 1797912101.703, "event": "agent_action", "turn": 8, "step": 47, "action_id": 1, "action": "Player2 played supporter [Arven]"}
+{"ts": 1797912101.704, "event": "agent_action", "turn": 8, "step": 48, "action_id": 11, "action": "Player2 chose card: [Rare Candy (PAF-089)]"}
+{"ts": 1797912101.706, "event": "agent_action", "turn": 8, "step": 49, "action_id": 1, "action": "Player2 chose card: [Forest Seal Stone (SIT-156)]"}
+{"ts": 1797912101.708, "event": "agent_action", "turn": 8, "step": 50, "action_id": 1, "action": "Player2 attached tool [Forest Seal Stone] to [Radiant Charizard (Active, HP=160/160, Energy=[FIRE, COLORLESS])]"}
+{"ts": 1797912101.71, "event": "agent_action", "turn": 8, "step": 51, "action_id": 0, "action": "Player2 played item [Lost Vacuum]"}
+{"ts": 1797912101.711, "event": "auto_action", "turn": 8, "step": 52, "action": "[only legal action] Player2 chose card: [Rare Candy (PAF-089)]"}
+{"ts": 1797912101.716, "event": "agent_action", "turn": 8, "step": 53, "action_id": 0, "action": "Player2 chose card: [Radiant Charizard (Active, HP=160/160, Energy=[FIRE, COLORLESS])]"}
+{"ts": 1797912101.717, "event": "auto_action", "turn": 9, "step": 54, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.717, "event": "opponent_action", "turn": 10, "step": 55, "action": "Player1 passed the turn"}
+{"ts": 1797912101.723, "event": "agent_action", "turn": 10, "step": 56, "action_id": 0, "action": "Player2 played item [Buddy-Buddy Poffin]"}
+{"ts": 1797912101.732, "event": "agent_action", "turn": 10, "step": 57, "action_id": 1, "action": "Player2 chose card: [Charmander (PAF-007)]"}
+{"ts": 1797912101.732, "event": "auto_action", "turn": 11, "step": 58, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.733, "event": "opponent_action", "turn": 11, "step": 59, "action": "Player1 attached [Fire Energy] to [Pidgey (Bench #1, HP=50/50)]"}
+{"ts": 1797912101.733, "event": "opponent_action", "turn": 12, "step": 60, "action": "Player1 passed the turn"}
+{"ts": 1797912101.733, "event": "auto_action", "turn": 13, "step": 61, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.733, "event": "opponent_action", "turn": 13, "step": 62, "action": "Player1 played [Charmander] to the Bench"}
+{"ts": 1797912101.733, "event": "opponent_action", "turn": 14, "step": 63, "action": "Player1 passed the turn"}
+{"ts": 1797912101.733, "event": "auto_action", "turn": 15, "step": 64, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.734, "event": "opponent_action", "turn": 16, "step": 65, "action": "Player1 passed the turn"}
+{"ts": 1797912101.734, "event": "auto_action", "turn": 17, "step": 66, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.734, "event": "opponent_action", "turn": 18, "step": 67, "action": "Player1 passed the turn"}
+{"ts": 1797912101.742, "event": "agent_action", "turn": 18, "step": 68, "action_id": 0, "action": "Player2 played supporter [Iono]"}
+{"ts": 1797912101.746, "event": "agent_action", "turn": 18, "step": 69, "action_id": 3, "action": "Player2 attached [Fire Energy] to [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE, FIRE, FIRE])]"}
+{"ts": 1797912101.749, "event": "agent_action", "turn": 18, "step": 70, "action_id": 0, "action": "Player2 played item [Ultra Ball]"}
+{"ts": 1797912101.752, "event": "agent_action", "turn": 18, "step": 71, "action_id": 3, "action": "Player2 chose cards: [Pidgey (MEW-016)], [Boss's Orders (PAL-265)]"}
+{"ts": 1797912101.754, "event": "agent_action", "turn": 18, "step": 72, "action_id": 4, "action": "Player2 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797912101.754, "event": "auto_action", "turn": 19, "step": 73, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.754, "event": "opponent_action", "turn": 19, "step": 74, "action": "Player1 attached [Fire Energy] to [Pidgey (Bench #1, HP=50/50, Energy=[FIRE])]"}
+{"ts": 1797912101.754, "event": "opponent_action", "turn": 20, "step": 75, "action": "Player1 passed the turn"}
+{"ts": 1797912101.756, "event": "agent_action", "turn": 20, "step": 76, "action_id": 0, "action": "Player2 played item [Ultra Ball]"}
+{"ts": 1797912101.757, "event": "agent_action", "turn": 20, "step": 77, "action_id": 0, "action": "Player2 chose cards: [Pidgeot ex (OBF-164)], [Pidgeot ex (OBF-164)]"}
+{"ts": 1797912101.759, "event": "agent_action", "turn": 20, "step": 78, "action_id": 2, "action": "Player2 chose card: [Charmander (PAF-007)]"}
+{"ts": 1797912101.759, "event": "auto_action", "turn": 21, "step": 79, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.759, "event": "opponent_action", "turn": 21, "step": 80, "action": "Player1 attached [Fire Energy] to [Pidgey (Active, HP=50/50)]"}
+{"ts": 1797912101.759, "event": "opponent_action", "turn": 21, "step": 81, "action": "Player1 retreated [Pidgey (Active, retreat cost=1)]"}
+{"ts": 1797912101.759, "event": "opponent_action", "turn": 21, "step": 82, "action": "Player1 chose card: [Lumineon V (Bench #3, HP=170/170)]"}
+{"ts": 1797912101.759, "event": "opponent_action", "turn": 21, "step": 83, "action": "Player1 chose card: [Fire Energy (SVE-002)]"}
+{"ts": 1797912101.759, "event": "opponent_action", "turn": 21, "step": 84, "action": "Player1 played supporter [Professor Turo's Scenario]"}
+{"ts": 1797912101.759, "event": "opponent_action", "turn": 21, "step": 85, "action": "Player1 chose card: [Pidgey (Bench #3, HP=50/50)]"}
+{"ts": 1797912101.759, "event": "opponent_action", "turn": 22, "step": 86, "action": "Player1 passed the turn"}
+{"ts": 1797912101.759, "event": "auto_action", "turn": 23, "step": 87, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.759, "event": "opponent_action", "turn": 23, "step": 88, "action": "Player1 attached [Fire Energy] to [Lumineon V (Active, HP=170/170)]"}
+{"ts": 1797912101.76, "event": "opponent_action", "turn": 23, "step": 89, "action": "Player1 played [Pidgey] to the Bench"}
+{"ts": 1797912101.76, "event": "opponent_action", "turn": 24, "step": 90, "action": "Player1 passed the turn"}
+{"ts": 1797912101.76, "event": "auto_action", "turn": 25, "step": 91, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.76, "event": "opponent_action", "turn": 25, "step": 92, "action": "Player1 played item [Buddy-Buddy Poffin]"}
+{"ts": 1797912101.76, "event": "opponent_action", "turn": 25, "step": 93, "action": "Player1 chose card: [Cleffa (OBF-080)]"}
+{"ts": 1797912101.76, "event": "opponent_action", "turn": 25, "step": 94, "action": "Player1 retreated [Lumineon V (Active, retreat cost=1)]"}
+{"ts": 1797912101.76, "event": "opponent_action", "turn": 25, "step": 95, "action": "Player1 chose card: [Cleffa (Bench #5, HP=30/30)]"}
+{"ts": 1797912101.76, "event": "opponent_action", "turn": 25, "step": 96, "action": "Player1 chose card: [Fire Energy (SVE-002)]"}
+{"ts": 1797912101.76, "event": "opponent_action", "turn": 26, "step": 97, "action": "Player1 passed the turn"}
+{"ts": 1797912101.762, "event": "agent_action", "turn": 26, "step": 98, "action_id": 2, "action": "Player2 attached [Fire Energy] to [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE, FIRE, FIRE, FIRE])]"}
+{"ts": 1797912101.762, "event": "auto_action", "turn": 27, "step": 99, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.762, "event": "opponent_action", "turn": 28, "step": 100, "action": "Player1's [Cleffa] attacked [Radiant Charizard] with [Grasping Draw] for 0 damage"}
+{"ts": 1797912101.762, "event": "auto_action", "turn": 29, "step": 101, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.762, "event": "opponent_action", "turn": 29, "step": 102, "action": "Player1 played item [Ultra Ball]"}
+{"ts": 1797912101.762, "event": "opponent_action", "turn": 29, "step": 103, "action": "Player1 chose cards: [Iono (PAF-080)], [Super Rod (PAL-188)]"}
+{"ts": 1797912101.763, "event": "opponent_action", "turn": 29, "step": 104, "action": "Player1 chose card: [Charmander (PAF-007)]"}
+{"ts": 1797912101.763, "event": "opponent_action", "turn": 29, "step": 105, "action": "Player1 played item [Prime Catcher]"}
+{"ts": 1797912101.763, "event": "opponent_action", "turn": 29, "step": 106, "action": "Player1 chose card: [Charmander (Bench #3, HP=70/70)]"}
+{"ts": 1797912101.763, "event": "opponent_action", "turn": 29, "step": 107, "action": "Player1 chose card: [Lumineon V (Bench #5, HP=170/170)]"}
+{"ts": 1797912101.763, "event": "opponent_action", "turn": 30, "step": 108, "action": "Player1 passed the turn"}
+{"ts": 1797912101.765, "event": "agent_action", "turn": 30, "step": 109, "action_id": 0, "action": "Player2 played supporter [Professor Turo's Scenario]"}
+{"ts": 1797912101.766, "event": "agent_action", "turn": 30, "step": 110, "action_id": 3, "action": "Player2 chose card: [Lumineon V (Bench #3, HP=170/170)]"}
+{"ts": 1797912101.768, "event": "agent_action", "turn": 30, "step": 111, "action_id": 0, "action": "Player2 played [Charmander] to the Bench"}
+{"ts": 1797912101.769, "event": "auto_action", "turn": 31, "step": 112, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.769, "event": "opponent_action", "turn": 32, "step": 113, "action": "Player1 passed the turn"}
+{"ts": 1797912101.772, "event": "agent_action", "turn": 32, "step": 114, "action_id": 0, "action": "Player2 played supporter [Arven]"}
+{"ts": 1797912101.774, "event": "agent_action", "turn": 32, "step": 115, "action_id": 1, "action": "Player2 chose card: [Buddy-Buddy Poffin (TEF-144)]"}
+{"ts": 1797912101.774, "event": "auto_action", "turn": 32, "step": 116, "action": "[only legal action] Player2 chose no cards (select 0)"}
+{"ts": 1797912101.774, "event": "auto_action", "turn": 33, "step": 117, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.774, "event": "opponent_action", "turn": 34, "step": 118, "action": "Player1 passed the turn"}
+{"ts": 1797912101.78, "event": "agent_action", "turn": 34, "step": 119, "action_id": 0, "action": "Player2 played item [Super Rod]"}
+{"ts": 1797912101.787, "event": "agent_action", "turn": 34, "step": 120, "action_id": 0, "action": "Player2 chose no cards (select 0)"}
+{"ts": 1797912101.787, "event": "auto_action", "turn": 35, "step": 121, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 35, "step": 122, "action": "Player1 played item [Lost Vacuum]"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 35, "step": 123, "action": "Player1 chose card: [Super Rod (PAL-188)]"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 35, "step": 124, "action": "Player1 chose card: [Pidgey (Bench #1, HP=50/50, Energy=[FIRE, FIRE])]"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 36, "step": 125, "action": "Player1 passed the turn"}
+{"ts": 1797912101.787, "event": "auto_action", "turn": 37, "step": 126, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 38, "step": 127, "action": "Player1 passed the turn"}
+{"ts": 1797912101.787, "event": "auto_action", "turn": 39, "step": 128, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 39, "step": 129, "action": "Player1 played item [Ultra Ball]"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 39, "step": 130, "action": "Player1 chose cards: [Charizard ex (PAF-054)], [Buddy-Buddy Poffin (TEF-144)]"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 39, "step": 131, "action": "Player1 chose card: [Charmeleon (PAF-008)]"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 39, "step": 132, "action": "Player1 evolved [Charmander (Bench #3, HP=70/70)] into [Charmeleon (PAF-008)]"}
+{"ts": 1797912101.787, "event": "opponent_action", "turn": 40, "step": 133, "action": "Player1 passed the turn"}
+{"ts": 1797912101.791, "event": "agent_action", "turn": 40, "step": 134, "action_id": 0, "action": "Player2 played item [Prime Catcher]"}
+{"ts": 1797912101.795, "event": "agent_action", "turn": 40, "step": 135, "action_id": 2, "action": "Player2 chose card: [Charmeleon (Bench #3, HP=90/90)]"}
+{"ts": 1797912101.798, "event": "agent_action", "turn": 40, "step": 136, "action_id": 1, "action": "Player2 chose card: [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE, FIRE, FIRE, FIRE, FIRE])]"}
+{"ts": 1797912101.8, "event": "agent_action", "turn": 40, "step": 137, "action_id": 0, "action": "Player2's [Charizard ex] attacked [Charmeleon] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797912101.8, "event": "auto_action", "turn": 40, "step": 138, "action": "[hidden pick] Player2 chose 1 hidden card"}
+{"ts": 1797912101.8, "event": "opponent_action", "turn": 41, "step": 139, "action": "Player1 chose card: [Pidgey (Bench #1, HP=50/50, Energy=[FIRE, FIRE])]"}
+{"ts": 1797912101.8, "event": "opponent_action", "turn": 41, "step": 140, "action": "Player1 played supporter [Arven]"}
+{"ts": 1797912101.801, "event": "opponent_action", "turn": 41, "step": 141, "action": "Player1 chose card: [Rare Candy (PAF-089)]"}
+{"ts": 1797912101.801, "event": "opponent_action", "turn": 41, "step": 142, "action": "Player1 chose no cards (select 0)"}
+{"ts": 1797912101.801, "event": "opponent_action", "turn": 42, "step": 143, "action": "Player1 passed the turn"}
+{"ts": 1797912101.803, "event": "agent_action", "turn": 42, "step": 144, "action_id": 1, "action": "Player2's [Charizard ex] attacked [Pidgey] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797912101.804, "event": "auto_action", "turn": 42, "step": 145, "action": "[hidden pick] Player2 chose 1 hidden card"}
+{"ts": 1797912101.804, "event": "opponent_action", "turn": 43, "step": 146, "action": "Player1 chose card: [Jirachi (Bench #1, HP=70/70)]"}
+{"ts": 1797912101.804, "event": "opponent_action", "turn": 44, "step": 147, "action": "Player1 passed the turn"}
+{"ts": 1797912101.808, "event": "agent_action", "turn": 44, "step": 148, "action_id": 5, "action": "Player2's [Charizard ex] attacked [Jirachi] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797912101.808, "event": "auto_action", "turn": 44, "step": 149, "action": "[hidden pick] Player2 chose 1 hidden card"}
+{"ts": 1797912101.808, "event": "opponent_action", "turn": 45, "step": 150, "action": "Player1 chose card: [Lumineon V (Bench #3, HP=170/170)]"}
+{"ts": 1797912101.808, "event": "opponent_action", "turn": 45, "step": 151, "action": "Player1 played [Bidoof] to the Bench"}
+{"ts": 1797912101.808, "event": "opponent_action", "turn": 46, "step": 152, "action": "Player1 passed the turn"}
+{"ts": 1797912101.811, "event": "agent_action", "turn": 46, "step": 153, "action_id": 6, "action": "Player2's [Charizard ex] attacked [Lumineon V] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797912101.811, "event": "auto_action", "turn": 46, "step": 154, "action": "[hidden pick] Player2 chose 2 hidden cards"}
+{"ts": 1797912101.811, "event": "opponent_action", "turn": 47, "step": 155, "action": "Player1 chose card: [Bidoof (Bench #3, HP=60/60)]"}
+{"ts": 1797912101.811, "event": "opponent_action", "turn": 47, "step": 156, "action": "Player1 played supporter [Boss's Orders]"}
+{"ts": 1797912101.811, "event": "opponent_action", "turn": 47, "step": 157, "action": "Player1 chose card: [Radiant Charizard (Bench #3, HP=160/160, Energy=[FIRE, COLORLESS])]"}
+{"ts": 1797912101.811, "event": "opponent_action", "turn": 47, "step": 158, "action": "Player1 attached tool [Forest Seal Stone] to [Pidgey (Bench #1, HP=50/50)]"}
+{"ts": 1797912101.811, "event": "opponent_action", "turn": 47, "step": 159, "action": "Player1 played [Rotom V] to the Bench"}
+{"ts": 1797912101.811, "event": "opponent_action", "turn": 47, "step": 160, "action": "Player1 evolved [Bidoof (Active, HP=60/60)] into [Bibarel (BRS-121)]"}
+{"ts": 1797912101.811, "event": "opponent_action", "turn": 48, "step": 161, "action": "Player1 passed the turn"}
+{"ts": 1797912101.813, "event": "agent_action", "turn": 48, "step": 162, "action_id": 9, "action": "Player2 played item [Rare Candy]"}
+{"ts": 1797912101.814, "event": "agent_action", "turn": 48, "step": 163, "action_id": 0, "action": "Player2 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797912101.815, "event": "agent_action", "turn": 48, "step": 164, "action_id": 0, "action": "Player2 chose card: [Charmander (Bench #2, HP=70/70)]"}
+{"ts": 1797912101.815, "event": "auto_action", "turn": 48, "step": 165, "action": "[only legal action] Player2 chose no cards (select 0)"}
+{"ts": 1797912101.817, "event": "agent_action", "turn": 48, "step": 166, "action_id": 5, "action": "Player2 attached [Fire Energy] to [Charizard ex (Bench #2, HP=330/330)]"}
+{"ts": 1797912101.819, "event": "agent_action", "turn": 48, "step": 167, "action_id": 3, "action": "Player2 evolved [Charmander (Bench #4, HP=70/70)] into [Charmeleon (PAF-008)]"}
+{"ts": 1797912101.821, "event": "agent_action", "turn": 48, "step": 168, "action_id": 0, "action": "Player2 played supporter [Iono]"}
+{"ts": 1797912101.822, "event": "agent_action", "turn": 48, "step": 169, "action_id": 0, "action": "Player2 played item [Super Rod]"}
+{"ts": 1797912101.824, "event": "agent_action", "turn": 48, "step": 170, "action_id": 0, "action": "Player2 chose no cards (select 0)"}
+{"ts": 1797912101.824, "event": "auto_action", "turn": 49, "step": 171, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.824, "event": "opponent_action", "turn": 49, "step": 172, "action": "Player1 played [Radiant Charizard] to the Bench"}
+{"ts": 1797912101.824, "event": "opponent_action", "turn": 49, "step": 173, "action": "Player1 used [Bibarel]'s ability [Industrious Incisors]"}
+{"ts": 1797912101.824, "event": "opponent_action", "turn": 49, "step": 174, "action": "Player1 attached [Mist Energy] to [Pidgey (Bench #1, HP=50/50)]"}
+{"ts": 1797912101.824, "event": "opponent_action", "turn": 50, "step": 175, "action": "Player1 passed the turn"}
+{"ts": 1797912101.826, "event": "agent_action", "turn": 50, "step": 176, "action_id": 0, "action": "Player2 evolved [Charmeleon (Bench #4, HP=90/90)] into [Charizard ex (PAF-054)]"}
+{"ts": 1797912101.826, "event": "auto_action", "turn": 50, "step": 177, "action": "[only legal action] Player2 chose no cards (select 0)"}
+{"ts": 1797912101.826, "event": "auto_action", "turn": 51, "step": 178, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 179, "action": "Player1 played item [Rare Candy]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 180, "action": "Player1 chose card: [Pidgeot ex (OBF-164)]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 181, "action": "Player1 chose card: [Pidgey (Bench #1, HP=50/50, Energy=[COLORLESS])]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 182, "action": "Player1 played item [Nest Ball]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 183, "action": "Player1 chose card: [Charmander (PAF-007)]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 184, "action": "Player1 used [Bibarel]'s ability [Industrious Incisors]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 185, "action": "Player1 played supporter [Boss's Orders]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 186, "action": "Player1 chose card: [Charmander (Bench #5, HP=70/70)]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 187, "action": "Player1 played a new stadium [Collapsed Stadium]"}
+{"ts": 1797912101.826, "event": "opponent_action", "turn": 51, "step": 188, "action": "Player1 chose card: [Rotom V (Bench #3, HP=190/190)]"}
+{"ts": 1797912101.828, "event": "agent_action", "turn": 51, "step": 189, "action_id": 4, "action": "Player2 chose card: [Radiant Charizard (Bench #5, HP=160/160, Energy=[FIRE, COLORLESS])]"}
+{"ts": 1797912101.828, "event": "opponent_action", "turn": 51, "step": 190, "action": "Player1 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797912101.828, "event": "opponent_action", "turn": 51, "step": 191, "action": "Player1 chose card: [Boss's Orders (PAL-265)]"}
+{"ts": 1797912101.828, "event": "opponent_action", "turn": 52, "step": 192, "action": "Player1 passed the turn"}
+{"ts": 1797912101.829, "event": "agent_action", "turn": 52, "step": 193, "action_id": 0, "action": "Player2 played supporter [Arven]"}
+{"ts": 1797912101.83, "event": "agent_action", "turn": 52, "step": 194, "action_id": 1, "action": "Player2 chose card: [Buddy-Buddy Poffin (TEF-144)]"}
+{"ts": 1797912101.83, "event": "auto_action", "turn": 52, "step": 195, "action": "[only legal action] Player2 chose no cards (select 0)"}
+{"ts": 1797912101.83, "event": "auto_action", "turn": 53, "step": 196, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 53, "step": 197, "action": "Player1 played item [Counter Catcher]"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 53, "step": 198, "action": "Player1 chose card: [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE])]"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 54, "step": 199, "action": "Player1 passed the turn"}
+{"ts": 1797912101.831, "event": "auto_action", "turn": 55, "step": 200, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 55, "step": 201, "action": "Player1 used [Bibarel]'s ability [Industrious Incisors]"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 55, "step": 202, "action": "Player1 attached [Fire Energy] to [Pidgeot ex (Bench #1, HP=280/280, Energy=[COLORLESS])]"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 55, "step": 203, "action": "Player1 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 55, "step": 204, "action": "Player1 chose card: [Charmander (PAF-007)]"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 55, "step": 205, "action": "Player1 played supporter [Boss's Orders]"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 55, "step": 206, "action": "Player1 chose card: [Charizard ex (Bench #3, HP=330/330, Energy=[FIRE, FIRE, FIRE, FIRE, FIRE])]"}
+{"ts": 1797912101.831, "event": "opponent_action", "turn": 56, "step": 207, "action": "Player1 passed the turn"}
+{"ts": 1797912101.832, "event": "agent_action", "turn": 56, "step": 208, "action_id": 0, "action": "Player2's [Charizard ex] attacked [Bibarel] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797912101.832, "event": "auto_action", "turn": 56, "step": 209, "action": "[hidden pick] Player2 chose 1 hidden card"}

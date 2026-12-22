@@ -1,0 +1,150 @@
+{"ts": 1797910239.204, "event": "agent_action", "side": "player1", "turn": 0, "step": 1, "action_id": 0, "action": "Player1 chose card: [Pidgey (MEW-016)]"}
+{"ts": 1797910241.649, "event": "agent_action", "side": "player2", "turn": 0, "step": 2, "action_id": 0, "action": "Player2 chose card: [Charmander (PAF-007)]"}
+{"ts": 1797910270.714, "event": "agent_action", "side": "player2", "turn": 0, "step": 3, "action_id": 1, "action": "Player2 played item [Buddy-Buddy Poffin]"}
+{"ts": 1797910276.095, "event": "agent_action", "side": "player2", "turn": 0, "step": 4, "action_id": 31, "action": "Player2 chose cards: [Pidgey (MEW-016)], [Charmander (PAF-007)]"}
+{"ts": 1797910310.074, "event": "agent_action", "side": "player2", "turn": 0, "step": 5, "action_id": 4, "action": "Player2 played [Radiant Charizard] to the Bench"}
+{"ts": 1797910312.273, "event": "agent_action", "side": "player2", "turn": 0, "step": 6, "action_id": 4, "action": "Player2 played item [Ultra Ball]"}
+{"ts": 1797910315.441, "event": "agent_action", "side": "player2", "turn": 0, "step": 7, "action_id": 0, "action": "Player2 chose cards: [Mist Energy (TEF-161)], [Counter Catcher (PAR-160)]"}
+{"ts": 1797910319.742, "event": "agent_action", "side": "player2", "turn": 0, "step": 8, "action_id": 6, "action": "Player2 chose card: [Lumineon V (BRS-040)]"}
+{"ts": 1797910322.86, "event": "agent_action", "side": "player2", "turn": 0, "step": 9, "action_id": 0, "action": "Player2 played [Lumineon V] to the Bench"}
+{"ts": 1797910325.717, "event": "agent_action", "side": "player2", "turn": 0, "step": 10, "action_id": 1, "action": "Player2 chose card: [Arven (OBF-186)]"}
+{"ts": 1797910325.717, "event": "auto_action", "side": "player2", "turn": 1, "step": 11, "action": "[only legal action] Player2 passed the turn"}
+{"ts": 1797910348.477, "event": "agent_action", "side": "player1", "turn": 1, "step": 12, "action_id": 4, "action": "Player1 played [Pidgey] to the Bench"}
+{"ts": 1797910349.83, "event": "agent_action", "side": "player1", "turn": 1, "step": 13, "action_id": 0, "action": "Player1 played item [Ultra Ball]"}
+{"ts": 1797910351.305, "event": "agent_action", "side": "player1", "turn": 1, "step": 14, "action_id": 2, "action": "Player1 chose cards: [Counter Catcher (PAR-160)], [Defiance Band (SVI-169)]"}
+{"ts": 1797910353.134, "event": "agent_action", "side": "player1", "turn": 1, "step": 15, "action_id": 5, "action": "Player1 chose card: [Charmander (PAF-007)]"}
+{"ts": 1797910354.948, "event": "agent_action", "side": "player1", "turn": 1, "step": 16, "action_id": 3, "action": "Player1 played [Charmander] to the Bench"}
+{"ts": 1797910356.706, "event": "agent_action", "side": "player1", "turn": 1, "step": 17, "action_id": 2, "action": "Player1 attached [Fire Energy] to [Charmander (Bench #2, HP=70/70)]"}
+{"ts": 1797910356.707, "event": "auto_action", "side": "player1", "turn": 2, "step": 18, "action": "[only legal action] Player1 passed the turn"}
+{"ts": 1797910366.319, "event": "agent_action", "side": "player2", "turn": 2, "step": 19, "action_id": 1, "action": "Player2 played supporter [Arven]"}
+{"ts": 1797910372.908, "event": "agent_action", "side": "player2", "turn": 2, "step": 20, "action_id": 6, "action": "Player2 chose card: [Rare Candy (PAF-089)]"}
+{"ts": 1797910375.429, "event": "agent_action", "side": "player2", "turn": 2, "step": 21, "action_id": 1, "action": "Player2 chose card: [Forest Seal Stone (SIT-156)]"}
+{"ts": 1797910377.058, "event": "agent_action", "side": "player2", "turn": 2, "step": 22, "action_id": 5, "action": "Player2 attached tool [Forest Seal Stone] to [Lumineon V (Bench #4, HP=170/170)]"}
+{"ts": 1797910379.277, "event": "agent_action", "side": "player2", "turn": 2, "step": 23, "action_id": 1, "action": "Player2 used [Forest Seal Stone]'s ability [Star Alchemy]"}
+{"ts": 1797910384.031, "event": "agent_action", "side": "player2", "turn": 2, "step": 24, "action_id": 29, "action": "Player2 chose card: [Pidgeot ex (OBF-164)]"}
+{"ts": 1797910385.817, "event": "agent_action", "side": "player2", "turn": 2, "step": 25, "action_id": 0, "action": "Player2 played item [Rare Candy]"}
+{"ts": 1797910387.158, "event": "agent_action", "side": "player2", "turn": 2, "step": 26, "action_id": 1, "action": "Player2 chose card: [Pidgeot ex (OBF-164)]"}
+{"ts": 1797910387.158, "event": "auto_action", "side": "player2", "turn": 2, "step": 27, "action": "[only legal action] Player2 chose card: [Pidgey (Bench #1, HP=50/50)]"}
+{"ts": 1797910396.303, "event": "agent_action", "side": "player2", "turn": 2, "step": 28, "action_id": 0, "action": "Player2 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797910400.578, "event": "agent_action", "side": "player2", "turn": 2, "step": 29, "action_id": 38, "action": "Player2 chose card: [Rare Candy (PAF-089)]"}
+{"ts": 1797910402.047, "event": "agent_action", "side": "player2", "turn": 2, "step": 30, "action_id": 0, "action": "Player2 played item [Rare Candy]"}
+{"ts": 1797910402.047, "event": "auto_action", "side": "player2", "turn": 2, "step": 31, "action": "[only legal action] Player2 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797910404.683, "event": "agent_action", "side": "player2", "turn": 2, "step": 32, "action_id": 0, "action": "Player2 chose card: [Charmander (Active, HP=70/70)]"}
+{"ts": 1797910408.603, "event": "agent_action", "side": "player2", "turn": 2, "step": 33, "action_id": 22, "action": "Player2 chose cards: [Fire Energy (SVE-002)], [Fire Energy (SVE-002)], [Fire Energy (SVE-002)]"}
+{"ts": 1797910409.953, "event": "agent_action", "side": "player2", "turn": 2, "step": 34, "action_id": 0, "action": "Player2 chose card: [Charizard ex (Active, HP=330/330)]"}
+{"ts": 1797910411.577, "event": "agent_action", "side": "player2", "turn": 2, "step": 35, "action_id": 0, "action": "Player2 chose card: [Charizard ex (Active, HP=330/330, Energy=[FIRE])]"}
+{"ts": 1797910416.239, "event": "agent_action", "side": "player2", "turn": 2, "step": 36, "action_id": 2, "action": "Player2 chose card: [Charmander (Bench #2, HP=70/70)]"}
+{"ts": 1797910418.242, "event": "agent_action", "side": "player2", "turn": 2, "step": 37, "action_id": 0, "action": "Player2's [Charizard ex] attacked [Pidgey] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797910418.242, "event": "auto_action", "side": "player2", "turn": 2, "step": 38, "action": "[hidden pick] Player2 chose 1 hidden card"}
+{"ts": 1797910430.884, "event": "agent_action", "side": "player1", "turn": 3, "step": 39, "action_id": 0, "action": "Player1 chose card: [Pidgey (Bench #1, HP=50/50)]"}
+{"ts": 1797910433.231, "event": "agent_action", "side": "player1", "turn": 3, "step": 40, "action_id": 1, "action": "Player1 played item [Rare Candy]"}
+{"ts": 1797910433.231, "event": "auto_action", "side": "player1", "turn": 3, "step": 41, "action": "[only legal action] Player1 chose card: [Pidgeot ex (OBF-164)]"}
+{"ts": 1797910433.231, "event": "auto_action", "side": "player1", "turn": 3, "step": 42, "action": "[only legal action] Player1 chose card: [Pidgey (Active, HP=50/50)]"}
+{"ts": 1797910450.311, "event": "agent_action", "side": "player1", "turn": 3, "step": 43, "action_id": 0, "action": "Player1 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797910451.753, "event": "agent_action", "side": "player1", "turn": 3, "step": 44, "action_id": 7, "action": "Player1 chose card: [Arven (OBF-186)]"}
+{"ts": 1797910453.425, "event": "agent_action", "side": "player1", "turn": 3, "step": 45, "action_id": 0, "action": "Player1 played supporter [Arven]"}
+{"ts": 1797910454.788, "event": "agent_action", "side": "player1", "turn": 3, "step": 46, "action_id": 5, "action": "Player1 chose card: [Rare Candy (PAF-089)]"}
+{"ts": 1797910458.41, "event": "agent_action", "side": "player1", "turn": 3, "step": 47, "action_id": 1, "action": "Player1 chose card: [Forest Seal Stone (SIT-156)]"}
+{"ts": 1797910461.042, "event": "agent_action", "side": "player1", "turn": 3, "step": 48, "action_id": 1, "action": "Player1 attached tool [Forest Seal Stone] to [Pidgeot ex (Active, HP=280/280)]"}
+{"ts": 1797910465.968, "event": "agent_action", "side": "player1", "turn": 4, "step": 49, "action_id": 1, "action": "Player1 passed the turn"}
+{"ts": 1797910538.595, "event": "agent_action", "side": "player2", "turn": 4, "step": 50, "action_id": 4, "action": "Player2 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797910552.118, "event": "agent_action", "side": "player2", "turn": 4, "step": 51, "action_id": 10, "action": "Player2 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797910553.678, "event": "agent_action", "side": "player2", "turn": 4, "step": 52, "action_id": 0, "action": "Player2 played supporter [Boss's Orders]"}
+{"ts": 1797910553.679, "event": "auto_action", "side": "player2", "turn": 4, "step": 53, "action": "[only legal action] Player2 chose card: [Charmander (Bench #1, HP=70/70, Energy=[FIRE])]"}
+{"ts": 1797910579.831, "event": "agent_action", "side": "player2", "turn": 4, "step": 54, "action_id": 0, "action": "Player2 played item [Buddy-Buddy Poffin]"}
+{"ts": 1797910581.062, "event": "agent_action", "side": "player2", "turn": 4, "step": 55, "action_id": 2, "action": "Player2 chose card: [Bidoof (CRZ-111)]"}
+{"ts": 1797910582.78, "event": "agent_action", "side": "player2", "turn": 4, "step": 56, "action_id": 0, "action": "Player2's [Charizard ex] attacked [Charmander] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797910582.78, "event": "auto_action", "side": "player2", "turn": 4, "step": 57, "action": "[hidden pick] Player2 chose 1 hidden card"}
+{"ts": 1797910582.78, "event": "auto_action", "side": "player1", "turn": 5, "step": 58, "action": "[only legal action] Player1 chose card: [Pidgeot ex (Bench #1, HP=280/280)]"}
+{"ts": 1797910597.873, "event": "agent_action", "side": "player1", "turn": 5, "step": 59, "action_id": 2, "action": "Player1 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797910599.038, "event": "agent_action", "side": "player1", "turn": 5, "step": 60, "action_id": 7, "action": "Player1 chose card: [Arven (OBF-186)]"}
+{"ts": 1797910600.085, "event": "agent_action", "side": "player1", "turn": 5, "step": 61, "action_id": 2, "action": "Player1 played supporter [Arven]"}
+{"ts": 1797910608.202, "event": "agent_action", "side": "player1", "turn": 5, "step": 62, "action_id": 1, "action": "Player1 chose card: [Buddy-Buddy Poffin (TEF-144)]"}
+{"ts": 1797910608.203, "event": "auto_action", "side": "player1", "turn": 5, "step": 63, "action": "[only legal action] Player1 chose no cards (select 0)"}
+{"ts": 1797910609.521, "event": "agent_action", "side": "player1", "turn": 5, "step": 64, "action_id": 2, "action": "Player1 played item [Buddy-Buddy Poffin]"}
+{"ts": 1797910611.245, "event": "agent_action", "side": "player1", "turn": 5, "step": 65, "action_id": 9, "action": "Player1 chose cards: [Charmander (PAF-007)], [Charmander (PAF-007)]"}
+{"ts": 1797910613.453, "event": "agent_action", "side": "player1", "turn": 5, "step": 66, "action_id": 1, "action": "Player1 played item [Super Rod]"}
+{"ts": 1797910614.565, "event": "agent_action", "side": "player1", "turn": 5, "step": 67, "action_id": 7, "action": "Player1 chose cards: [Pidgey (MEW-016)], [Fire Energy (SVE-002)], [Charmander (PAF-007)]"}
+{"ts": 1797910615.881, "event": "agent_action", "side": "player1", "turn": 6, "step": 68, "action_id": 1, "action": "Player1 passed the turn"}
+{"ts": 1797910748.301, "event": "agent_action", "side": "player2", "turn": 6, "step": 69, "action_id": 9, "action": "Player2 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797910793.125, "event": "agent_action", "side": "player2", "turn": 6, "step": 70, "action_id": 14, "action": "Player2 chose card: [Charmeleon (PAF-008)]"}
+{"ts": 1797910806.13, "event": "agent_action", "side": "player2", "turn": 6, "step": 71, "action_id": 0, "action": "Player2 played supporter [Arven]"}
+{"ts": 1797910811.543, "event": "agent_action", "side": "player2", "turn": 6, "step": 72, "action_id": 4, "action": "Player2 chose card: [Prime Catcher (TEF-157)]"}
+{"ts": 1797910815.735, "event": "agent_action", "side": "player2", "turn": 6, "step": 73, "action_id": 1, "action": "Player2 chose card: [Defiance Band (SVI-169)]"}
+{"ts": 1797910841.279, "event": "agent_action", "side": "player2", "turn": 6, "step": 74, "action_id": 13, "action": "Player2 evolved [Charmander (Bench #2, HP=70/70, Energy=[FIRE])] into [Charmeleon (PAF-008)]"}
+{"ts": 1797910855.308, "event": "agent_action", "side": "player2", "turn": 6, "step": 75, "action_id": 2, "action": "Player2 attached [Fire Energy] to [Charmeleon (Bench #2, HP=90/90, Energy=[FIRE])]"}
+{"ts": 1797910873.487, "event": "agent_action", "side": "player2", "turn": 6, "step": 76, "action_id": 2, "action": "Player2 attached tool [Defiance Band] to [Charizard ex (Active, HP=330/330, Energy=[FIRE, FIRE])]"}
+{"ts": 1797910875.973, "event": "agent_action", "side": "player2", "turn": 6, "step": 77, "action_id": 1, "action": "Player2 played item [Prime Catcher]"}
+{"ts": 1797910877.359, "event": "agent_action", "side": "player2", "turn": 6, "step": 78, "action_id": 0, "action": "Player2 chose card: [Charmander (Bench #1, HP=70/70)]"}
+{"ts": 1797910879.093, "event": "agent_action", "side": "player2", "turn": 6, "step": 79, "action_id": 0, "action": "Player2 chose card: [Pidgeot ex (Bench #1, HP=280/280)]"}
+{"ts": 1797910880.574, "event": "agent_action", "side": "player2", "turn": 6, "step": 80, "action_id": 1, "action": "Player2 retreated [Pidgeot ex (Active, retreat cost=0)]"}
+{"ts": 1797910882.47, "event": "agent_action", "side": "player2", "turn": 6, "step": 81, "action_id": 4, "action": "Player2 chose card: [Charizard ex (Bench #5, HP=330/330, Energy=[FIRE, FIRE])]"}
+{"ts": 1797910883.839, "event": "agent_action", "side": "player2", "turn": 6, "step": 82, "action_id": 1, "action": "Player2's [Charizard ex] attacked [Charmander] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797910883.839, "event": "auto_action", "side": "player2", "turn": 6, "step": 83, "action": "[hidden pick] Player2 chose 1 hidden card"}
+{"ts": 1797910885.662, "event": "agent_action", "side": "player1", "turn": 7, "step": 84, "action_id": 1, "action": "Player1 chose card: [Pidgeot ex (Bench #2, HP=280/280)]"}
+{"ts": 1797910887.695, "event": "agent_action", "side": "player1", "turn": 7, "step": 85, "action_id": 2, "action": "Player1 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797910888.818, "event": "agent_action", "side": "player1", "turn": 7, "step": 86, "action_id": 7, "action": "Player1 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797910890.223, "event": "agent_action", "side": "player1", "turn": 7, "step": 87, "action_id": 1, "action": "Player1 played item [Rare Candy]"}
+{"ts": 1797910890.223, "event": "auto_action", "side": "player1", "turn": 7, "step": 88, "action": "[only legal action] Player1 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797910890.223, "event": "auto_action", "side": "player1", "turn": 7, "step": 89, "action": "[only legal action] Player1 chose card: [Charmander (Bench #1, HP=70/70)]"}
+{"ts": 1797910891.552, "event": "agent_action", "side": "player1", "turn": 7, "step": 90, "action_id": 22, "action": "Player1 chose cards: [Fire Energy (SVE-002)], [Fire Energy (SVE-002)], [Fire Energy (SVE-002)]"}
+{"ts": 1797910892.901, "event": "agent_action", "side": "player1", "turn": 7, "step": 91, "action_id": 1, "action": "Player1 chose card: [Charizard ex (Bench #1, HP=330/330)]"}
+{"ts": 1797910894.031, "event": "agent_action", "side": "player1", "turn": 7, "step": 92, "action_id": 1, "action": "Player1 chose card: [Charizard ex (Bench #1, HP=330/330, Energy=[FIRE])]"}
+{"ts": 1797910895.151, "event": "agent_action", "side": "player1", "turn": 7, "step": 93, "action_id": 1, "action": "Player1 chose card: [Charizard ex (Bench #1, HP=330/330, Energy=[FIRE, FIRE])]"}
+{"ts": 1797910897.603, "event": "agent_action", "side": "player1", "turn": 7, "step": 94, "action_id": 0, "action": "Player1 played item [Buddy-Buddy Poffin]"}
+{"ts": 1797910898.99, "event": "agent_action", "side": "player1", "turn": 7, "step": 95, "action_id": 27, "action": "Player1 chose cards: [Charmander (PAF-007)], [Charmander (PAF-007)]"}
+{"ts": 1797910900.23, "event": "agent_action", "side": "player1", "turn": 7, "step": 96, "action_id": 0, "action": "Player1 retreated [Pidgeot ex (Active, retreat cost=0)]"}
+{"ts": 1797910901.602, "event": "agent_action", "side": "player1", "turn": 7, "step": 97, "action_id": 0, "action": "Player1 chose card: [Charizard ex (Bench #1, HP=330/330, Energy=[FIRE, FIRE, FIRE])]"}
+{"ts": 1797910902.84, "event": "agent_action", "side": "player1", "turn": 8, "step": 98, "action_id": 0, "action": "Player1's [Charizard ex] attacked [Charizard ex] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797910985.999, "event": "agent_action", "side": "player2", "turn": 8, "step": 99, "action_id": 5, "action": "Player2 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797910991.968, "event": "agent_action", "side": "player2", "turn": 8, "step": 100, "action_id": 20, "action": "Player2 chose card: [Professor Turo's Scenario (PAR-257)]"}
+{"ts": 1797911046.738, "event": "agent_action", "side": "player2", "turn": 8, "step": 101, "action_id": 1, "action": "Player2 played a new stadium [Collapsed Stadium]"}
+{"ts": 1797911048.639, "event": "agent_action", "side": "player2", "turn": 8, "step": 102, "action_id": 2, "action": "Player2 chose card: [Lumineon V (Bench #3, HP=170/170)]"}
+{"ts": 1797911057.974, "event": "agent_action", "side": "player2", "turn": 8, "step": 103, "action_id": 3, "action": "Player2 evolved [Charmeleon (Bench #1, HP=90/90, Energy=[FIRE, FIRE])] into [Charizard ex (PAF-054)]"}
+{"ts": 1797911066.46, "event": "agent_action", "side": "player2", "turn": 8, "step": 104, "action_id": 7, "action": "Player2 chose cards: [Fire Energy (SVE-002)], [Fire Energy (SVE-002)], [Fire Energy (SVE-002)]"}
+{"ts": 1797911074.02, "event": "agent_action", "side": "player2", "turn": 8, "step": 105, "action_id": 2, "action": "Player2 chose card: [Radiant Charizard (Bench #2, HP=160/160)]"}
+{"ts": 1797911077.527, "event": "agent_action", "side": "player2", "turn": 8, "step": 106, "action_id": 2, "action": "Player2 chose card: [Radiant Charizard (Bench #2, HP=160/160, Energy=[FIRE])]"}
+{"ts": 1797911082.14, "event": "agent_action", "side": "player2", "turn": 8, "step": 107, "action_id": 2, "action": "Player2 chose card: [Radiant Charizard (Bench #2, HP=160/160, Energy=[FIRE, FIRE])]"}
+{"ts": 1797911089.969, "event": "agent_action", "side": "player2", "turn": 8, "step": 108, "action_id": 2, "action": "Player2 played supporter [Professor Turo's Scenario]"}
+{"ts": 1797911091.635, "event": "agent_action", "side": "player2", "turn": 8, "step": 109, "action_id": 0, "action": "Player2 chose card: [Charizard ex (Active, HP=60/330, Energy=[FIRE, FIRE])]"}
+{"ts": 1797911095.461, "event": "agent_action", "side": "player2", "turn": 8, "step": 110, "action_id": 0, "action": "Player2 chose card: [Charizard ex (Bench #1, HP=330/330, Energy=[FIRE, FIRE])]"}
+{"ts": 1797911171.01, "event": "agent_action", "side": "player2", "turn": 9, "step": 111, "action_id": 2, "action": "Player2's [Charizard ex] attacked [Charizard ex] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797911213.213, "event": "agent_action", "side": "player1", "turn": 9, "step": 112, "action_id": 1, "action": "Player1 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797911214.284, "event": "agent_action", "side": "player1", "turn": 9, "step": 113, "action_id": 15, "action": "Player1 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797911215.758, "event": "agent_action", "side": "player1", "turn": 9, "step": 114, "action_id": 1, "action": "Player1 played item [Rare Candy]"}
+{"ts": 1797911215.758, "event": "auto_action", "side": "player1", "turn": 9, "step": 115, "action": "[only legal action] Player1 chose card: [Charizard ex (PAF-054)]"}
+{"ts": 1797911216.856, "event": "agent_action", "side": "player1", "turn": 9, "step": 116, "action_id": 0, "action": "Player1 chose card: [Charmander (Bench #2, HP=70/70)]"}
+{"ts": 1797911217.907, "event": "agent_action", "side": "player1", "turn": 9, "step": 117, "action_id": 7, "action": "Player1 chose cards: [Fire Energy (SVE-002)], [Fire Energy (SVE-002)], [Fire Energy (SVE-002)]"}
+{"ts": 1797911218.99, "event": "agent_action", "side": "player1", "turn": 9, "step": 118, "action_id": 2, "action": "Player1 chose card: [Charizard ex (Bench #2, HP=330/330)]"}
+{"ts": 1797911220.167, "event": "agent_action", "side": "player1", "turn": 9, "step": 119, "action_id": 2, "action": "Player1 chose card: [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE])]"}
+{"ts": 1797911221.702, "event": "agent_action", "side": "player1", "turn": 9, "step": 120, "action_id": 2, "action": "Player1 chose card: [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE, FIRE])]"}
+{"ts": 1797911222.886, "event": "agent_action", "side": "player1", "turn": 9, "step": 121, "action_id": 1, "action": "Player1 retreated [Charizard ex (Active, retreat cost=2)]"}
+{"ts": 1797911224.26, "event": "agent_action", "side": "player1", "turn": 9, "step": 122, "action_id": 1, "action": "Player1 chose card: [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE, FIRE, FIRE])]"}
+{"ts": 1797911225.617, "event": "agent_action", "side": "player1", "turn": 9, "step": 123, "action_id": 0, "action": "Player1 chose cards: [Fire Energy (SVE-002)], [Fire Energy (SVE-002)]"}
+{"ts": 1797911226.872, "event": "agent_action", "side": "player1", "turn": 10, "step": 124, "action_id": 0, "action": "Player1's [Charizard ex] attacked [Charizard ex] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797911327.26, "event": "agent_action", "side": "player2", "turn": 10, "step": 125, "action_id": 2, "action": "Player2 evolved [Bidoof (Bench #2, HP=60/60)] into [Bibarel (BRS-121)]"}
+{"ts": 1797911336.3, "event": "agent_action", "side": "player2", "turn": 10, "step": 126, "action_id": 3, "action": "Player2 used [Bibarel]'s ability [Industrious Incisors]"}
+{"ts": 1797911364.666, "event": "agent_action", "side": "player2", "turn": 10, "step": 127, "action_id": 5, "action": "Player2 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797911372.441, "event": "agent_action", "side": "player2", "turn": 10, "step": 128, "action_id": 2, "action": "Player2 chose card: [Boss's Orders (PAL-265)]"}
+{"ts": 1797911374.354, "event": "agent_action", "side": "player2", "turn": 10, "step": 129, "action_id": 4, "action": "Player2 played supporter [Boss's Orders]"}
+{"ts": 1797911408.479, "event": "agent_action", "side": "player2", "turn": 10, "step": 130, "action_id": 1, "action": "Player2 chose card: [Charizard ex (Bench #2, HP=150/330, Energy=[FIRE])]"}
+{"ts": 1797911410.168, "event": "agent_action", "side": "player2", "turn": 10, "step": 131, "action_id": 3, "action": "Player2's [Charizard ex] attacked [Charizard ex] with [Burning Darkness] for 180 damage (base; 180+ with effects)"}
+{"ts": 1797911410.168, "event": "auto_action", "side": "player2", "turn": 10, "step": 132, "action": "[hidden pick] Player2 chose 2 hidden cards"}
+{"ts": 1797911411.958, "event": "agent_action", "side": "player1", "turn": 11, "step": 133, "action_id": 1, "action": "Player1 chose card: [Charizard ex (Bench #2, HP=330/330, Energy=[FIRE, FIRE, FIRE])]"}
+{"ts": 1797911431.293, "event": "agent_action", "side": "player1", "turn": 11, "step": 134, "action_id": 2, "action": "Player1 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797911432.657, "event": "agent_action", "side": "player1", "turn": 11, "step": 135, "action_id": 23, "action": "Player1 chose card: [Professor Turo's Scenario (PAR-257)]"}
+{"ts": 1797911433.817, "event": "agent_action", "side": "player1", "turn": 11, "step": 136, "action_id": 1, "action": "Player1 played supporter [Professor Turo's Scenario]"}
+{"ts": 1797911435.104, "event": "agent_action", "side": "player1", "turn": 11, "step": 137, "action_id": 2, "action": "Player1 chose card: [Charmander (Bench #2, HP=70/70)]"}
+{"ts": 1797911436.424, "event": "agent_action", "side": "player1", "turn": 11, "step": 138, "action_id": 3, "action": "Player1's [Charizard ex] attacked [Charizard ex] with [Burning Darkness] for 270 damage (base; 180+ with effects)"}
+{"ts": 1797911436.424, "event": "auto_action", "side": "player1", "turn": 11, "step": 139, "action": "[hidden pick] Player1 chose 2 hidden cards"}
+{"ts": 1797911472.601, "event": "agent_action", "side": "player2", "turn": 12, "step": 140, "action_id": 0, "action": "Player2 chose card: [Radiant Charizard (Bench #1, HP=160/160, Energy=[FIRE, FIRE, FIRE])]"}
+{"ts": 1797911597.633, "event": "agent_action", "side": "player2", "turn": 12, "step": 141, "action_id": 0, "action": "Player2 played item [Super Rod]"}
+{"ts": 1797911637.471, "event": "agent_action", "side": "player2", "turn": 12, "step": 142, "action_id": 43, "action": "Player2 chose cards: [Lumineon V (BRS-040)], [Fire Energy (SVE-002)], [Fire Energy (SVE-002)]"}
+{"ts": 1797911688.142, "event": "agent_action", "side": "player2", "turn": 12, "step": 143, "action_id": 6, "action": "Player2 used [Pidgeot ex]'s ability [Quick Search]"}
+{"ts": 1797911696.099, "event": "agent_action", "side": "player2", "turn": 12, "step": 144, "action_id": 15, "action": "Player2 chose card: [Fire Energy (SVE-002)]"}
+{"ts": 1797911697.47, "event": "agent_action", "side": "player2", "turn": 12, "step": 145, "action_id": 5, "action": "Player2 attached [Fire Energy] to [Pidgeot ex (Bench #2, HP=280/280)]"}
+{"ts": 1797911889.082, "event": "agent_action", "side": "player2", "turn": 12, "step": 146, "action_id": 2, "action": "Player2 played supporter [Arven]"}
+{"ts": 1797911914.342, "event": "agent_action", "side": "player2", "turn": 12, "step": 147, "action_id": 2, "action": "Player2 chose card: [Nest Ball (PAF-084)]"}
+{"ts": 1797911914.343, "event": "auto_action", "side": "player2", "turn": 12, "step": 148, "action": "[only legal action] Player2 chose no cards (select 0)"}
+{"ts": 1797911946.581, "event": "agent_action", "side": "player2", "turn": 12, "step": 149, "action_id": 2, "action": "Player2 played item [Nest Ball]"}
+{"ts": 1797911952.601, "event": "forfeit", "losing_side": "player2", "winner_side": "player1", "reason": "player2_clock_expired"}

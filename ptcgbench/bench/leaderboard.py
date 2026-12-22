@@ -155,6 +155,64 @@ class Leaderboard:
 
         self._record_snapshot()
 
+    def record_period_mixed(
+        self,
+        win_loss: list[tuple[str, str]],
+        draws: list[tuple[str, str]] | None = None,
+        *,
+        frozen_ids: set[str] | None = None,
+    ) -> None:
+        """Apply one unified Glicko-2 rating period combining wins, losses, and draws.
+
+        Unlike calling `record_period` followed by `record_period_draws`, this
+        updates every player once per period using a single pre-period snapshot.
+        Players listed in `frozen_ids` still accumulate W/L/D counts and serve
+        as rating anchors for their opponents, without moving their own rating.
+        """
+        draws = draws or []
+        if not win_loss and not draws:
+            return
+
+        frozen = frozen_ids or set()
+        for a, b in win_loss:
+            self.get_or_create(a)
+            self.get_or_create(b)
+        for a, b in draws:
+            self.get_or_create(a)
+            self.get_or_create(b)
+
+        old_glicko: dict[str, GlickoPlayer] = {
+            aid: r.to_glicko_player() for aid, r in self._ratings.items()
+        }
+        match_map: dict[str, list[tuple[GlickoPlayer, float]]] = {aid: [] for aid in self._ratings}
+
+        for winner_id, loser_id in win_loss:
+            if winner_id == loser_id:
+                match_map[winner_id].append((old_glicko[loser_id], 0.5))
+                self._ratings[winner_id].draws += 1
+            else:
+                match_map[winner_id].append((old_glicko[loser_id], 1.0))
+                match_map[loser_id].append((old_glicko[winner_id], 0.0))
+                self._ratings[winner_id].wins += 1
+                self._ratings[loser_id].losses += 1
+
+        for a, b in draws:
+            match_map[a].append((old_glicko[b], 0.5))
+            match_map[b].append((old_glicko[a], 0.5))
+            self._ratings[a].draws += 1
+            self._ratings[b].draws += 1
+
+        for aid, rating in self._ratings.items():
+            if aid in frozen:
+                continue
+            matches = match_map.get(aid, [])
+            if not matches:
+                continue
+            new_player = Glicko2System.update(old_glicko[aid], matches)
+            rating.update_from_glicko(new_player)
+
+        self._record_snapshot()
+
     def save(self) -> None:
         self.ratings_file.parent.mkdir(parents=True, exist_ok=True)
         data = {}

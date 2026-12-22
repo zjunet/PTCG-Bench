@@ -1,0 +1,45 @@
+# Example PTCG-Bench Harbor Arena Roster Configuration
+#
+# Usage:
+#   uv run python -m ptcgbench.harbor.arena --roster harbor_bench/examples/roster.example.yaml
+#
+# Environment variables use ${VAR_NAME} expansion from the host shell so API keys
+# are never hardcoded in config files.
+
+deck: charizard_ex
+seeds: [1, 5]
+symmetric: true
+concurrency: 2
+move_timeout_sec: 300
+player_clock_sec: 1500
+agent_timeout_sec: 2400
+retry_void: 1
+
+players:
+  - label: claude-code:deepseek-chat
+    agent: claude-code
+    model: deepseek-chat
+    env:
+      ANTHROPIC_BASE_URL: "https://api.deepseek.com/anthropic"
+      ANTHROPIC_API_KEY: "${DEEPSEEK_API_KEY}"
+
+  - label: claude-code:deepseek-reasoner
+    agent: claude-code
+    model: deepseek-reasoner
+    env:
+      ANTHROPIC_BASE_URL: "https://api.deepseek.com/anthropic"
+      ANTHROPIC_API_KEY: "${DEEPSEEK_API_KEY}"
+
+  - label: blocking-terminus-2:deepseek-chat
+    agent: blocking-terminus-2
+    model: deepseek/deepseek-chat
+    env:
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY}"
+    agent_kwargs:
+      temperature: 0.7
+
+  # Optional fixed anchor (plays every non-anchor player; never plays other anchors)
+  # - label: oracle
+  #   agent: oracle
+  #   anchor: true
+  #   frozen: true

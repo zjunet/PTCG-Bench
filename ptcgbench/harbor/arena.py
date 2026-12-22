@@ -1,16 +1,27 @@
 """Bidirectional Two-Seat Harbor Arena Controller for PTCG-Bench.
 
-Orchestrates arbitrary Harbor agents (e.g. claude-code, codex, terminus-2,
-oracle) playing PTCG head-to-head in isolated Docker containers against a
-neutral host-side Two-Seat Referee Server, with crash/early-exit forfeit
-protection, per-trial Harbor telemetry, and Glicko-2 leaderboard updates.
+Orchestrates arbitrary Harbor agents (e.g. claude-code, codex, blocking-terminus-2,
+terminus-2, oracle) playing PTCG head-to-head in isolated Docker containers
+against a neutral host-side Two-Seat Referee Server, supporting:
+  - Per-player Roster YAML/JSON configs (independent env vars, model, kwargs, deck)
+  - Infrastructure fault (`void`) isolation + optional retries
+  - Crash/early-exit forfeit protection
+  - Incremental checkpointing & `--resume`
+  - Unified Glicko-2 Leaderboard updates with optional `--global-ratings`,
+    `--inherit-ratings`, `--show`, and frozen anchors.
 
-Example:
+Examples:
+    # CLI players
     uv run python -m ptcgbench.harbor.arena \
-      --players terminus-2:deepseek/deepseek-chat terminus-2:deepseek/deepseek-reasoner \
-      --deck charizard_ex \
-      --seeds 1 \
-      --symmetric
+      --players blocking-terminus-2:deepseek/deepseek-chat blocking-terminus-2:deepseek/deepseek-reasoner \
+      --deck charizard_ex --seeds 1 5 --symmetric --global-ratings
+
+    # Heterogeneous Roster YAML (e.g. Claude Code official vs DeepSeek vs Terminus)
+    uv run python -m ptcgbench.harbor.arena \
+      --roster harbor_bench/examples/roster.example.yaml --global-ratings
+
+    # Show global Arena leaderboard
+    uv run python -m ptcgbench.harbor.arena --show
 """
 
 from __future__ import annotations
@@ -19,40 +30,67 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import shutil
 import socket
 import stat
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import uvicorn
+import yaml
 
 from ptcg.core.enums import PlayerId
 
-from ptcgbench.bench.leaderboard import GameResult, Leaderboard
-from ptcgbench.harbor.arena_session import ArenaMatchConfig, TwoSeatMatch
+from ptcgbench.bench.leaderboard import Leaderboard
 from ptcgbench.harbor.arena_server import create_arena_app
+from ptcgbench.harbor.arena_session import ArenaMatchConfig, TwoSeatMatch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ORACLE_SOURCE = REPO_ROOT / "ptcgbench" / "harbor" / "oracle_player.py"
+DEFAULT_GLOBAL_RATINGS_FILE = Path("bench_data/arena_ratings.json")
+_ENV_VAR_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
+
+_INFRA_EXCEPTIONS = {
+    "AgentSetupTimeoutError",
+    "EnvironmentStartTimeoutError",
+    "DockerBuildError",
+    "ImagePullError",
+    "HealthcheckTimeoutError",
+}
+
+
+def expand_env_vars(value: str, environ: dict[str, str] | None = None) -> str:
+    """Expand `${VAR_NAME}` placeholders using the host environment."""
+    source = environ if environ is not None else os.environ
+
+    def _replace(match: re.Match[str]) -> str:
+        return source.get(match.group(1), "")
+
+    return _ENV_VAR_RE.sub(_replace, value)
 
 
 @dataclass(frozen=True)
 class PlayerSpec:
-    """Parsed specification for an Arena contestant."""
+    """Specification for an Arena contestant (CLI string or Roster YAML entry)."""
 
     label: str
     harbor_agent: str
     model: str | None = None
+    env: dict[str, str] = field(default_factory=dict)
+    agent_kwargs: dict[str, Any] = field(default_factory=dict)
+    deck: str | None = None
+    anchor: bool = False
+    frozen: bool = False
 
     @classmethod
-    def parse(cls, raw: str) -> "PlayerSpec":
+    def parse(cls, raw: str, *, anchor: bool = False, frozen: bool = False) -> "PlayerSpec":
         """Parse specs like 'oracle', 'terminus-2:deepseek/deepseek-chat',
-        or 'custom_name=terminus-2:deepseek/deepseek-chat'."""
+        or 'custom_name=blocking-terminus-2:deepseek/deepseek-chat'."""
         text = raw.strip()
         explicit_label: str | None = None
         if "=" in text:
@@ -68,7 +106,70 @@ class PlayerSpec:
             agent, model = text, None
 
         label = explicit_label or (f"{agent}:{model}" if model else agent)
-        return cls(label=label, harbor_agent=agent, model=model)
+        return cls(
+            label=label,
+            harbor_agent=agent,
+            model=model,
+            anchor=anchor,
+            frozen=frozen,
+        )
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> "PlayerSpec":
+        agent = str(data["agent"]).strip()
+        model = str(data["model"]).strip() if data.get("model") else None
+        label = str(data.get("label") or (f"{agent}:{model}" if model else agent)).strip()
+        raw_env = data.get("env") or {}
+        env = {str(k): str(v) for k, v in raw_env.items()}
+        agent_kwargs = dict(data.get("agent_kwargs") or {})
+        deck = str(data["deck"]).strip() if data.get("deck") else None
+        anchor = bool(data.get("anchor", False))
+        frozen = bool(data.get("frozen", anchor))
+        return cls(
+            label=label,
+            harbor_agent=agent,
+            model=model,
+            env=env,
+            agent_kwargs=agent_kwargs,
+            deck=deck,
+            anchor=anchor,
+            frozen=frozen,
+        )
+
+
+@dataclass(frozen=True)
+class RosterConfig:
+    players: list[PlayerSpec]
+    deck: str = "charizard_ex"
+    seeds: list[int] = field(default_factory=lambda: [1])
+    symmetric: bool = True
+    concurrency: int = 1
+    max_steps: int = 500
+    move_timeout_sec: float = 240.0
+    player_clock_sec: float = 1200.0
+    agent_timeout_sec: float = 1800.0
+    retry_void: int = 0
+
+
+def load_roster(path: Path) -> RosterConfig:
+    """Load an Arena roster from a YAML or JSON file."""
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict) or not raw.get("players"):
+        raise ValueError(f"Roster file {path} must be a mapping with a non-empty 'players' list.")
+    players = [PlayerSpec.from_dict(entry) for entry in raw["players"]]
+    seeds = [int(s) for s in (raw.get("seeds") or [1])]
+    return RosterConfig(
+        players=players,
+        deck=str(raw.get("deck", "charizard_ex")),
+        seeds=seeds,
+        symmetric=bool(raw.get("symmetric", True)),
+        concurrency=int(raw.get("concurrency", 1)),
+        max_steps=int(raw.get("max_steps", 500)),
+        move_timeout_sec=float(raw.get("move_timeout_sec", 240.0)),
+        player_clock_sec=float(raw.get("player_clock_sec", 1200.0)),
+        agent_timeout_sec=float(raw.get("agent_timeout_sec", 1800.0)),
+        retry_void=int(raw.get("retry_void", 0)),
+    )
 
 
 @dataclass(frozen=True)
@@ -79,6 +180,41 @@ class MatchPlan:
     deck1: str
     deck2: str
     seed: int
+
+
+def classify_match_validity(summary: dict[str, Any]) -> tuple[str, str | None]:
+    """Distinguish valid gameplay outcomes from infrastructure/setup failures.
+
+    Returns ("valid", None) for normal completions and gameplay timeouts/forfeits,
+    or ("void", reason) when container setup / infra failures invalidated the game
+    so ratings are never polluted by Docker/network hiccups.
+    """
+    p1_harbor = summary.get("p1_harbor") or {}
+    p2_harbor = summary.get("p2_harbor") or {}
+    for side_label, info in (("player1", p1_harbor), ("player2", p2_harbor)):
+        exc = info.get("exception")
+        if exc in _INFRA_EXCEPTIONS:
+            return "void", f"{side_label}_{exc}"
+
+    reason = str(summary.get("termination_reason") or "")
+    if reason.endswith("_connect_timeout"):
+        return "void", reason
+
+    if not summary.get("finished"):
+        return "void", "unfinished_match"
+
+    # If a trial crashed before making a single decision with non-zero Harbor exit code,
+    # treat it as an infrastructure/auth failure rather than a gameplay loss.
+    p1_out = summary.get("player1") or {}
+    p2_out = summary.get("player2") or {}
+    if reason == "player1_trial_exited_early" and p1_out.get("agent_decisions", 0) == 0:
+        if summary.get("p1_harbor_rc", 0) != 0 or p1_harbor.get("exception"):
+            return "void", "player1_infra_crash_before_move"
+    if reason == "player2_trial_exited_early" and p2_out.get("agent_decisions", 0) == 0:
+        if summary.get("p2_harbor_rc", 0) != 0 or p2_harbor.get("exception"):
+            return "void", "player2_infra_crash_before_move"
+
+    return "valid", None
 
 
 def _pick_free_port() -> int:
@@ -294,7 +430,9 @@ def _scaffold_seat_task(
     (task_dir / "solution").mkdir(parents=True, exist_ok=True)
     (task_dir / "tests").mkdir(parents=True, exist_ok=True)
 
-    (task_dir / "instruction.md").write_text(_render_arena_instruction(plan, side), encoding="utf-8")
+    (task_dir / "instruction.md").write_text(
+        _render_arena_instruction(plan, side), encoding="utf-8"
+    )
     (task_dir / "task.toml").write_text(
         _render_arena_task_toml(
             task_name=task_name,
@@ -311,7 +449,9 @@ def _scaffold_seat_task(
     )
 
     solve_sh = task_dir / "solution" / "solve.sh"
-    solve_sh.write_text("#!/bin/bash\nset -euo pipefail\npython3 /solution/oracle_player.py\n", encoding="utf-8")
+    solve_sh.write_text(
+        "#!/bin/bash\nset -euo pipefail\npython3 /solution/oracle_player.py\n", encoding="utf-8"
+    )
     solve_sh.chmod(solve_sh.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     shutil.copy2(ORACLE_SOURCE, task_dir / "solution" / "oracle_player.py")
 
@@ -367,12 +507,27 @@ async def _run_harbor_seat(
     ]
     if player.model:
         cmd.extend(["-m", player.model])
+    for key, val in player.agent_kwargs.items():
+        cmd.extend(["--ak", f"{key}={val}"])
 
     env = dict(os.environ)
     env.pop("all_proxy", None)
     env.pop("ALL_PROXY", None)
+    # Apply per-player environment overrides (with ${VAR} expansion).
+    for k, v in player.env.items():
+        expanded = expand_env_vars(v, os.environ)
+        if expanded:
+            env[k] = expanded
+        else:
+            env.pop(k, None)
+
     existing_pp = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = f"{REPO_ROOT}:{existing_pp}" if existing_pp else str(REPO_ROOT)
+
+    # Ensure previous retry job folder is clean.
+    target_job_dir = jobs_root / job_name
+    if target_job_dir.exists():
+        shutil.rmtree(target_job_dir)
 
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with open(log_path, "wb") as log_f:
@@ -385,9 +540,10 @@ async def _run_harbor_seat(
         return await proc.wait()
 
 
-async def run_match(
+async def _run_match_attempt(
     *,
     plan: MatchPlan,
+    attempt: int,
     server: EmbeddedArenaServer,
     run_dir: Path,
     image: str,
@@ -400,6 +556,12 @@ async def run_match(
 ) -> dict[str, Any]:
     match_dir = run_dir / "matches" / plan.match_id
     match_dir.mkdir(parents=True, exist_ok=True)
+
+    # Clear stale action log on retry so action_log.jsonl strictly matches final attempt.
+    action_log_path = match_dir / "action_log.jsonl"
+    if action_log_path.exists():
+        action_log_path.unlink()
+
     cfg = ArenaMatchConfig(
         match_id=plan.match_id,
         deck1=plan.deck1,
@@ -412,7 +574,7 @@ async def run_match(
         player_clock_sec=player_clock_sec,
         connect_timeout_sec=300.0,
         outcome_path=match_dir / "outcome.json",
-        action_log_path=match_dir / "action_log.jsonl",
+        action_log_path=action_log_path,
     )
     match = server.register_match(cfg)
 
@@ -441,10 +603,10 @@ async def run_match(
 
     p1_job = f"{plan.match_id}_p1"
     p2_job = f"{plan.match_id}_p2"
-
+    attempt_tag = f" (attempt {attempt})" if attempt > 1 else ""
     print(
-        f"[Arena] Starting {plan.match_id}: P1={plan.p1.label} vs P2={plan.p2.label} "
-        f"(deck={plan.deck1}, seed={plan.seed})",
+        f"[Arena] Starting {plan.match_id}{attempt_tag}: P1={plan.p1.label} vs P2={plan.p2.label} "
+        f"(decks={plan.deck1}/{plan.deck2}, seed={plan.seed})",
         flush=True,
     )
 
@@ -467,8 +629,6 @@ async def run_match(
         )
     )
 
-    # Supervise both seats: if one trial exits before game over, forfeit it so
-    # the opponent never deadlocks waiting for a dead container.
     done_set, pending_set = await asyncio.wait({t1, t2}, return_when=asyncio.FIRST_COMPLETED)
     if pending_set and not match.get_outcome(None)["finished"]:
         exited_side = PlayerId.PLAYER1 if t1 in done_set else PlayerId.PLAYER2
@@ -482,23 +642,61 @@ async def run_match(
     p2_rc = await t2
 
     summary = match.get_outcome(None)
+    summary["attempt"] = attempt
     summary["p1_harbor_rc"] = p1_rc
     summary["p2_harbor_rc"] = p2_rc
     summary["p1_harbor"] = _extract_harbor_trial_metrics(jobs_root / p1_job)
     summary["p2_harbor"] = _extract_harbor_trial_metrics(jobs_root / p2_job)
-    (match_dir / "match_report.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
-    )
+    validity, void_reason = classify_match_validity(summary)
+    summary["validity"] = validity
+    summary["void_reason"] = void_reason
+    summary["completed_at"] = datetime.now(timezone.utc).isoformat()
+    (match_dir / "match_report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     p1_out = summary["player1"]
     p2_out = summary["player2"]
+    tag = f"VOID ({void_reason})" if validity == "void" else f"winner={summary['winner_label']}"
     print(
-        f"[Arena] Finished {plan.match_id}: winner={summary['winner_label']} "
+        f"[Arena] Finished {plan.match_id}: {tag} "
         f"| prizes={p1_out['prizes_taken']}-{p2_out['prizes_taken']} "
         f"| dec=({p1_out['agent_decisions']},{p2_out['agent_decisions']}) "
         f"| reason={summary['termination_reason']} | dur={summary['duration_sec']:.1f}s",
         flush=True,
     )
+    return summary
+
+
+async def run_match(
+    *,
+    plan: MatchPlan,
+    server: EmbeddedArenaServer,
+    run_dir: Path,
+    image: str,
+    referee_host_url: str,
+    max_steps: int,
+    move_timeout_sec: float,
+    player_clock_sec: float,
+    agent_timeout_sec: float,
+    retry_void: int = 0,
+    forfeit_grace_sec: float = 8.0,
+) -> dict[str, Any]:
+    summary: dict[str, Any] = {}
+    for attempt in range(1, max(0, retry_void) + 2):
+        summary = await _run_match_attempt(
+            plan=plan,
+            attempt=attempt,
+            server=server,
+            run_dir=run_dir,
+            image=image,
+            referee_host_url=referee_host_url,
+            max_steps=max_steps,
+            move_timeout_sec=move_timeout_sec,
+            player_clock_sec=player_clock_sec,
+            agent_timeout_sec=agent_timeout_sec,
+            forfeit_grace_sec=forfeit_grace_sec,
+        )
+        if summary.get("validity") == "valid":
+            return summary
     return summary
 
 
@@ -512,11 +710,20 @@ def build_match_plans(
 ) -> list[MatchPlan]:
     if len(players) < 2:
         raise ValueError("Arena requires at least 2 players.")
-    pairs = [
-        (players[i], players[j])
-        for i in range(len(players))
-        for j in range(i + 1, len(players))
-    ]
+
+    anchors = [p for p in players if p.anchor]
+    contenders = [p for p in players if not p.anchor]
+
+    if anchors and contenders:
+        # Anchored mode: every contender faces every anchor; anchors never face each other.
+        pairs = [(c, a) for c in contenders for a in anchors]
+    else:
+        pairs = [
+            (players[i], players[j])
+            for i in range(len(players))
+            for j in range(i + 1, len(players))
+        ]
+
     plans: list[MatchPlan] = []
     idx = 0
     for seed in seeds:
@@ -527,8 +734,8 @@ def build_match_plans(
                     match_id=f"m{idx:02d}_s{seed}_ab",
                     p1=a,
                     p2=b,
-                    deck1=deck1,
-                    deck2=deck2,
+                    deck1=a.deck or deck1,
+                    deck2=b.deck or deck2,
                     seed=seed,
                 )
             )
@@ -539,71 +746,25 @@ def build_match_plans(
                         match_id=f"m{idx:02d}_s{seed}_ba",
                         p1=b,
                         p2=a,
-                        deck1=deck1,
-                        deck2=deck2,
+                        deck1=b.deck or deck1,
+                        deck2=a.deck or deck2,
                         seed=seed,
                     )
                 )
     return plans
 
 
-async def run_arena(args: argparse.Namespace) -> dict[str, Any]:
-    players = [PlayerSpec.parse(p) for p in args.players]
-    plans = build_match_plans(
-        players=players,
-        seeds=args.seeds,
-        deck1=args.deck1 or args.deck,
-        deck2=args.deck2 or args.deck,
-        symmetric=args.symmetric,
-    )
-
-    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H-%M-%S")
-    run_name = args.name or f"arena_{ts}"
-    run_dir = Path(args.output_dir) / run_name
-    run_dir.mkdir(parents=True, exist_ok=True)
-
-    server = EmbeddedArenaServer(host="0.0.0.0", port=args.port)
-    server.start()
-    referee_host_url = f"http://{args.container_host}:{server.port}"
-    print(
-        f"[Arena] Referee listening on 0.0.0.0:{server.port} "
-        f"(containers reach {referee_host_url})",
-        flush=True,
-    )
-
-    sem = asyncio.Semaphore(max(1, args.concurrency))
-
-    async def _bounded_match(plan: MatchPlan) -> dict[str, Any]:
-        async with sem:
-            return await run_match(
-                plan=plan,
-                server=server,
-                run_dir=run_dir,
-                image=args.image,
-                referee_host_url=referee_host_url,
-                max_steps=args.max_steps,
-                move_timeout_sec=args.move_timeout_sec,
-                player_clock_sec=args.player_clock_sec,
-                agent_timeout_sec=args.agent_timeout_sec,
-            )
-
-    try:
-        results = await asyncio.gather(*(_bounded_match(p) for p in plans))
-    finally:
-        server.stop()
-
-    # Update Glicko-2 leaderboard for this Arena run
-    lb = Leaderboard(
-        ratings_file=run_dir / "ratings.json",
-        history_file=run_dir / "rating_history.json",
-    )
-    for player in players:
-        lb.get_or_create(player.label)
-
-    win_loss: list[GameResult] = []
+def _extract_valid_results(
+    matches: list[dict[str, Any]],
+) -> tuple[list[tuple[str, str]], list[tuple[str, str]], int]:
+    win_loss: list[tuple[str, str]] = []
     draws: list[tuple[str, str]] = []
-    for r in results:
-        w = r["winner_label"]
+    void_count = 0
+    for r in matches:
+        if r.get("validity", "valid") != "valid":
+            void_count += 1
+            continue
+        w = r.get("winner_label")
         p1_l, p2_l = r["p1_label"], r["p2_label"]
         if w == p1_l:
             win_loss.append((p1_l, p2_l))
@@ -611,20 +772,206 @@ async def run_arena(args: argparse.Namespace) -> dict[str, Any]:
             win_loss.append((p2_l, p1_l))
         else:
             draws.append((p1_l, p2_l))
+    return win_loss, draws, void_count
 
-    if win_loss:
-        lb.record_period(win_loss)
-    if draws:
-        lb.record_period_draws(draws)
+
+def _save_checkpoint(run_dir: Path, completed_ids: list[str], total_matches: int) -> None:
+    ckpt = {
+        "completed_match_ids": sorted(completed_ids),
+        "n_completed": len(completed_ids),
+        "n_total": total_matches,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+    }
+    (run_dir / "checkpoint.json").write_text(json.dumps(ckpt, indent=2), encoding="utf-8")
+
+
+async def run_arena(args: argparse.Namespace) -> dict[str, Any]:
+    global_ratings_file = Path(args.global_ratings_file)
+    global_history_file = global_ratings_file.with_name(
+        global_ratings_file.stem.replace("ratings", "rating_history") + ".json"
+        if "ratings" in global_ratings_file.stem
+        else f"{global_ratings_file.stem}_history.json"
+    )
+
+    if args.show:
+        lb = Leaderboard(ratings_file=global_ratings_file, history_file=global_history_file)
+        print(lb.display())
+        return {"ratings_file": str(global_ratings_file)}
+
+    # Load players & defaults from --roster or CLI flags
+    if args.roster:
+        rcfg = load_roster(Path(args.roster))
+        players = list(rcfg.players)
+        deck1 = args.deck1 or (args.deck if args.deck is not None else rcfg.deck)
+        deck2 = args.deck2 or (args.deck if args.deck is not None else rcfg.deck)
+        seeds = args.seeds if args.seeds is not None else rcfg.seeds
+        symmetric = args.symmetric if args.symmetric is not None else rcfg.symmetric
+        concurrency = args.concurrency if args.concurrency is not None else rcfg.concurrency
+        max_steps = args.max_steps if args.max_steps is not None else rcfg.max_steps
+        move_timeout_sec = (
+            args.move_timeout_sec if args.move_timeout_sec is not None else rcfg.move_timeout_sec
+        )
+        player_clock_sec = (
+            args.player_clock_sec if args.player_clock_sec is not None else rcfg.player_clock_sec
+        )
+        agent_timeout_sec = (
+            args.agent_timeout_sec
+            if args.agent_timeout_sec is not None
+            else rcfg.agent_timeout_sec
+        )
+        retry_void = args.retry_void if args.retry_void is not None else rcfg.retry_void
+    else:
+        if not args.players:
+            raise ValueError("Provide either --players or --roster.")
+        players = [PlayerSpec.parse(p) for p in args.players]
+        for anc in args.anchors or []:
+            players.append(PlayerSpec.parse(anc, anchor=True, frozen=True))
+        deck_default = args.deck or "charizard_ex"
+        deck1 = args.deck1 or deck_default
+        deck2 = args.deck2 or deck_default
+        seeds = args.seeds if args.seeds is not None else [1]
+        symmetric = True if args.symmetric is None else args.symmetric
+        concurrency = args.concurrency if args.concurrency is not None else 1
+        max_steps = args.max_steps if args.max_steps is not None else 500
+        move_timeout_sec = args.move_timeout_sec if args.move_timeout_sec is not None else 240.0
+        player_clock_sec = args.player_clock_sec if args.player_clock_sec is not None else 1200.0
+        agent_timeout_sec = (
+            args.agent_timeout_sec if args.agent_timeout_sec is not None else 1800.0
+        )
+        retry_void = args.retry_void if args.retry_void is not None else 0
+
+    plans = build_match_plans(
+        players=players,
+        seeds=seeds,
+        deck1=deck1,
+        deck2=deck2,
+        symmetric=symmetric,
+    )
+
+    if args.resume:
+        run_dir = Path(args.resume)
+        run_name = run_dir.name
+        run_dir.mkdir(parents=True, exist_ok=True)
+        print(f"[Arena] Resuming run in {run_dir}", flush=True)
+    else:
+        ts = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H-%M-%S")
+        run_name = args.name or f"arena_{ts}"
+        run_dir = Path(args.output_dir) / run_name
+        run_dir.mkdir(parents=True, exist_ok=True)
+
+    # Check already-completed valid matches when resuming
+    existing_results: dict[str, dict[str, Any]] = {}
+    pending_plans: list[MatchPlan] = []
+    for plan in plans:
+        report_path = run_dir / "matches" / plan.match_id / "match_report.json"
+        if args.resume and report_path.exists():
+            try:
+                prev = json.loads(report_path.read_text(encoding="utf-8"))
+                if prev.get("validity", "valid") == "valid" and prev.get("finished"):
+                    existing_results[plan.match_id] = prev
+                    print(f"[Arena] Skipping completed match {plan.match_id}", flush=True)
+                    continue
+            except Exception:
+                pass
+        pending_plans.append(plan)
+
+    completed_ids = list(existing_results.keys())
+    ckpt_lock = threading.Lock()
+    new_results: dict[str, dict[str, Any]] = {}
+
+    if pending_plans:
+        server = EmbeddedArenaServer(host="0.0.0.0", port=args.port)
+        server.start()
+        referee_host_url = f"http://{args.container_host}:{server.port}"
+        print(
+            f"[Arena] Referee listening on 0.0.0.0:{server.port} "
+            f"(containers reach {referee_host_url})",
+            flush=True,
+        )
+
+        sem = asyncio.Semaphore(max(1, concurrency))
+
+        async def _bounded_match(plan: MatchPlan) -> dict[str, Any]:
+            async with sem:
+                res = await run_match(
+                    plan=plan,
+                    server=server,
+                    run_dir=run_dir,
+                    image=args.image,
+                    referee_host_url=referee_host_url,
+                    max_steps=max_steps,
+                    move_timeout_sec=move_timeout_sec,
+                    player_clock_sec=player_clock_sec,
+                    agent_timeout_sec=agent_timeout_sec,
+                    retry_void=retry_void,
+                )
+                with ckpt_lock:
+                    new_results[plan.match_id] = res
+                    if res.get("validity") == "valid":
+                        completed_ids.append(plan.match_id)
+                    _save_checkpoint(run_dir, completed_ids, len(plans))
+                return res
+
+        try:
+            await asyncio.gather(*(_bounded_match(p) for p in pending_plans))
+        finally:
+            server.stop()
+
+    ordered_results = [
+        existing_results.get(p.match_id) or new_results[p.match_id] for p in plans
+    ]
+    win_loss, draws, void_count = _extract_valid_results(ordered_results)
+    frozen_ids = {p.label for p in players if p.frozen}
+
+    # Per-run Glicko-2 leaderboard: always recompute cleanly from all valid matches in this run
+    # so `--resume` is strictly idempotent and never double-counts previously completed matches.
+    lb = Leaderboard(
+        ratings_file=run_dir / "ratings.json",
+        history_file=run_dir / "rating_history.json",
+    )
+    lb._ratings.clear()
+    lb._history.clear()
+    lb._current_period = 0
+
+    if args.inherit_ratings and global_ratings_file.exists():
+        global_src = Leaderboard(ratings_file=global_ratings_file, history_file=global_history_file)
+        for p in players:
+            r = lb.get_or_create(p.label)
+            if p.label in global_src._ratings:
+                g = global_src._ratings[p.label]
+                r.mu, r.phi, r.sigma = g.mu, g.phi, g.sigma
+    else:
+        for p in players:
+            lb.get_or_create(p.label)
+
+    lb.record_period_mixed(win_loss, draws, frozen_ids=frozen_ids)
     lb.save()
     lb.save_history()
+
+    # Optional global leaderboard update: apply ONLY newly completed valid matches from this invocation
+    # so `--resume --global-ratings` never double-counts matches already merged in an earlier run.
+    new_win_loss, new_draws, _ = _extract_valid_results(list(new_results.values()))
+    if args.global_ratings and (new_win_loss or new_draws):
+        global_lb = Leaderboard(
+            ratings_file=global_ratings_file,
+            history_file=global_history_file,
+        )
+        for p in players:
+            global_lb.get_or_create(p.label)
+        global_lb.record_period_mixed(new_win_loss, new_draws, frozen_ids=frozen_ids)
+        global_lb.save()
+        global_lb.save_history()
+        print(f"[Arena] Updated global ratings at {global_ratings_file}", flush=True)
 
     summary = {
         "run_name": run_name,
         "run_dir": str(run_dir),
         "players": [p.label for p in players],
-        "n_matches": len(results),
-        "matches": results,
+        "frozen_players": sorted(frozen_ids),
+        "n_matches": len(ordered_results),
+        "n_valid_matches": len(win_loss) + len(draws),
+        "n_void_matches": void_count,
+        "matches": ordered_results,
         "ratings": {
             aid: {
                 "mu": round(r.mu, 2),
@@ -640,7 +987,7 @@ async def run_arena(args: argparse.Namespace) -> dict[str, Any]:
     (run_dir / "arena_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     print("\n" + "=" * 72)
-    print("ARENA LEADERBOARD (Glicko-2)")
+    print(f"ARENA LEADERBOARD (Glicko-2) | valid={len(win_loss) + len(draws)}, void={void_count}")
     print("=" * 72)
     print(lb.display())
     print(f"\nFull arena summary written to: {run_dir / 'arena_summary.json'}")
@@ -654,27 +1001,32 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--players",
         nargs="+",
-        required=True,
+        default=None,
         help=(
             "2+ player specs in format '<harbor_agent>' or '<harbor_agent>:<model>' "
-            "(optionally 'label=<agent>:<model>'), e.g. 'oracle' "
-            "'terminus-2:deepseek/deepseek-chat' 'claude-code:anthropic/claude-sonnet-4-6'."
+            "(optionally 'label=<agent>:<model>'). Mutually optional when --roster is set."
         ),
     )
-    parser.add_argument("--deck", default="charizard_ex", help="Default deck for both seats.")
+    parser.add_argument(
+        "--anchors",
+        nargs="*",
+        default=None,
+        help="Optional fixed anchor players (each contender plays every anchor; anchors keep frozen ratings).",
+    )
+    parser.add_argument(
+        "--roster",
+        type=Path,
+        default=None,
+        help="Path to a YAML/JSON roster config with per-player env, model, and agent_kwargs.",
+    )
+    parser.add_argument("--deck", default=None, help="Default deck for both seats.")
     parser.add_argument("--deck1", default=None, help="Override deck for Player 1.")
     parser.add_argument("--deck2", default=None, help="Override deck for Player 2.")
-    parser.add_argument(
-        "--seeds",
-        type=int,
-        nargs="+",
-        default=[1],
-        help="List of game seeds to play (default: [1]).",
-    )
+    parser.add_argument("--seeds", type=int, nargs="+", default=None, help="Game seeds to play.")
     parser.add_argument(
         "--symmetric",
         action="store_true",
-        default=True,
+        default=None,
         help="Play both P1/P2 side orderings per seed (default: True).",
     )
     parser.add_argument(
@@ -684,7 +1036,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Play only one ordering per seed.",
     )
     parser.add_argument(
-        "--concurrency", type=int, default=1, help="Concurrent matches (each launches 2 containers)."
+        "--concurrency", type=int, default=None, help="Concurrent matches (2 containers each)."
     )
     parser.add_argument(
         "--image",
@@ -696,16 +1048,48 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default="host.docker.internal",
         help="Hostname containers use to reach host referee (default: host.docker.internal).",
     )
-    parser.add_argument("--port", type=int, default=0, help="Host referee port (0 = auto free port).")
-    parser.add_argument("--max-steps", type=int, default=500, help="Max total engine steps per match.")
+    parser.add_argument("--port", type=int, default=0, help="Host referee port (0 = auto).")
+    parser.add_argument("--max-steps", type=int, default=None, help="Max total steps per match.")
     parser.add_argument(
-        "--move-timeout-sec", type=float, default=240.0, help="Per-decision timeout in seconds."
+        "--move-timeout-sec", type=float, default=None, help="Per-decision timeout in seconds."
     )
     parser.add_argument(
-        "--player-clock-sec", type=float, default=1200.0, help="Per-player chess clock in seconds."
+        "--player-clock-sec", type=float, default=None, help="Per-player chess clock in seconds."
     )
     parser.add_argument(
-        "--agent-timeout-sec", type=float, default=1800.0, help="Harbor trial agent timeout."
+        "--agent-timeout-sec", type=float, default=None, help="Harbor trial agent timeout."
+    )
+    parser.add_argument(
+        "--retry-void",
+        type=int,
+        default=None,
+        help="Retries for infrastructure-void matches (default: 0).",
+    )
+    parser.add_argument(
+        "--resume",
+        type=Path,
+        default=None,
+        help="Resume a previous Arena run directory, skipping valid completed matches.",
+    )
+    parser.add_argument(
+        "--global-ratings",
+        action="store_true",
+        help="Update the global Arena Glicko-2 ratings file after the run.",
+    )
+    parser.add_argument(
+        "--inherit-ratings",
+        action="store_true",
+        help="Seed initial per-run Glicko-2 ratings from the global ratings file.",
+    )
+    parser.add_argument(
+        "--global-ratings-file",
+        default=str(DEFAULT_GLOBAL_RATINGS_FILE),
+        help=f"Path to global ratings JSON (default: {DEFAULT_GLOBAL_RATINGS_FILE}).",
+    )
+    parser.add_argument(
+        "--show",
+        action="store_true",
+        help="Display the global Arena leaderboard and exit.",
     )
     parser.add_argument(
         "--output-dir", default="jobs/arena", help="Directory to store Arena run artifacts."
