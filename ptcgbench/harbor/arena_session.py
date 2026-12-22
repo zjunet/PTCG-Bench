@@ -23,8 +23,14 @@ from ptcg.core.envs import PokemonTCG
 from ptcg.utils.load_deck import _resolve_deck_path
 
 from ptcgbench.agents.interfaces.observer import StateObserver
-from ptcgbench.agents.interfaces.schema import PlayerObservation, StateObservation
 from ptcgbench.agents.tools.card_query import CardQueryTool
+from ptcgbench.harbor.formatting import (
+    build_compact_player,
+    build_deck_info,
+    format_action,
+    query_card_payload,
+    render_board_text,
+)
 
 
 def _other_side(side: PlayerId) -> PlayerId:
@@ -89,6 +95,13 @@ class TwoSeatMatch:
 
         deck1_path = _resolve_deck(config.deck1)
         deck2_path = _resolve_deck(config.deck2)
+        self._deck_infos: dict[PlayerId, dict[str, Any]] = {
+            PlayerId.PLAYER1: build_deck_info(deck1_path, self._card_query),
+            PlayerId.PLAYER2: build_deck_info(deck2_path, self._card_query),
+        }
+        self._match_card_ids: set[str] = set(self._deck_infos[PlayerId.PLAYER1]["card_ids"]) | set(
+            self._deck_infos[PlayerId.PLAYER2]["card_ids"]
+        )
         random.seed(config.seed)
         self._env = PokemonTCG(
             seed=config.seed,
@@ -256,21 +269,15 @@ class TwoSeatMatch:
 
     def query_card(self, card_id: str) -> dict[str, Any]:
         with self._cond:
-            normalized = card_id.strip()
-            data = self._card_query.query(normalized)
-            if data is None:
-                return {
-                    "ok": False,
-                    "card_id": normalized,
-                    "text": f"Card not found in offline cache: {normalized}",
-                    "data": None,
-                }
-            return {
-                "ok": True,
-                "card_id": normalized,
-                "text": self._card_query.format_result(data),
-                "data": data,
-            }
+            return query_card_payload(
+                self._card_query,
+                card_id,
+                preferred_ids=self._match_card_ids,
+            )
+
+    def get_deck(self, side: PlayerId) -> dict[str, Any]:
+        with self._cond:
+            return dict(self._deck_infos[side])
 
     def query_discard(self, side: PlayerId, player: str = "me") -> dict[str, Any]:
         with self._cond:
@@ -474,13 +481,13 @@ class TwoSeatMatch:
             prompt = self._info.get("prompt")
             if prompt and getattr(prompt, "hidden", False):
                 action = self._rng.choice(available)
-                action_nl = f"[hidden pick] {action.to_nl()}"
+                action_nl = f"[hidden pick] {format_action(action, self._card_query)}"
                 self._step_auto_locked(turn, other, action, action_nl)
                 continue
 
             if self.config.auto_single_action and len(available) == 1:
                 action = available[0]
-                action_nl = f"[only legal action] {action.to_nl()}"
+                action_nl = f"[only legal action] {format_action(action, self._card_query)}"
                 self._step_auto_locked(turn, other, action, action_nl)
                 continue
 
@@ -519,11 +526,7 @@ class TwoSeatMatch:
     # ------------------------------------------------------------------
 
     def _format_single_action(self, action: Any, all_actions: list[Any]) -> str:
-        formatted = self._observer._build_available_actions(all_actions)
-        for candidate, text in zip(all_actions, formatted):
-            if candidate is action:
-                return text
-        return action.to_nl()
+        return format_action(action, self._card_query)
 
     def _build_waiting_payload_locked(
         self, side: PlayerId, *, executed_action: str | None = None
@@ -540,27 +543,6 @@ class TwoSeatMatch:
             "rendered": "Waiting for opponent to finish their turn...",
         }
 
-    def _build_safe_observation_locked(self, side: PlayerId) -> StateObservation:
-        state = self._obs if hasattr(self._obs, "player1") else self._env.gamestate
-        my_player, opp_player = self._get_players_for(side)
-        is_my_turn = (not self._is_game_over()) and (self._current_turn() == side)
-        available = self._current_available_actions() if is_my_turn else []
-        available_nl = self._observer._build_available_actions(available)
-        return StateObservation(
-            turn=state.turn.name.lower() if getattr(state, "turn", None) else "none",
-            turn_number=int(getattr(state, "turn_number", 0)),
-            timestep=int(getattr(state, "timestep", 0)),
-            my=self._observer._build_player_obs(my_player, reveal_hand=True),
-            opponent=self._observer._build_player_obs(opp_player, reveal_hand=False),
-            stadium=state.stadium[0].name if getattr(state, "stadium", None) else None,
-            choosing_card=bool(self._info.get("is_choosing_card", False)) and is_my_turn,
-            choosing_tips=(
-                self._observer._get_choosing_tips(self._info) if is_my_turn else ""
-            ),
-            opponent_last_turn_actions=list(self._opponent_actions_since_last[side]),
-            available_actions=available_nl,
-        )
-
     def _build_state_payload_locked(
         self,
         side: PlayerId,
@@ -568,12 +550,18 @@ class TwoSeatMatch:
         ok: bool,
         message: str | None,
     ) -> dict[str, Any]:
-        obs = self._build_safe_observation_locked(side)
-        indexed_actions = [
-            {"id": idx, "description": desc} for idx, desc in enumerate(obs.available_actions)
-        ]
+        state = self._obs if hasattr(self._obs, "player1") else self._env.gamestate
+        my_player, opp_player = self._get_players_for(side)
         outcome = self._compute_side_outcome_locked(side)
         game_over = outcome["finished"]
+        is_my_turn = (not game_over) and (self._current_turn() == side)
+        available = self._current_available_actions() if is_my_turn else []
+        indexed_actions = [
+            {"id": idx, "description": format_action(act, self._card_query)}
+            for idx, act in enumerate(available)
+        ]
+        choosing_card = bool(self._info.get("is_choosing_card", False)) and is_my_turn
+        choosing_tips = self._observer._get_choosing_tips(self._info) if is_my_turn else ""
 
         payload: dict[str, Any] = {
             "ok": ok,
@@ -581,145 +569,29 @@ class TwoSeatMatch:
             "message": message,
             "game_over": game_over,
             "agent_side": side.name.lower(),
-            "turn_number": obs.turn_number,
+            "turn_number": int(getattr(state, "turn_number", 0)),
             "total_steps": self._total_steps,
             "agent_decisions": self._decisions[side],
             "clock_remaining_sec": round(self._clock_remaining[side], 1),
             "executed_action": self._last_executed[side],
             "auto_executed": list(self._auto_executed_since_last[side]),
             "opponent_actions": list(self._opponent_actions_since_last[side]),
-            "choosing_card": obs.choosing_card,
-            "choosing_tips": obs.choosing_tips,
+            "choosing_card": choosing_card,
+            "choosing_tips": choosing_tips,
             "state": {
-                "stadium": obs.stadium,
-                "my": self._compact_player(obs.my, include_hand=True),
-                "opponent": self._compact_player(obs.opponent, include_hand=False),
+                "stadium": state.stadium[0].name if getattr(state, "stadium", None) else None,
+                "my": build_compact_player(
+                    my_player, include_hand=True, card_query=self._card_query
+                ),
+                "opponent": build_compact_player(
+                    opp_player, include_hand=False, card_query=self._card_query
+                ),
             },
             "available_actions": indexed_actions,
             "outcome": outcome if game_over else None,
         }
-        payload["rendered"] = self._render_compact_text(side, payload, obs)
+        payload["rendered"] = render_board_text(side=side, payload=payload)
         return payload
-
-    def _compact_player(self, player: PlayerObservation, *, include_hand: bool) -> dict[str, Any]:
-        def _compact_pokemon(p) -> dict[str, Any]:
-            item: dict[str, Any] = {
-                "name": p.name,
-                "id": p.id,
-                "hp": p.hp,
-                "energy": list(p.energy),
-            }
-            if p.damage_counters:
-                item["damage_counters"] = p.damage_counters
-            if p.tools:
-                item["tools"] = list(p.tools)
-            return item
-
-        data: dict[str, Any] = {
-            "active": [_compact_pokemon(p) for p in player.active],
-            "bench": [_compact_pokemon(p) for p in player.bench],
-            "hand_count": player.hand_count,
-            "deck_count": player.deck_count,
-            "prize_count": player.prize_count,
-            "discard_count": player.discard_count,
-            "energy_played": player.energy_played,
-            "supporter_played": player.supporter_played,
-            "retreated": player.retreated,
-        }
-        if include_hand:
-            data["hand"] = [{"name": c.name, "id": c.id} for c in player.hand]
-        return data
-
-    def _render_compact_text(
-        self, side: PlayerId, payload: dict[str, Any], obs: StateObservation
-    ) -> str:
-        lines: list[str] = []
-
-        if payload["message"]:
-            prefix = "ERROR: " if not payload["ok"] else "INFO: "
-            lines.append(f"{prefix}{payload['message']}")
-
-        if payload["executed_action"]:
-            lines.append(f"Executed: {payload['executed_action']}")
-        if payload["auto_executed"]:
-            lines.append("Auto-executed:")
-            for item in payload["auto_executed"]:
-                lines.append(f"  - {item}")
-        if payload["opponent_actions"]:
-            lines.append(f"Opponent actions ({len(payload['opponent_actions'])}):")
-            for item in payload["opponent_actions"][-12:]:
-                lines.append(f"  - {item}")
-            if len(payload["opponent_actions"]) > 12:
-                lines.append(
-                    f"  ... ({len(payload['opponent_actions']) - 12} earlier opponent actions omitted; use history)"
-                )
-
-        my = obs.my
-        opp = obs.opponent
-        lines.append(
-            f"Turn {obs.turn_number} | Side: {side.name} | "
-            f"Prizes left: You {my.prize_count} vs Opp {opp.prize_count} | "
-            f"Deck: You {my.deck_count} vs Opp {opp.deck_count} | "
-            f"Discard: You {my.discard_count} vs Opp {opp.discard_count} | "
-            f"Stadium: {obs.stadium or 'None'}"
-        )
-
-        flags: list[str] = []
-        if my.energy_played:
-            flags.append("energy_attached")
-        if my.supporter_played:
-            flags.append("supporter_used")
-        if my.retreated:
-            flags.append("retreated")
-        if flags:
-            lines.append(f"Turn flags: {', '.join(flags)}")
-
-        def _fmt_poke(p) -> str:
-            parts = [f"{p.name} ({p.id}) HP={p.hp}"]
-            if p.damage_counters:
-                parts.append(f"dmg_cnt={p.damage_counters}")
-            if p.energy:
-                parts.append(f"Energy=[{', '.join(p.energy)}]")
-            if p.tools:
-                parts.append(f"Tools=[{', '.join(p.tools)}]")
-            return " ".join(parts)
-
-        your_active = ", ".join(_fmt_poke(p) for p in my.active) if my.active else "Empty"
-        your_bench = ", ".join(_fmt_poke(p) for p in my.bench) if my.bench else "Empty"
-        your_hand = (
-            ", ".join(f"{c.name} ({c.id})" for c in my.hand) if my.hand else "Empty"
-        )
-        opp_active = ", ".join(_fmt_poke(p) for p in opp.active) if opp.active else "Empty"
-        opp_bench = ", ".join(_fmt_poke(p) for p in opp.bench) if opp.bench else "Empty"
-
-        lines.append(f"Your Active: {your_active}")
-        lines.append(f"Your Bench ({len(my.bench)}): {your_bench}")
-        lines.append(f"Your Hand ({my.hand_count}): {your_hand}")
-        lines.append(f"Opp Active: {opp_active}")
-        lines.append(f"Opp Bench ({len(opp.bench)}): {opp_bench}")
-        lines.append(f"Opp Hand: {opp.hand_count} cards (hidden)")
-
-        if payload["game_over"]:
-            outcome = payload["outcome"]
-            lines.append("")
-            lines.append("=== GAME OVER ===")
-            lines.append(
-                f"Result: {outcome['result'].upper()} (win={outcome['win']}) | "
-                f"Prizes left: You {outcome['agent_prizes_remaining']} vs "
-                f"Opp {outcome['opponent_prizes_remaining']} | "
-                f"Steps: {outcome['total_steps']} (your decisions: {outcome['agent_decisions']}) | "
-                f"Reason: {outcome['termination_reason']}"
-            )
-            return "\n".join(lines)
-
-        if obs.choosing_card:
-            lines.append(f"CARD SELECTION PROMPT: {obs.choosing_tips}")
-
-        lines.append(f"Available Actions ({len(payload['available_actions'])}):")
-        for act in payload["available_actions"]:
-            lines.append(f"  [{act['id']}] {act['description']}")
-
-        return "\n".join(lines)
 
     # ------------------------------------------------------------------
     # Outcomes & persistence

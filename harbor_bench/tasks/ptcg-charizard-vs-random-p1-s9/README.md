@@ -1,7 +1,7 @@
-# ptcg-charizard-vs-random-p1-s3
+# ptcg-charizard-vs-random-p1-s9
 
 ## What the agent does
-Plays a full Pokemon TCG game as `player1` using `charizard_ex` against `random` (`charizard_ex`, seed `3`) via the indexed `ptcg` CLI or MCP server. See [instruction.md](instruction.md).
+Plays a full Pokemon TCG game as `player1` using `charizard_ex` against `random` (`charizard_ex`, seed `9`) via the indexed `ptcg` CLI or MCP server. See [instruction.md](instruction.md).
 
 ## Environment
 - Image: `ptcg-bench-harbor:latest` (built from `harbor_bench/docker/Dockerfile`)
@@ -25,8 +25,8 @@ Runs as `root`, copies `/var/lib/ptcg/outcome.json` and `action_log.jsonl` into 
 ## Running
 ```bash
 # Oracle verification
-harbor run -p harbor_bench/tasks/ptcg-charizard-vs-random-p1-s3 -a oracle
+harbor run -p harbor_bench/tasks/ptcg-charizard-vs-random-p1-s9 -a oracle
 
 # DeepSeek evaluation via Terminus-2
-env -u all_proxy -u ALL_PROXY harbor run -p harbor_bench/tasks/ptcg-charizard-vs-random-p1-s3 -a terminus-2 -m deepseek/deepseek-chat
+env -u all_proxy -u ALL_PROXY harbor run -p harbor_bench/tasks/ptcg-charizard-vs-random-p1-s9 -a terminus-2 -m deepseek/deepseek-chat
 ```

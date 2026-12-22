@@ -136,19 +136,21 @@ Win a head-to-head Pokemon Trading Card Game (PTCG) match playing as **{side.nam
 
 A neutral PTCG Arena referee is hosting this live two-player match.
 
-- **If the `ptcg` MCP server tools are available in your tool list, prefer them directly** (`ptcg_get_state`, `ptcg_act`, `ptcg_query_card`, `ptcg_query_discard`, `ptcg_get_history`). Each `ptcg_get_state()` / `ptcg_act(action_id)` call automatically waits for your opponent's turn and returns your next decision state (or `=== GAME OVER ===`).
+- **If the `ptcg` MCP server tools are available in your tool list, prefer them directly** (`ptcg_get_state`, `ptcg_act`, `ptcg_get_deck`, `ptcg_query_card`, `ptcg_query_discard`, `ptcg_get_history`). Each `ptcg_get_state()` / `ptcg_act(action_id)` call automatically waits for your opponent's turn and returns your next decision state (or `=== GAME OVER ===`).
 - **Otherwise, use the `ptcg` CLI via bash**:
-  - `ptcg state` — Get the current board state, your hand, recent opponent actions, and numbered `Available Actions` (automatically waits if it is your opponent's turn).
-  - `ptcg act <action_id>` — Execute action `<action_id>` (zero-based integer from `Available Actions`) and wait for your next turn (or `=== GAME OVER ===`).
-  - `ptcg card <card_id>` — Look up full card text, attacks, abilities, weakness, and retreat cost (e.g. `ptcg card OBF-125`).
+  - `ptcg state` — Get the current board (`[Active]` / `[Bench #N]`, `HP=current/max`, `[no-evolve]` = cannot evolve this turn, `Retreat`, `Weak`, `2-Prize`), your hand, recent opponent actions, and numbered `Available Actions` (automatically waits if it is your opponent's turn).
+  - `ptcg act <action_id>` — Execute action `<action_id>` (zero-based integer from `Available Actions`) and wait for your next turn (or `=== GAME OVER ===`). Do NOT press Ctrl-C while waiting for your opponent's turn.
+  - `ptcg deck` — View your starting 60-card decklist with card counts and exact card IDs.
+  - `ptcg card <id_or_name>` — Look up full card text, attacks, abilities, weakness, and retreat cost by card ID (e.g. `ptcg card PAF-054`) or card name (e.g. `ptcg card "Charizard ex"` or `ptcg card Cleffa`).
   - `ptcg discard [me|opponent]` — Inspect your or your opponent's discard pile.
   - `ptcg history --last 20` — Review recent game actions.
   - `ptcg status` — Check compact game progress, prizes, and remaining clock.
 
 ## Core Pokemon TCG Rules & Strategy Tips
 1. **Win Conditions**: Take all 6 Prize cards, Knock Out all opponent Pokemon in play, or deck out the opponent.
-2. **Per-Turn Limits**: At most 1 Energy from hand, 1 Supporter, 1 Stadium, and 1 Retreat per turn. Basic Pokemon cannot evolve on the turn they enter play. Player 1 cannot attack or play Supporters on Turn 1.
-3. **Key `charizard_ex` Lines**: Establish `Charmander` and `Pidgey` early via `Buddy-Buddy Poffin`, `Arven`, and `Ultra Ball`; use `Rare Candy` to evolve into `Charizard ex` (`Infernal Reign` attaches up to 3 Basic Fire Energy from deck) and `Pidgeot ex` (`Quick Search`). Avoid calling `Pass turn` while productive actions remain.
+2. **Per-Turn Limits & Turn 0**: At most 1 Energy from hand, 1 Supporter, 1 Stadium, and 1 Retreat per turn. Basic Pokemon marked `[no-evolve]` were put into play this turn and cannot evolve yet (they can still attack if they have the required Energy). The player who goes first (randomly chosen; can be PLAYER1 or PLAYER2) cannot attack or play a Supporter on Turn 0 (the opening turn of the game).
+3. **Attack Damage**: Attack descriptions display base damage; dynamic effects (e.g. `Burning Darkness` +30 per opponent Prize taken), Tools (`Defiance Band`), and Weakness apply automatically at resolution.
+4. **Key `charizard_ex` Lines**: Establish `Charmander` and `Pidgey` early via `Buddy-Buddy Poffin`, `Arven`, and `Ultra Ball`; use `Rare Candy` to evolve into `Charizard ex` (`PAF-054`, `Infernal Reign` attaches up to 3 Basic Fire Energy from deck) and `Pidgeot ex` (`OBF-164`, `Quick Search`). Avoid calling `Pass turn` while productive actions remain.
 
 ## Arena Rules & Completion Condition
 - **Play step-by-step yourself.** Do NOT write automated scripts or bots to play on your behalf.
@@ -346,13 +348,17 @@ async def _run_harbor_seat(
     job_name: str,
     log_path: Path,
 ) -> int:
+    agent_arg = player.harbor_agent
+    if agent_arg == "blocking-terminus-2":
+        agent_arg = "harbor_bench.agents.blocking_terminus:BlockingTerminus2"
+
     cmd = [
         "harbor",
         "run",
         "-p",
         str(task_dir),
         "-a",
-        player.harbor_agent,
+        agent_arg,
         "-o",
         str(jobs_root),
         "--job-name",
@@ -365,6 +371,8 @@ async def _run_harbor_seat(
     env = dict(os.environ)
     env.pop("all_proxy", None)
     env.pop("ALL_PROXY", None)
+    existing_pp = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = f"{REPO_ROOT}:{existing_pp}" if existing_pp else str(REPO_ROOT)
 
     log_path.parent.mkdir(parents=True, exist_ok=True)
     with open(log_path, "wb") as log_f:

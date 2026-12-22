@@ -136,9 +136,27 @@ def test_rest_and_mcp_endpoints(tmp_path: Path) -> None:
         "ptcg_get_state",
         "ptcg_act",
         "ptcg_query_card",
+        "ptcg_get_deck",
         "ptcg_query_discard",
         "ptcg_get_history",
     ]
+
+    r_deck = client.get("/api/deck")
+    assert r_deck.status_code == 200
+    assert r_deck.json()["total_cards"] == 60
+    assert "PAF-054" in r_deck.json()["text"]
+
+    r_mcp_deck = client.post(
+        "/mcp",
+        json={
+            "jsonrpc": "2.0",
+            "id": 21,
+            "method": "tools/call",
+            "params": {"name": "ptcg_get_deck", "arguments": {}},
+        },
+    )
+    assert r_mcp_deck.status_code == 200
+    assert "Charizard ex (PAF-054)" in r_mcp_deck.json()["result"]["content"][0]["text"]
 
     r_call_state = client.post(
         "/mcp",

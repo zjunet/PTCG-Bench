@@ -85,6 +85,10 @@ def _handle_arena_mcp_tool(
         res = match.query_card(str(arguments.get("card_id", "")))
         return res["text"], (not res["ok"])
 
+    if name == "ptcg_get_deck":
+        res = match.get_deck(side)
+        return res["text"], False
+
     if name == "ptcg_query_discard":
         res = match.query_discard(side, str(arguments.get("player", "me")))
         return res["text"], (not res["ok"])
@@ -255,7 +259,7 @@ def create_arena_app(admin_token: str | None = None) -> FastAPI:
         status_code = 202 if payload.get("status") == "waiting" else 200
         return JSONResponse(payload, status_code=status_code)
 
-    @app.get("/matches/{match_id}/api/card/{card_id}")
+    @app.get("/matches/{match_id}/api/card/{card_id:path}")
     def api_card(
         match_id: str,
         card_id: str,
@@ -264,6 +268,15 @@ def create_arena_app(admin_token: str | None = None) -> FastAPI:
         match = _get_match(match_id)
         _get_seat(match, authorization)
         return match.query_card(card_id)
+
+    @app.get("/matches/{match_id}/api/deck")
+    def api_deck(
+        match_id: str,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        match = _get_match(match_id)
+        side = _get_seat(match, authorization)
+        return match.get_deck(side)
 
     @app.get("/matches/{match_id}/api/discard/{player}")
     def api_discard(

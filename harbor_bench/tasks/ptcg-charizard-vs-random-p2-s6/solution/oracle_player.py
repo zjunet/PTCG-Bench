@@ -86,8 +86,9 @@ def _score_action(desc: str, payload: dict[str, Any]) -> float:
                     return penalty
             return 50.0
 
-        # Switching active Pokemon (e.g. after retreat or KO)
-        if "active" in tips or "switch" in tips or "bench" in tips and "new active" in tips:
+        # Switching active Pokemon (e.g. after retreat, Prime Catcher, or KO)
+        if "active" in tips or "switch" in tips or ("bench" in tips and "new active" in tips):
+            energy_bonus = 120.0 if "energy=[" in low else 0.0
             for card, weight in [
                 ("charizard ex", 900),
                 ("radiant charizard", 780),
@@ -97,7 +98,7 @@ def _score_action(desc: str, payload: dict[str, Any]) -> float:
                 ("cleffa", 200),
             ]:
                 if card in low:
-                    return float(weight)
+                    return float(weight) + energy_bonus
 
         # Picking cards to put in play / search / evolve / attach energy
         score = 0.0
@@ -120,9 +121,9 @@ def _score_action(desc: str, payload: dict[str, Any]) -> float:
         ]:
             if kw in low:
                 score += weight
-        score += 40.0 * desc.count(",")
+        score += 40.0 * desc.count("], [")
         # Avoid empty choice unless deck is very low
-        if desc.strip().endswith(":") and deck_left > 8:
+        if (desc.strip().endswith(":") or "chose no cards" in low) and deck_left > 8:
             score -= 50.0
         return score
 
@@ -143,9 +144,11 @@ def _score_action(desc: str, payload: dict[str, Any]) -> float:
     if "rare candy" in low:
         return 920.0
 
-    # Retreat pivot when a ready attacker is waiting on bench!
+    # Retreat pivot (or free-retreat Pidgeot ex) when a ready attacker is waiting on bench!
     if "retreated" in low or "retreat" in low:
-        if bench_attacker_ready and active_name in _PIVOT_POKEMON:
+        if bench_attacker_ready and (
+            active_name in _PIVOT_POKEMON or active_name == "Pidgeot ex"
+        ):
             return 860.0
         if active_name == "Cleffa" and deck_left <= 15:
             return 780.0
@@ -187,8 +190,8 @@ def _score_action(desc: str, payload: dict[str, Any]) -> float:
         return 720.0 if deck_left > 6 else 100.0
     if "nest ball" in low:
         return 700.0 if deck_left > 6 else 100.0
-    if "lost vacuum" in low:
-        return 50.0  # avoid needlessly losing own cards/tools
+    if "lost vacuum" in low or "prime catcher" in low:
+        return 50.0  # avoid needlessly losing own tools or switching out an energized attacker
 
     # Energy attachment
     if "attached" in low and "energy" in low:

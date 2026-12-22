@@ -44,8 +44,9 @@ uv run python -m ptcgbench.harbor.arena \
   --symmetric
 
 # 3. Head-to-head LLM agents via Harbor (e.g. deepseek-chat vs deepseek-reasoner)
+#    Use `blocking-terminus-2` for zero-polling tmux execution, or `claude-code` for MCP/sync tools:
 uv run python -m ptcgbench.harbor.arena \
-  --players "chat=terminus-2:deepseek/deepseek-chat" "reasoner=terminus-2:deepseek/deepseek-reasoner" \
+  --players "chat=blocking-terminus-2:deepseek/deepseek-chat" "reasoner=blocking-terminus-2:deepseek/deepseek-reasoner" \
   --deck charizard_ex \
   --seeds 1 \
   --symmetric \

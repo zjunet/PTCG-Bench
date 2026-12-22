@@ -72,7 +72,15 @@ def _request_with_long_poll(
     """Execute request and transparently retry GET /api/state while referee returns 202 waiting."""
     deadline = time.monotonic() + _max_wait_sec()
     status, data = _request_once(method, path, payload=payload)
+    notified_wait = False
     while status == 202 or data.get("status") == "waiting":
+        if not notified_wait:
+            print(
+                "[Waiting for opponent's turn... please wait, do NOT press Ctrl-C]",
+                file=sys.stderr,
+                flush=True,
+            )
+            notified_wait = True
         if time.monotonic() >= deadline:
             print("Timed out waiting for opponent turn.", file=sys.stderr)
             sys.exit(1)
@@ -105,9 +113,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_act.add_argument("action_id", type=int, help="Zero-based index from Available Actions.")
     p_act.add_argument("--json", action="store_true", help="Output raw JSON.")
 
-    p_card = sub.add_parser("card", help="Look up detailed card text by card ID (e.g. OBF-125).")
-    p_card.add_argument("card_id", type=str, help="Card ID shown in parentheses.")
+    p_card = sub.add_parser(
+        "card",
+        help="Look up card text by card ID (e.g. PAF-054) or card name (e.g. 'Charizard ex').",
+    )
+    p_card.add_argument(
+        "query",
+        nargs="+",
+        help="Card ID (e.g. PAF-054, OBF-080) or card name (e.g. Charizard ex).",
+    )
     p_card.add_argument("--json", action="store_true", help="Output raw JSON.")
+
+    p_deck = sub.add_parser(
+        "deck", help="Show your starting 60-card decklist with counts and card IDs."
+    )
+    p_deck.add_argument("--json", action="store_true", help="Output raw JSON.")
 
     p_discard = sub.add_parser("discard", help="Show your or opponent's discard pile.")
     p_discard.add_argument(
@@ -141,8 +161,13 @@ def main(argv: list[str] | None = None) -> None:
         sys.exit(_emit(data, as_json=args.json, text_key="rendered"))
 
     if args.command == "card":
-        encoded = urllib.parse.quote(args.card_id, safe="")
+        query_str = " ".join(args.query)
+        encoded = urllib.parse.quote(query_str, safe="")
         _, data = _request_once("GET", f"/api/card/{encoded}")
+        sys.exit(_emit(data, as_json=args.json, text_key="text"))
+
+    if args.command == "deck":
+        _, data = _request_once("GET", "/api/deck")
         sys.exit(_emit(data, as_json=args.json, text_key="text"))
 
     if args.command == "discard":

@@ -1,9 +1,9 @@
 schema_version = "1.4"
 
 [task]
-name = "ptcg-bench/ptcg-charizard-vs-random-p1-s3"
+name = "ptcg-bench/ptcg-charizard-vs-random-p1-s9"
 version = "1.0.0"
-description = "Play and win a full Pokemon TCG game (charizard_ex vs random, player1, seed 3) via the indexed referee API/MCP."
+description = "Play and win a full Pokemon TCG game (charizard_ex vs random, player1, seed 9) via the indexed referee API/MCP."
 keywords = ["ptcg", "pokemon-tcg", "card-game", "strategy", "mcp", "indexed"]
 
 [metadata]
@@ -31,7 +31,7 @@ PTCG_DECK1 = "charizard_ex"
 PTCG_DECK2 = "charizard_ex"
 PTCG_OPPONENT = "random"
 PTCG_AGENT_SIDE = "player1"
-PTCG_SEED = "3"
+PTCG_SEED = "9"
 PTCG_MAX_STEPS = "500"
 PTCG_AUTO_SINGLE_ACTION = "true"
 

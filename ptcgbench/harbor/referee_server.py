@@ -54,17 +54,30 @@ MCP_TOOLS: list[dict[str, Any]] = [
         "name": "ptcg_query_card",
         "description": (
             "Look up full card text, attacks, abilities, weakness, resistance, and retreat cost "
-            "from the offline card database using a card ID such as 'OBF-125' or 'PAF-007'."
+            "from the offline card database. Accepts either a card ID (e.g. 'PAF-054', 'OBF-080') "
+            "or a card name (e.g. 'Charizard ex', 'Cleffa', 'Manaphy')."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "card_id": {
                     "type": "string",
-                    "description": "Card ID shown in parentheses, e.g. 'OBF-125'.",
+                    "description": "Card ID (e.g. 'PAF-054') or card name (e.g. 'Charizard ex').",
                 }
             },
             "required": ["card_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "ptcg_get_deck",
+        "description": (
+            "View your own starting 60-card decklist with card counts and exact card IDs "
+            "(does not reveal current deck order or prized cards)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
             "additionalProperties": False,
         },
     },
@@ -134,6 +147,10 @@ def _handle_mcp_tool_call(
         res = session.query_card(card_id)
         return res["text"], (not res["ok"])
 
+    if name == "ptcg_get_deck":
+        res = session.get_deck()
+        return res["text"], False
+
     if name == "ptcg_query_discard":
         player = str(arguments.get("player", "me"))
         res = session.query_discard(player)
@@ -174,9 +191,13 @@ def create_app(session: PTCGIndexedSession | None = None) -> FastAPI:
     def api_act(req: ActRequest) -> dict[str, Any]:
         return game_session.act(req.action_id)
 
-    @app.get("/api/card/{card_id}")
+    @app.get("/api/card/{card_id:path}")
     def api_card(card_id: str) -> dict[str, Any]:
         return game_session.query_card(card_id)
+
+    @app.get("/api/deck")
+    def api_deck() -> dict[str, Any]:
+        return game_session.get_deck()
 
     @app.get("/api/discard/{player}")
     def api_discard(player: str) -> dict[str, Any]:

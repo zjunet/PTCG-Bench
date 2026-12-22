@@ -173,7 +173,50 @@ def test_arena_server_auth_202_waiting_and_mcp(tmp_path: Path) -> None:
         json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
     )
     assert r_mcp_tools.status_code == 200
-    assert len(r_mcp_tools.json()["result"]["tools"]) == 5
+    assert len(r_mcp_tools.json()["result"]["tools"]) == 6
+
+    r_deck = client.get(
+        "/matches/m1/api/deck",
+        headers={"Authorization": f"Bearer {p1_tok}"},
+    )
+    assert r_deck.status_code == 200
+    assert r_deck.json()["total_cards"] == 60
+
+
+def test_flexible_card_lookup_and_formatting_fixes(tmp_path: Path) -> None:
+    session = TwoSeatMatch(ArenaMatchConfig(match_id="fmt_test", seed=5))
+
+    # Lookup by card name (exact), unpadded ID, and exact ID
+    by_name = session.query_card("Charizard ex")
+    assert by_name["ok"] is True
+    assert by_name["card_id"] == "PAF-054"
+    assert "Weakness: None" in by_name["text"]
+    assert "Retreat Cost: 2" in by_name["text"]
+
+    by_unpadded = session.query_card("OBF-80")
+    assert by_unpadded["ok"] is True
+    assert by_unpadded["card_id"] == "OBF-080"
+    assert "Free (0 Energy)" in by_unpadded["text"]
+    assert "Retreat Cost: 0" in by_unpadded["text"]
+
+    by_name_cleffa = session.query_card("Cleffa")
+    assert by_name_cleffa["ok"] is True
+    assert by_name_cleffa["card_id"] == "OBF-080"
+
+    fire_energy = session.query_card("SVE-002")
+    assert fire_energy["ok"] is True
+    assert "Type: Basic Energy" in fire_energy["text"]
+    assert "Special Energy" not in fire_energy["text"]
+
+    # Setup phase hides misleading Turn flags: supporter_used and includes card IDs in choices
+    st = session.get_state(PlayerId.PLAYER1, wait_sec=0.05)
+    if st.get("status") == "waiting":
+        st = session.get_state(PlayerId.PLAYER2, wait_sec=0.05)
+    rendered = st["rendered"]
+    assert "(SETUP)" in rendered
+    assert "supporter_used" not in rendered
+    assert "left (0 taken)" in rendered
+    assert any("(" in a["description"] and "-" in a["description"] for a in st["available_actions"])
 
 
 def test_player_spec_and_symmetric_match_plans() -> None:
