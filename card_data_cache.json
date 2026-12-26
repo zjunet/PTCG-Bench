@@ -1,4 +1,18 @@
 {
+  "ASC-192": {
+    "name": "Lillie's Determination",
+    "set_name": "ASC",
+    "number": "192",
+    "card_type": "Supporter",
+    "effect": "Shuffle your hand into your deck. Then, draw 6 cards. If you have exactly 6 Prize cards remaining, draw 8 cards instead."
+  },
+  "ASC-210": {
+    "name": "Team Rocket's Watchtower",
+    "set_name": "ASC",
+    "number": "210",
+    "card_type": "Stadium",
+    "effect": "Pokémon in play (both yours and your opponent's) have no Abilities."
+  },
   "ASR-046": {
     "name": "Radiant Greninja",
     "set_name": "ASR",
@@ -31,7 +45,11 @@
         "name": "Concealed Cards",
         "effect": "You must discard an Energy card from your hand in order to use this Ability. Once during your turn, you may draw 2 cards."
       }
-    ]
+    ],
+    "tags": [
+      "Radiant"
+    ],
+    "rule_box": "Radiant Pokémon Rule: You cannot have more than 1 Radiant Pokémon in your deck."
   },
   "ASR-154": {
     "name": "Switch Cart",
@@ -40,57 +58,6 @@
     "card_type": "Item",
     "img": "https://assets.tcgdex.net/en/swsh/swsh10/154/high.jpg",
     "effect": "Switch your Active Basic Pokémon with 1 of your Benched Pokémon. If you do, heal 30 damage from the Pokémon you moved to your Bench."
-  },
-  "BRS-121": {
-    "name": "Bibarel",
-    "set_name": "BRS",
-    "number": "121",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh9/121/high.jpg",
-    "hp": 120,
-    "stage": "Stage1",
-    "types": [
-      "Colorless"
-    ],
-    "evolve_from": "Bidoof",
-    "retreat": 2,
-    "attacks": [
-      {
-        "name": "Tail Smash",
-        "cost": [
-          "Colorless",
-          "Colorless",
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 100,
-          "suffix": ""
-        },
-        "effect": "Flip a coin. If tails, this attack does nothing."
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Industrious Incisors",
-        "effect": "Once during your turn, you may draw cards until you have 5 cards in your hand."
-      }
-    ]
-  },
-  "BRS-137": {
-    "name": "Collapsed Stadium",
-    "set_name": "BRS",
-    "number": "137",
-    "card_type": "Stadium",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh9/137/high.jpg",
-    "effect": "Each player can't have more than 4 Benched Pokémon. If a player has 5 or more Benched Pokémon, they discard Benched Pokémon until they have 4 Pokémon on the Bench. The player who played this card discards first. If more than one effect changes the number of Benched Pokémon allowed, use the smaller number."
-  },
-  "BRS-151": {
-    "name": "Double Turbo Energy",
-    "set_name": "BRS",
-    "number": "151",
-    "card_type": "Special Energy",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh9/151/high.jpg",
-    "effect": "As long as this card is attached to a Pokémon, it provides ColorlessColorless Energy.\nThe attacks of the Pokémon this card is attached to do 20 less damage to your opponent's Pokémon (before applying Weakness and Resistance)."
   },
   "BRS-040": {
     "name": "Lumineon V",
@@ -160,6 +127,77 @@
       }
     ]
   },
+  "BRS-048": {
+    "name": "Raikou V",
+    "set_name": "BRS",
+    "number": "048",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh9/048/high.jpg",
+    "tags": [
+      "V"
+    ],
+    "hp": 200,
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "attacks": [
+      {
+        "name": "Lightning Rondo",
+        "cost": [
+          "Lightning",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 20,
+          "suffix": "+"
+        },
+        "effect": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fleet-Footed",
+        "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may draw a card."
+      }
+    ]
+  },
+  "BRS-121": {
+    "name": "Bibarel",
+    "set_name": "BRS",
+    "number": "121",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh9/121/high.jpg",
+    "hp": 120,
+    "stage": "Stage1",
+    "types": [
+      "Colorless"
+    ],
+    "evolve_from": "Bidoof",
+    "retreat": 2,
+    "attacks": [
+      {
+        "name": "Tail Smash",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 100,
+          "suffix": ""
+        },
+        "effect": "Flip a coin. If tails, this attack does nothing."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Industrious Incisors",
+        "effect": "Once during your turn, you may draw cards until you have 5 cards in your hand."
+      }
+    ]
+  },
   "BRS-124": {
     "name": "Minccino",
     "set_name": "BRS",
@@ -195,6 +233,22 @@
         }
       }
     ]
+  },
+  "BRS-137": {
+    "name": "Collapsed Stadium",
+    "set_name": "BRS",
+    "number": "137",
+    "card_type": "Stadium",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh9/137/high.jpg",
+    "effect": "Each player can't have more than 4 Benched Pokémon. If a player has 5 or more Benched Pokémon, they discard Benched Pokémon until they have 4 Pokémon on the Bench. The player who played this card discards first. If more than one effect changes the number of Benched Pokémon allowed, use the smaller number."
+  },
+  "BRS-151": {
+    "name": "Double Turbo Energy",
+    "set_name": "BRS",
+    "number": "151",
+    "card_type": "Special Energy",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh9/151/high.jpg",
+    "effect": "As long as this card is attached to a Pokémon, it provides ColorlessColorless Energy.\nThe attacks of the Pokémon this card is attached to do 20 less damage to your opponent's Pokémon (before applying Weakness and Resistance)."
   },
   "BRS-158": {
     "name": "Raichu V",
@@ -237,16 +291,56 @@
       }
     ]
   },
-  "BRS-048": {
-    "name": "Raikou V",
-    "set_name": "BRS",
-    "number": "048",
+  "CRZ-020": {
+    "name": "Radiant Charizard",
+    "set_name": "CRZ",
+    "number": "020",
     "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh9/048/high.jpg",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh12.5/020/high.jpg",
+    "hp": 160,
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "retreat": 3,
+    "attacks": [
+      {
+        "name": "Combustion Blast",
+        "cost": [
+          "Fire",
+          "Colorless",
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 250,
+          "suffix": ""
+        },
+        "effect": "During your next turn, this Pokémon can't use Combustion Blast."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Excited Heart",
+        "effect": "This Pokémon's attacks cost Colorless less for each Prize card your opponent has taken."
+      }
+    ],
+    "tags": [
+      "Radiant"
+    ],
+    "rule_box": "Radiant Pokémon Rule: You cannot have more than 1 Radiant Pokémon in your deck."
+  },
+  "CRZ-045": {
+    "name": "Rotom V",
+    "set_name": "CRZ",
+    "number": "045",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh12.5/045/high.jpg",
     "tags": [
       "V"
     ],
-    "hp": 200,
+    "hp": 190,
     "stage": "Basic",
     "types": [
       "Lightning"
@@ -254,22 +348,22 @@
     "retreat": 1,
     "attacks": [
       {
-        "name": "Lightning Rondo",
+        "name": "Scrap Short",
         "cost": [
           "Lightning",
-          "Colorless"
+          "Lightning"
         ],
         "damage": {
-          "amount": 20,
+          "amount": 40,
           "suffix": "+"
         },
-        "effect": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+        "effect": "Put any number of Pokémon Tool cards from your discard pile in the Lost Zone. This attack does 40 more damage for each card you put in the Lost Zone in this way."
       }
     ],
     "abilities": [
       {
-        "name": "Fleet-Footed",
-        "effect": "Once during your turn, if this Pokémon is in the Active Spot, you may draw a card."
+        "name": "Instant Charge",
+        "effect": "Once during your turn, you may draw 3 cards. If you use this Ability, your turn ends."
       }
     ]
   },
@@ -322,78 +416,6 @@
     "img": "https://assets.tcgdex.net/en/swsh/swsh12.5/135/high.jpg",
     "effect": "You can use this card only if you put another card from your hand in the Lost Zone.\nChoose a Pokémon Tool attached to any Pokémon, or any Stadium in play, and put it in the Lost Zone."
   },
-  "CRZ-020": {
-    "name": "Radiant Charizard",
-    "set_name": "CRZ",
-    "number": "020",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh12.5/020/high.jpg",
-    "hp": 160,
-    "stage": "Basic",
-    "types": [
-      "Fire"
-    ],
-    "retreat": 3,
-    "attacks": [
-      {
-        "name": "Combustion Blast",
-        "cost": [
-          "Fire",
-          "Colorless",
-          "Colorless",
-          "Colorless",
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 250,
-          "suffix": ""
-        },
-        "effect": "During your next turn, this Pokémon can't use Combustion Blast."
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Excited Heart",
-        "effect": "This Pokémon's attacks cost Colorless less for each Prize card your opponent has taken."
-      }
-    ]
-  },
-  "CRZ-045": {
-    "name": "Rotom V",
-    "set_name": "CRZ",
-    "number": "045",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh12.5/045/high.jpg",
-    "tags": [
-      "V"
-    ],
-    "hp": 190,
-    "stage": "Basic",
-    "types": [
-      "Lightning"
-    ],
-    "retreat": 1,
-    "attacks": [
-      {
-        "name": "Scrap Short",
-        "cost": [
-          "Lightning",
-          "Lightning"
-        ],
-        "damage": {
-          "amount": 40,
-          "suffix": "+"
-        },
-        "effect": "Put any number of Pokémon Tool cards from your discard pile in the Lost Zone. This attack does 40 more damage for each card you put in the Lost Zone in this way."
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Instant Charge",
-        "effect": "Once during your turn, you may draw 3 cards. If you use this Ability, your turn ends."
-      }
-    ]
-  },
   "JTG-056": {
     "name": "Lillie's Clefairy ex",
     "set_name": "JTG",
@@ -426,14 +448,6 @@
         "effect": "The Weakness of each of your opponent's {N} Pokémon in play is now {P}. (Apply Weakness as ×2.)"
       }
     ]
-  },
-  "LOR-171": {
-    "name": "Gift Energy",
-    "set_name": "LOR",
-    "number": "171",
-    "card_type": "Special Energy",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh11/171/high.jpg",
-    "effect": "As long as this card is attached to a Pokémon, it provides Colorless Energy.\nIf the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, draw cards until you have 7 cards in your hand."
   },
   "LOR-143": {
     "name": "Snorlax",
@@ -469,65 +483,13 @@
       }
     ]
   },
-  "MEW-151": {
-    "name": "Mew ex",
-    "set_name": "MEW",
-    "number": "151",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv03.5/151/high.jpg",
-    "hp": 180,
-    "stage": "Basic",
-    "types": [
-      "Psychic"
-    ],
-    "retreat": 0,
-    "attacks": [
-      {
-        "name": "Genome Hacking",
-        "cost": [
-          "Colorless",
-          "Colorless",
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 0,
-          "suffix": ""
-        },
-        "effect": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Restart",
-        "effect": "Once during your turn, you may draw cards until you have 3 cards in your hand."
-      }
-    ]
-  },
-  "MEW-017": {
-    "name": "Pidgeotto",
-    "set_name": "MEW",
-    "number": "017",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv03.5/017/high.jpg",
-    "hp": 80,
-    "stage": "Stage1",
-    "types": [
-      "Colorless"
-    ],
-    "evolve_from": "Pidgey",
-    "retreat": 0,
-    "attacks": [
-      {
-        "name": "Flap",
-        "cost": [
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 20,
-          "suffix": ""
-        }
-      }
-    ]
+  "LOR-171": {
+    "name": "Gift Energy",
+    "set_name": "LOR",
+    "number": "171",
+    "card_type": "Special Energy",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh11/171/high.jpg",
+    "effect": "As long as this card is attached to a Pokémon, it provides Colorless Energy.\nIf the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, draw cards until you have 7 cards in your hand."
   },
   "MEW-016": {
     "name": "Pidgey",
@@ -566,13 +528,31 @@
       }
     ]
   },
-  "MEW-165": {
-    "name": "Rigid Band",
+  "MEW-017": {
+    "name": "Pidgeotto",
     "set_name": "MEW",
-    "number": "165",
-    "card_type": "Pokémon Tool",
-    "img": "https://assets.tcgdex.net/en/sv/sv03.5/165/high.jpg",
-    "effect": "The Stage 1 Pokémon this card is attached to takes 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance)."
+    "number": "017",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv03.5/017/high.jpg",
+    "hp": 80,
+    "stage": "Stage1",
+    "types": [
+      "Colorless"
+    ],
+    "evolve_from": "Pidgey",
+    "retreat": 0,
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 20,
+          "suffix": ""
+        }
+      }
+    ]
   },
   "MEW-123": {
     "name": "Scyther",
@@ -612,13 +592,47 @@
       }
     ]
   },
-  "OBF-186": {
-    "name": "Arven",
-    "set_name": "OBF",
-    "number": "186",
-    "card_type": "Supporter",
-    "img": "https://assets.tcgdex.net/en/sv/sv03/186/high.jpg",
-    "effect": "Search your deck for an Item card and a Pokémon Tool card, reveal them, and put them into your hand. Then, shuffle your deck."
+  "MEW-151": {
+    "name": "Mew ex",
+    "set_name": "MEW",
+    "number": "151",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv03.5/151/high.jpg",
+    "hp": 180,
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 0,
+    "attacks": [
+      {
+        "name": "Genome Hacking",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 0,
+          "suffix": ""
+        },
+        "effect": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Restart",
+        "effect": "Once during your turn, you may draw cards until you have 3 cards in your hand."
+      }
+    ]
+  },
+  "MEW-165": {
+    "name": "Rigid Band",
+    "set_name": "MEW",
+    "number": "165",
+    "card_type": "Pokémon Tool",
+    "img": "https://assets.tcgdex.net/en/sv/sv03.5/165/high.jpg",
+    "effect": "The Stage 1 Pokémon this card is attached to takes 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance)."
   },
   "OBF-026": {
     "name": "Charmander",
@@ -670,48 +684,6 @@
       }
     ]
   },
-  "OBF-189": {
-    "name": "Letter of Encouragement",
-    "set_name": "OBF",
-    "number": "189",
-    "card_type": "Item",
-    "img": "https://assets.tcgdex.net/en/sv/sv03/189/high.jpg",
-    "effect": "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nSearch your deck for up to 3 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
-  },
-  "OBF-164": {
-    "name": "Pidgeot ex",
-    "set_name": "OBF",
-    "number": "164",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv03/164/high.jpg",
-    "hp": 280,
-    "stage": "Stage2",
-    "types": [
-      "Colorless"
-    ],
-    "evolve_from": "Pidgeotto",
-    "retreat": 0,
-    "attacks": [
-      {
-        "name": "Blustery Wind",
-        "cost": [
-          "Colorless",
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 120,
-          "suffix": ""
-        },
-        "effect": "You may discard a Stadium in play."
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Quick Search",
-        "effect": "Once during your turn, you may search your deck for a card and put it into your hand. Then, shuffle your deck. You can't use more than 1 Quick Search Ability each turn."
-      }
-    ]
-  },
   "OBF-141": {
     "name": "Scizor",
     "set_name": "OBF",
@@ -750,39 +722,62 @@
       }
     ]
   },
-  "PAF-054": {
-    "name": "Charizard ex",
-    "set_name": "PAF",
-    "number": "054",
+  "OBF-164": {
+    "name": "Pidgeot ex",
+    "set_name": "OBF",
+    "number": "164",
     "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv04.5/054/high.jpg",
-    "hp": 330,
+    "img": "https://assets.tcgdex.net/en/sv/sv03/164/high.jpg",
+    "hp": 280,
     "stage": "Stage2",
     "types": [
-      "Darkness"
+      "Colorless"
     ],
-    "evolve_from": "Charmeleon",
-    "retreat": 2,
+    "evolve_from": "Pidgeotto",
+    "retreat": 0,
     "attacks": [
       {
-        "name": "Burning Darkness",
+        "name": "Blustery Wind",
         "cost": [
-          "Fire",
-          "Fire"
+          "Colorless",
+          "Colorless"
         ],
         "damage": {
-          "amount": 180,
-          "suffix": "+"
+          "amount": 120,
+          "suffix": ""
         },
-        "effect": "This attack does 30 more damage for each Prize card your opponent has taken."
+        "effect": "You may discard a Stadium in play."
       }
     ],
     "abilities": [
       {
-        "name": "Infernal Reign",
-        "effect": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 3 Basic {R} Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+        "name": "Quick Search",
+        "effect": "Once during your turn, you may search your deck for a card and put it into your hand. Then, shuffle your deck. You can't use more than 1 Quick Search Ability each turn."
       }
     ]
+  },
+  "OBF-186": {
+    "name": "Arven",
+    "set_name": "OBF",
+    "number": "186",
+    "card_type": "Supporter",
+    "img": "https://assets.tcgdex.net/en/sv/sv03/186/high.jpg",
+    "effect": "Search your deck for an Item card and a Pokémon Tool card, reveal them, and put them into your hand. Then, shuffle your deck."
+  },
+  "OBF-189": {
+    "name": "Letter of Encouragement",
+    "set_name": "OBF",
+    "number": "189",
+    "card_type": "Item",
+    "img": "https://assets.tcgdex.net/en/sv/sv03/189/high.jpg",
+    "effect": "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nSearch your deck for up to 3 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+  },
+  "OBF-196": {
+    "name": "Town Store",
+    "set_name": "OBF",
+    "number": "196",
+    "card_type": "Stadium",
+    "effect": "Once during each player's turn, that player may search their deck for a Pokémon Tool card, reveal it, and put it into their hand. Then, that player shuffles their deck."
   },
   "PAF-007": {
     "name": "Charmander",
@@ -854,6 +849,77 @@
       }
     ]
   },
+  "PAF-027": {
+    "name": "Ralts",
+    "set_name": "PAF",
+    "number": "027",
+    "card_type": "Pokémon",
+    "hp": 70,
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 1,
+    "weakness": {
+      "type": [
+        "Darkness"
+      ],
+      "value": "×2"
+    },
+    "resistance": {
+      "type": [
+        "Fighting"
+      ],
+      "value": "-30"
+    },
+    "attacks": [
+      {
+        "name": "Psyshot",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 30,
+          "suffix": ""
+        }
+      }
+    ]
+  },
+  "PAF-054": {
+    "name": "Charizard ex",
+    "set_name": "PAF",
+    "number": "054",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv04.5/054/high.jpg",
+    "hp": 330,
+    "stage": "Stage2",
+    "types": [
+      "Darkness"
+    ],
+    "evolve_from": "Charmeleon",
+    "retreat": 2,
+    "attacks": [
+      {
+        "name": "Burning Darkness",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": {
+          "amount": 180,
+          "suffix": "+"
+        },
+        "effect": "This attack does 30 more damage for each Prize card your opponent has taken."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Infernal Reign",
+        "effect": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may search your deck for up to 3 Basic {R} Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+      }
+    ]
+  },
   "PAF-080": {
     "name": "Iono",
     "set_name": "PAF",
@@ -902,13 +968,12 @@
     "img": "https://assets.tcgdex.net/en/sv/sv02/171/high.jpg",
     "effect": "Once during each player's turn, that player may search their deck for a Basic Pokémon that doesn't have a Rule Box and put it onto their Bench. Then, that player shuffles their deck. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)"
   },
-  "PAL-265": {
-    "name": "Boss's Orders",
+  "PAL-173": {
+    "name": "Bravery Charm",
     "set_name": "PAL",
-    "number": "265",
-    "card_type": "Supporter",
-    "img": "https://assets.tcgdex.net/en/sv/sv02/265/high.jpg",
-    "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot."
+    "number": "173",
+    "card_type": "Pokémon Tool",
+    "effect": "The Basic Pokémon this card is attached to gets +50 HP."
   },
   "PAL-183": {
     "name": "Great Ball",
@@ -918,6 +983,22 @@
     "img": "https://assets.tcgdex.net/en/sv/sv02/183/high.jpg",
     "effect": "Look at the top 7 cards of your deck. You may reveal a Pokémon you find there and put it into your hand. Shuffle the other cards back into your deck."
   },
+  "PAL-188": {
+    "name": "Super Rod",
+    "set_name": "PAL",
+    "number": "188",
+    "card_type": "Item",
+    "img": "https://assets.tcgdex.net/en/sv/sv02/188/high.jpg",
+    "effect": "Shuffle up to 3 in any combination of Pokémon and Basic Energy cards from your discard pile into your deck."
+  },
+  "PAL-189": {
+    "name": "Superior Energy Retrieval",
+    "set_name": "PAL",
+    "number": "189",
+    "card_type": "Item",
+    "img": "https://assets.tcgdex.net/en/sv/sv02/189/high.jpg",
+    "effect": "You can use this card only if you discard 2 other cards from your hand.\n\nPut up to 4 Basic Energy cards from your discard pile into your hand. (You can't choose a card you discarded with the effect of this card.)"
+  },
   "PAL-190": {
     "name": "Jet Energy",
     "set_name": "PAL",
@@ -925,6 +1006,14 @@
     "card_type": "Special Energy",
     "img": "https://assets.tcgdex.net/en/sv/sv02/190/high.jpg",
     "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nWhen you attach this card from your hand to 1 of your Benched Pokémon, switch that Pokémon with your Active Pokémon."
+  },
+  "PAL-193": {
+    "name": "Therapeutic Energy",
+    "set_name": "PAL",
+    "number": "193",
+    "card_type": "Special Energy",
+    "img": "https://assets.tcgdex.net/en/sv/sv02/193/high.jpg",
+    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nThe Pokémon this card is attached to recovers from being Asleep, Confused, or Paralyzed and can't be affected by those Special Conditions."
   },
   "PAL-264": {
     "name": "Squawkabilly ex",
@@ -958,45 +1047,147 @@
       }
     ]
   },
-  "PAL-188": {
-    "name": "Super Rod",
+  "PAL-265": {
+    "name": "Boss's Orders",
     "set_name": "PAL",
-    "number": "188",
-    "card_type": "Item",
-    "img": "https://assets.tcgdex.net/en/sv/sv02/188/high.jpg",
-    "effect": "Shuffle up to 3 in any combination of Pokémon and Basic Energy cards from your discard pile into your deck."
+    "number": "265",
+    "card_type": "Supporter",
+    "img": "https://assets.tcgdex.net/en/sv/sv02/265/high.jpg",
+    "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot."
   },
-  "PAL-189": {
-    "name": "Superior Energy Retrieval",
-    "set_name": "PAL",
-    "number": "189",
-    "card_type": "Item",
-    "img": "https://assets.tcgdex.net/en/sv/sv02/189/high.jpg",
-    "effect": "You can use this card only if you discard 2 other cards from your hand.\n\nPut up to 4 Basic Energy cards from your discard pile into your hand. (You can't choose a card you discarded with the effect of this card.)"
-  },
-  "PAL-193": {
-    "name": "Therapeutic Energy",
-    "set_name": "PAL",
-    "number": "193",
-    "card_type": "Special Energy",
-    "img": "https://assets.tcgdex.net/en/sv/sv02/193/high.jpg",
-    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nThe Pokémon this card is attached to recovers from being Asleep, Confused, or Paralyzed and can't be affected by those Special Conditions."
-  },
-  "PAR-160": {
-    "name": "Counter Catcher",
+  "PAR-056": {
+    "name": "Iron Bundle",
     "set_name": "PAR",
-    "number": "160",
-    "card_type": "Item",
-    "img": "https://assets.tcgdex.net/en/sv/sv04/160/high.jpg",
-    "effect": "You can use this card only if you have more Prize cards remaining than your opponent.\n\nSwitch in 1 of your opponent's Benched Pokémon to the Active Spot."
+    "number": "056",
+    "card_type": "Pokémon",
+    "hp": 100,
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": {
+      "type": [
+        "Lightning"
+      ],
+      "value": "×2"
+    },
+    "attacks": [
+      {
+        "name": "Refrigerated Stream",
+        "cost": [
+          "Water",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 80,
+          "suffix": ""
+        },
+        "effect": "If the Defending Pokémon is an Evolution Pokémon, it can't attack during your opponent's next turn."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hyper Blower",
+        "effect": "Once during your turn, if this Pokémon is on your Bench, you may switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.) If you do, discard this Pokémon and all attached cards."
+      }
+    ]
   },
-  "PAR-163": {
-    "name": "Earthen Vessel",
+  "PAR-086": {
+    "name": "Scream Tail",
     "set_name": "PAR",
-    "number": "163",
-    "card_type": "Item",
-    "img": "https://assets.tcgdex.net/en/sv/sv04/163/high.jpg",
-    "effect": "You can use this card only if you discard another card from your hand.\n\nSearch your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+    "number": "086",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv04/086/high.jpg",
+    "hp": 90,
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 1,
+    "attacks": [
+      {
+        "name": "Slap",
+        "cost": [
+          "Psychic"
+        ],
+        "damage": {
+          "amount": 30,
+          "suffix": ""
+        }
+      },
+      {
+        "name": "Roaring Scream",
+        "cost": [
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 0,
+          "suffix": ""
+        },
+        "effect": "This attack does 20 damage to 1 of your opponent's Pokémon for each damage counter on this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+      }
+    ]
+  },
+  "PAR-088": {
+    "name": "Gimmighoul",
+    "set_name": "PAR",
+    "number": "088",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv04/088/high.jpg",
+    "hp": 70,
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "retreat": 2,
+    "attacks": [
+      {
+        "name": "Continuous Coin Toss",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 20,
+          "suffix": "×"
+        },
+        "effect": "Flip a coin until you get tails. This attack does 20 damage for each heads."
+      }
+    ]
+  },
+  "PAR-126": {
+    "name": "Jirachi",
+    "set_name": "PAR",
+    "number": "126",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv04/126/high.jpg",
+    "hp": 70,
+    "stage": "Basic",
+    "types": [
+      "Metal"
+    ],
+    "retreat": 1,
+    "attacks": [
+      {
+        "name": "Charge Energy",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 0,
+          "suffix": ""
+        },
+        "effect": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Stellar Veil",
+        "effect": "Prevent all damage counters from being placed on your Benched Pokémon by effects of attacks used by your opponent's Basic Pokémon."
+      }
+    ]
   },
   "PAR-139": {
     "name": "Gholdengo ex",
@@ -1031,31 +1222,43 @@
       }
     ]
   },
-  "PAR-088": {
-    "name": "Gimmighoul",
+  "PAR-160": {
+    "name": "Counter Catcher",
     "set_name": "PAR",
-    "number": "088",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv04/088/high.jpg",
-    "hp": 70,
-    "stage": "Basic",
-    "types": [
-      "Psychic"
-    ],
-    "retreat": 2,
-    "attacks": [
-      {
-        "name": "Continuous Coin Toss",
-        "cost": [
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 20,
-          "suffix": "×"
-        },
-        "effect": "Flip a coin until you get tails. This attack does 20 damage for each heads."
-      }
-    ]
+    "number": "160",
+    "card_type": "Item",
+    "img": "https://assets.tcgdex.net/en/sv/sv04/160/high.jpg",
+    "effect": "You can use this card only if you have more Prize cards remaining than your opponent.\n\nSwitch in 1 of your opponent's Benched Pokémon to the Active Spot."
+  },
+  "PAR-162": {
+    "name": "Defiance Vest",
+    "set_name": "PAR",
+    "number": "162",
+    "card_type": "Pokémon Tool",
+    "img": "https://assets.tcgdex.net/en/sv/sv04/162/high.jpg",
+    "effect": "If you have more Prize cards remaining than your opponent, the Pokémon this card is attached to takes 40 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance)."
+  },
+  "PAR-163": {
+    "name": "Earthen Vessel",
+    "set_name": "PAR",
+    "number": "163",
+    "card_type": "Item",
+    "img": "https://assets.tcgdex.net/en/sv/sv04/163/high.jpg",
+    "effect": "You can use this card only if you discard another card from your hand.\n\nSearch your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+  },
+  "PAR-166": {
+    "name": "Luxurious Cape",
+    "set_name": "PAR",
+    "number": "166",
+    "card_type": "Pokémon Tool",
+    "effect": "If the Pokémon this card is attached to doesn't have a Rule Box, it gets +100 HP."
+  },
+  "PAR-178": {
+    "name": "Technical Machine: Evolution",
+    "set_name": "PAR",
+    "number": "178",
+    "card_type": "Pokémon Tool",
+    "effect": "The Pokémon this card is attached to can use the attack on this card. (Dangerous Evolution: Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon. This counts as evolving this Pokémon. Then, shuffle your deck.)"
   },
   "PAR-248": {
     "name": "Iron Hands ex",
@@ -1098,38 +1301,6 @@
       }
     ]
   },
-  "PAR-126": {
-    "name": "Jirachi",
-    "set_name": "PAR",
-    "number": "126",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv04/126/high.jpg",
-    "hp": 70,
-    "stage": "Basic",
-    "types": [
-      "Metal"
-    ],
-    "retreat": 1,
-    "attacks": [
-      {
-        "name": "Charge Energy",
-        "cost": [
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 0,
-          "suffix": ""
-        },
-        "effect": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Stellar Veil",
-        "effect": "Prevent all damage counters from being placed on your Benched Pokémon by effects of attacks used by your opponent's Basic Pokémon."
-      }
-    ]
-  },
   "PAR-257": {
     "name": "Professor Turo's Scenario",
     "set_name": "PAR",
@@ -1137,51 +1308,6 @@
     "card_type": "Supporter",
     "img": "https://assets.tcgdex.net/en/sv/sv04/257/high.jpg",
     "effect": "Put 1 of your Pokémon in play into your hand. (Discard all cards attached to that Pokémon.)"
-  },
-  "PAR-086": {
-    "name": "Scream Tail",
-    "set_name": "PAR",
-    "number": "086",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv04/086/high.jpg",
-    "hp": 90,
-    "stage": "Basic",
-    "types": [
-      "Psychic"
-    ],
-    "retreat": 1,
-    "attacks": [
-      {
-        "name": "Slap",
-        "cost": [
-          "Psychic"
-        ],
-        "damage": {
-          "amount": 30,
-          "suffix": ""
-        }
-      },
-      {
-        "name": "Roaring Scream",
-        "cost": [
-          "Psychic",
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 0,
-          "suffix": ""
-        },
-        "effect": "This attack does 20 damage to 1 of your opponent's Pokémon for each damage counter on this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
-      }
-    ]
-  },
-  "PAR-162": {
-    "name": "Defiance Vest",
-    "set_name": "PAR",
-    "number": "162",
-    "card_type": "Pokémon Tool",
-    "img": "https://assets.tcgdex.net/en/sv/sv04/162/high.jpg",
-    "effect": "If you have more Prize cards remaining than your opponent, the Pokémon this card is attached to takes 40 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance)."
   },
   "PGO-029": {
     "name": "Zapdos",
@@ -1250,6 +1376,13 @@
       }
     ]
   },
+  "SFA-061": {
+    "name": "Night Stretcher",
+    "set_name": "SFA",
+    "number": "061",
+    "card_type": "Item",
+    "effect": "Put a Pokémon or a Basic Energy card from your discard pile into your hand."
+  },
   "SFA-092": {
     "name": "Fezandipiti ex",
     "set_name": "SFA",
@@ -1284,55 +1417,43 @@
       }
     ]
   },
-  "SIT-147": {
-    "name": "Archeops",
+  "SIT-068": {
+    "name": "Kirlia",
     "set_name": "SIT",
-    "number": "147",
+    "number": "068",
     "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh12/147/high.jpg",
-    "hp": 150,
-    "stage": "Stage2",
+    "hp": 80,
+    "stage": "Stage1",
     "types": [
-      "Colorless"
+      "Psychic"
     ],
-    "evolve_from": "Archen",
-    "retreat": 1,
+    "evolve_from": "Ralts",
+    "retreat": 2,
+    "weakness": {
+      "type": [
+        "Metal"
+      ],
+      "value": "×2"
+    },
     "attacks": [
       {
-        "name": "Speed Wing",
+        "name": "Slap",
         "cost": [
-          "Colorless",
-          "Colorless",
+          "Psychic",
           "Colorless"
         ],
         "damage": {
-          "amount": 120,
+          "amount": 30,
           "suffix": ""
         }
       }
     ],
     "abilities": [
       {
-        "name": "Primal Turbo",
-        "effect": "Once during your turn, you may search your deck for up to 2 Special Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck."
+        "name": "Refinement",
+        "effect": "Once during your turn, you may discard a card from your hand. If you do, draw 2 cards."
       }
     ]
-  },
-  "SIT-153": {
-    "name": "Capturing Aroma",
-    "set_name": "SIT",
-    "number": "153",
-    "card_type": "Item",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh12/153/high.jpg",
-    "effect": "Flip a coin. If heads, search your deck for an Evolution Pokémon, reveal it, and put it into your hand. If tails, search your deck for a Basic Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
-  },
-  "SIT-156": {
-    "name": "Forest Seal Stone",
-    "set_name": "SIT",
-    "number": "156",
-    "card_type": "Pokémon Tool",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh12/156/high.jpg",
-    "effect": "The Pokémon V this card is attached to can use the VSTAR Power on this card.\nStar Alchemy\nDuring your turn, you may search your deck for a card and put it into your hand. Then, shuffle your deck. (You can't use more than 1 VSTAR Power in a game.)"
   },
   "SIT-138": {
     "name": "Lugia V",
@@ -1410,6 +1531,56 @@
       }
     ]
   },
+  "SIT-147": {
+    "name": "Archeops",
+    "set_name": "SIT",
+    "number": "147",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh12/147/high.jpg",
+    "hp": 150,
+    "stage": "Stage2",
+    "types": [
+      "Colorless"
+    ],
+    "evolve_from": "Archen",
+    "retreat": 1,
+    "attacks": [
+      {
+        "name": "Speed Wing",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 120,
+          "suffix": ""
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Primal Turbo",
+        "effect": "Once during your turn, you may search your deck for up to 2 Special Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck."
+      }
+    ]
+  },
+  "SIT-153": {
+    "name": "Capturing Aroma",
+    "set_name": "SIT",
+    "number": "153",
+    "card_type": "Item",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh12/153/high.jpg",
+    "effect": "Flip a coin. If heads, search your deck for an Evolution Pokémon, reveal it, and put it into your hand. If tails, search your deck for a Basic Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+  },
+  "SIT-156": {
+    "name": "Forest Seal Stone",
+    "set_name": "SIT",
+    "number": "156",
+    "card_type": "Pokémon Tool",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh12/156/high.jpg",
+    "effect": "The Pokémon V this card is attached to can use the VSTAR Power on this card.\nStar Alchemy\nDuring your turn, you may search your deck for a card and put it into your hand. Then, shuffle your deck. (You can't use more than 1 VSTAR Power in a game.)"
+  },
   "SIT-164": {
     "name": "Serena",
     "set_name": "SIT",
@@ -1426,13 +1597,6 @@
     "img": "https://assets.tcgdex.net/en/swsh/swsh12/169/high.jpg",
     "effect": "As long as this card is attached to a Pokémon, it provides Colorless Energy.\nThe Pokémon this card is attached to takes 30 less damage from attacks from your opponent's Pokémon V (after applying Weakness and Resistance). This effect can't be applied more than once at a time to the same Pokémon."
   },
-  "SVE-007": {
-    "name": "Darkness Energy",
-    "set_name": "SVE",
-    "number": "007",
-    "card_type": "Special Energy",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh7/236/high.jpg"
-  },
   "SVE-002": {
     "name": "Fire Energy",
     "set_name": "SVE",
@@ -1447,13 +1611,6 @@
     "card_type": "Special Energy",
     "img": "https://assets.tcgdex.net/en/sv/sv01/257/high.jpg"
   },
-  "SVE-008": {
-    "name": "Metal Energy",
-    "set_name": "SVE",
-    "number": "008",
-    "card_type": "Special Energy",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh7/237/high.jpg"
-  },
   "SVE-005": {
     "name": "Psychic Energy",
     "set_name": "SVE",
@@ -1461,21 +1618,54 @@
     "card_type": "Special Energy",
     "img": "https://assets.tcgdex.net/en/swsh/swsh6/232/high.jpg"
   },
-  "SVI-169": {
-    "name": "Defiance Band",
-    "set_name": "SVI",
-    "number": "169",
-    "card_type": "Pokémon Tool",
-    "img": "https://assets.tcgdex.net/en/sv/sv01/169/high.jpg",
-    "effect": "If you have more Prize cards remaining than your opponent, the attacks of the Pokémon this card is attached to do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+  "SVE-007": {
+    "name": "Darkness Energy",
+    "set_name": "SVE",
+    "number": "007",
+    "card_type": "Special Energy",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh7/236/high.jpg"
   },
-  "SVI-170": {
-    "name": "Electric Generator",
+  "SVE-008": {
+    "name": "Metal Energy",
+    "set_name": "SVE",
+    "number": "008",
+    "card_type": "Special Energy",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh7/237/high.jpg"
+  },
+  "SVI-086": {
+    "name": "Gardevoir ex",
     "set_name": "SVI",
-    "number": "170",
-    "card_type": "Item",
-    "img": "https://assets.tcgdex.net/en/sv/sv01/170/high.jpg",
-    "effect": "Look at the top 5 cards of your deck and attach up to 2 Basic {L} Energy cards you find there to your Benched {L} Pokémon in any way you like. Shuffle the other cards back into your deck."
+    "number": "086",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv01/086/high.jpg",
+    "hp": 310,
+    "stage": "Stage2",
+    "types": [
+      "Psychic"
+    ],
+    "evolve_from": "Kirlia",
+    "retreat": 2,
+    "attacks": [
+      {
+        "name": "Miracle Force",
+        "cost": [
+          "Psychic",
+          "Psychic",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 190,
+          "suffix": ""
+        },
+        "effect": "This Pokémon recovers from all Special Conditions."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Psychic Embrace",
+        "effect": "As often as you like during your turn, you may attach a Basic {P} Energy card from your discard pile to 1 of your {P} Pokémon. If you attached Energy to a Pokémon in this way, put 2 damage counters on that Pokémon. You can't use this Ability on a Pokémon that would be Knocked Out."
+      }
+    ]
   },
   "SVI-165": {
     "name": "Flamigo",
@@ -1515,40 +1705,21 @@
       }
     ]
   },
-  "SVI-086": {
-    "name": "Gardevoir ex",
+  "SVI-169": {
+    "name": "Defiance Band",
     "set_name": "SVI",
-    "number": "086",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv01/086/high.jpg",
-    "hp": 310,
-    "stage": "Stage2",
-    "types": [
-      "Psychic"
-    ],
-    "evolve_from": "Kirlia",
-    "retreat": 2,
-    "attacks": [
-      {
-        "name": "Miracle Force",
-        "cost": [
-          "Psychic",
-          "Psychic",
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 190,
-          "suffix": ""
-        },
-        "effect": "This Pokémon recovers from all Special Conditions."
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Psychic Embrace",
-        "effect": "As often as you like during your turn, you may attach a Basic {P} Energy card from your discard pile to 1 of your {P} Pokémon. If you attached Energy to a Pokémon in this way, put 2 damage counters on that Pokémon. You can't use this Ability on a Pokémon that would be Knocked Out."
-      }
-    ]
+    "number": "169",
+    "card_type": "Pokémon Tool",
+    "img": "https://assets.tcgdex.net/en/sv/sv01/169/high.jpg",
+    "effect": "If you have more Prize cards remaining than your opponent, the attacks of the Pokémon this card is attached to do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+  },
+  "SVI-170": {
+    "name": "Electric Generator",
+    "set_name": "SVI",
+    "number": "170",
+    "card_type": "Item",
+    "img": "https://assets.tcgdex.net/en/sv/sv01/170/high.jpg",
+    "effect": "Look at the top 5 cards of your deck and attach up to 2 Basic {L} Energy cards you find there to your Benched {L} Pokémon in any way you like. Shuffle the other cards back into your deck."
   },
   "SVI-175": {
     "name": "Jacq",
@@ -1592,13 +1763,76 @@
       }
     ]
   },
-  "TEF-144": {
-    "name": "Buddy-Buddy Poffin",
+  "TEF-128": {
+    "name": "Dunsparce",
     "set_name": "TEF",
-    "number": "144",
-    "card_type": "Item",
-    "img": "https://assets.tcgdex.net/en/sv/sv05/144/high.jpg",
-    "effect": "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck."
+    "number": "128",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv05/128/high.jpg",
+    "hp": 60,
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 0,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": [
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 10,
+          "suffix": ""
+        }
+      },
+      {
+        "name": "Dig",
+        "cost": [
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 30,
+          "suffix": ""
+        },
+        "effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+      }
+    ]
+  },
+  "TEF-129": {
+    "name": "Dudunsparce",
+    "set_name": "TEF",
+    "number": "129",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv05/129/high.jpg",
+    "hp": 140,
+    "stage": "Stage1",
+    "types": [
+      "Colorless"
+    ],
+    "evolve_from": "Dunsparce",
+    "retreat": 3,
+    "attacks": [
+      {
+        "name": "Land Crush",
+        "cost": [
+          "Colorless",
+          "Colorless",
+          "Colorless"
+        ],
+        "damage": {
+          "amount": 90,
+          "suffix": ""
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Run Away Draw",
+        "effect": "Once during your turn, you may draw 3 cards. If you drew any cards in this way, shuffle this Pokémon and all attached cards into your deck."
+      }
+    ]
   },
   "TEF-137": {
     "name": "Cinccino",
@@ -1638,6 +1872,14 @@
       }
     ]
   },
+  "TEF-144": {
+    "name": "Buddy-Buddy Poffin",
+    "set_name": "TEF",
+    "number": "144",
+    "card_type": "Item",
+    "img": "https://assets.tcgdex.net/en/sv/sv05/144/high.jpg",
+    "effect": "Search your deck for up to 2 Basic Pokémon with 70 HP or less and put them onto your Bench. Then, shuffle your deck."
+  },
   "TEF-145": {
     "name": "Ciphermaniac's Codebreaking",
     "set_name": "TEF",
@@ -1646,76 +1888,12 @@
     "img": "https://assets.tcgdex.net/en/sv/sv05/145/high.jpg",
     "effect": "Search your deck for 2 cards, shuffle your deck, then put those cards on top of it in any order."
   },
-  "TEF-129": {
-    "name": "Dudunsparce",
+  "TEF-151": {
+    "name": "Heavy Baton",
     "set_name": "TEF",
-    "number": "129",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv05/129/high.jpg",
-    "hp": 140,
-    "stage": "Stage1",
-    "types": [
-      "Colorless"
-    ],
-    "evolve_from": "Dunsparce",
-    "retreat": 3,
-    "attacks": [
-      {
-        "name": "Land Crush",
-        "cost": [
-          "Colorless",
-          "Colorless",
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 90,
-          "suffix": ""
-        }
-      }
-    ],
-    "abilities": [
-      {
-        "name": "Run Away Draw",
-        "effect": "Once during your turn, you may draw 3 cards. If you drew any cards in this way, shuffle this Pokémon and all attached cards into your deck."
-      }
-    ]
-  },
-  "TEF-128": {
-    "name": "Dunsparce",
-    "set_name": "TEF",
-    "number": "128",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv05/128/high.jpg",
-    "hp": 60,
-    "stage": "Basic",
-    "types": [
-      "Colorless"
-    ],
-    "retreat": 0,
-    "attacks": [
-      {
-        "name": "Gnaw",
-        "cost": [
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 10,
-          "suffix": ""
-        }
-      },
-      {
-        "name": "Dig",
-        "cost": [
-          "Colorless",
-          "Colorless"
-        ],
-        "damage": {
-          "amount": 30,
-          "suffix": ""
-        },
-        "effect": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
-      }
-    ]
+    "number": "151",
+    "card_type": "Pokémon Tool",
+    "effect": "If the Pokémon this card is attached to has a Retreat Cost of exactly 4, is in the Active Spot, and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 3 Basic Energy cards from that Pokémon to your Benched Pokémon in any way you like."
   },
   "TEF-153": {
     "name": "Master Ball",
@@ -1723,15 +1901,11 @@
     "number": "153",
     "card_type": "Item",
     "img": "https://assets.tcgdex.net/en/sv/sv05/153/high.jpg",
-    "effect": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
-  },
-  "TEF-161": {
-    "name": "Mist Energy",
-    "set_name": "TEF",
-    "number": "161",
-    "card_type": "Special Energy",
-    "img": "https://assets.tcgdex.net/en/sv/sv05/161/high.jpg",
-    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nPrevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)"
+    "effect": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "tags": [
+      "ACE SPEC"
+    ],
+    "rule_box": "ACE SPEC: You can have only 1 ACE SPEC card in your deck."
   },
   "TEF-155": {
     "name": "Morty's Conviction",
@@ -1747,76 +1921,68 @@
     "number": "157",
     "card_type": "Item",
     "img": "https://assets.tcgdex.net/en/sv/sv05/157/high.jpg",
-    "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, switch your Active Pokémon with 1 of your Benched Pokémon."
-  },
-  "TWM-200": {
-    "name": "Dragapult ex",
-    "set_name": "TWM",
-    "number": "200",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv06/200/high.jpg",
-    "hp": 320,
-    "stage": "Stage2",
-    "types": [
-      "Dragon"
+    "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. If you do, switch your Active Pokémon with 1 of your Benched Pokémon.",
+    "tags": [
+      "ACE SPEC"
     ],
-    "evolve_from": "Drakloak",
+    "rule_box": "ACE SPEC: You can have only 1 ACE SPEC card in your deck."
+  },
+  "TEF-159": {
+    "name": "Rescue Board",
+    "set_name": "TEF",
+    "number": "159",
+    "card_type": "Pokémon Tool",
+    "effect": "The Retreat Cost of the Pokémon this card is attached to is {C} less. If that Pokémon's remaining HP is 30 or less, it has no Retreat Cost."
+  },
+  "TEF-161": {
+    "name": "Mist Energy",
+    "set_name": "TEF",
+    "number": "161",
+    "card_type": "Special Energy",
+    "img": "https://assets.tcgdex.net/en/sv/sv05/161/high.jpg",
+    "effect": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nPrevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)"
+  },
+  "TWM-095": {
+    "name": "Munkidori",
+    "set_name": "TWM",
+    "number": "095",
+    "card_type": "Pokémon",
+    "hp": 110,
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
     "retreat": 1,
+    "weakness": {
+      "type": [
+        "Darkness"
+      ],
+      "value": "×2"
+    },
+    "resistance": {
+      "type": [
+        "Fighting"
+      ],
+      "value": "-30"
+    },
     "attacks": [
       {
-        "name": "Jet Headbutt",
+        "name": "Mind Bend",
         "cost": [
+          "Psychic",
           "Colorless"
         ],
         "damage": {
-          "amount": 70,
-          "suffix": ""
-        }
-      },
-      {
-        "name": "Phantom Dive",
-        "cost": [
-          "Fire",
-          "Psychic"
-        ],
-        "damage": {
-          "amount": 200,
+          "amount": 60,
           "suffix": ""
         },
-        "effect": "Put 6 damage counters on your opponent's Benched Pokémon in any way you like."
-      }
-    ]
-  },
-  "TWM-129": {
-    "name": "Drakloak",
-    "set_name": "TWM",
-    "number": "129",
-    "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/sv/sv06/129/high.jpg",
-    "hp": 90,
-    "stage": "Stage1",
-    "types": [
-      "Dragon"
-    ],
-    "evolve_from": "Dreepy",
-    "retreat": 1,
-    "attacks": [
-      {
-        "name": "Dragon Headbutt",
-        "cost": [
-          "Fire",
-          "Psychic"
-        ],
-        "damage": {
-          "amount": 70,
-          "suffix": ""
-        }
+        "effect": "Your opponent's Active Pokémon is now Confused."
       }
     ],
     "abilities": [
       {
-        "name": "Recon Directive",
-        "effect": "Once during your turn, you may look at the top 2 cards of your deck and put 1 of them into your hand. Put the other card on the bottom of your deck."
+        "name": "Adrena-Brain",
+        "effect": "Once during your turn, if this Pokémon has any Darkness Energy attached, you may move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon."
       }
     ]
   },
@@ -1856,45 +2022,97 @@
       }
     ]
   },
+  "TWM-129": {
+    "name": "Drakloak",
+    "set_name": "TWM",
+    "number": "129",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/sv/sv06/129/high.jpg",
+    "hp": 90,
+    "stage": "Stage1",
+    "types": [
+      "Dragon"
+    ],
+    "evolve_from": "Dreepy",
+    "retreat": 1,
+    "attacks": [
+      {
+        "name": "Dragon Headbutt",
+        "cost": [
+          "Fire",
+          "Psychic"
+        ],
+        "damage": {
+          "amount": 70,
+          "suffix": ""
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Recon Directive",
+        "effect": "Once during your turn, you may look at the top 2 cards of your deck and put 1 of them into your hand. Put the other card on the bottom of your deck."
+      }
+    ]
+  },
   "TWM-152": {
     "name": "Hyper Aroma",
     "set_name": "TWM",
     "number": "152",
     "card_type": "Item",
     "img": "https://assets.tcgdex.net/en/sv/sv06/152/high.jpg",
-    "effect": "Search your deck for up to 3 Stage 1 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+    "effect": "Search your deck for up to 3 Stage 1 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+    "tags": [
+      "ACE SPEC"
+    ],
+    "rule_box": "ACE SPEC: You can have only 1 ACE SPEC card in your deck."
   },
-  "VIV-025": {
-    "name": "Charizard",
-    "set_name": "VIV",
-    "number": "25",
+  "TWM-163": {
+    "name": "Secret Box",
+    "set_name": "TWM",
+    "number": "163",
+    "card_type": "Item",
+    "effect": "You can use this card only if you discard 3 other cards from your hand. Search your deck for an Item card, a Pokémon Tool card, a Supporter card, and a Stadium card, reveal them, and put them into your hand. Then, shuffle your deck.",
+    "tags": [
+      "ACE SPEC"
+    ],
+    "rule_box": "ACE SPEC: You can have only 1 ACE SPEC card in your deck."
+  },
+  "TWM-200": {
+    "name": "Dragapult ex",
+    "set_name": "TWM",
+    "number": "200",
     "card_type": "Pokémon",
-    "img": "https://assets.tcgdex.net/en/swsh/swsh4/25/high.jpg",
-    "hp": 170,
+    "img": "https://assets.tcgdex.net/en/sv/sv06/200/high.jpg",
+    "hp": 320,
     "stage": "Stage2",
     "types": [
-      "Fire"
+      "Dragon"
     ],
-    "evolve_from": "Charmeleon",
-    "retreat": 3,
+    "evolve_from": "Drakloak",
+    "retreat": 1,
     "attacks": [
       {
-        "name": "Royal Blaze",
+        "name": "Jet Headbutt",
         "cost": [
-          "Fire",
-          "Fire"
+          "Colorless"
         ],
         "damage": {
-          "amount": 100,
-          "suffix": "+"
-        },
-        "effect": "This attack does 50 more damage for each Leon card in your discard pile."
-      }
-    ],
-    "abilities": [
+          "amount": 70,
+          "suffix": ""
+        }
+      },
       {
-        "name": "Battle Sense",
-        "effect": "Once during your turn, you may look at the top 3 cards of your deck and put 1 of them into your hand. Discard the other cards."
+        "name": "Phantom Dive",
+        "cost": [
+          "Fire",
+          "Psychic"
+        ],
+        "damage": {
+          "amount": 200,
+          "suffix": ""
+        },
+        "effect": "Put 6 damage counters on your opponent's Benched Pokémon in any way you like."
       }
     ]
   },
@@ -1933,6 +2151,40 @@
           "suffix": ""
         },
         "effect": "Discard the top 3 cards of your deck."
+      }
+    ]
+  },
+  "VIV-025": {
+    "name": "Charizard",
+    "set_name": "VIV",
+    "number": "25",
+    "card_type": "Pokémon",
+    "img": "https://assets.tcgdex.net/en/swsh/swsh4/25/high.jpg",
+    "hp": 170,
+    "stage": "Stage2",
+    "types": [
+      "Fire"
+    ],
+    "evolve_from": "Charmeleon",
+    "retreat": 3,
+    "attacks": [
+      {
+        "name": "Royal Blaze",
+        "cost": [
+          "Fire",
+          "Fire"
+        ],
+        "damage": {
+          "amount": 100,
+          "suffix": "+"
+        },
+        "effect": "This attack does 50 more damage for each Leon card in your discard pile."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Battle Sense",
+        "effect": "Once during your turn, you may look at the top 3 cards of your deck and put 1 of them into your hand. Discard the other cards."
       }
     ]
   },

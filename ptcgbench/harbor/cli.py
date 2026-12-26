@@ -3,7 +3,8 @@
 Uses only the Python standard library so every invocation starts in ~30ms
 and has zero dependency on ptcg-engine internals. Supports both single-agent
 local referee mode and two-seat Arena mode (Bearer token + transparent
-long-polling on HTTP 202 waiting responses).
+long-polling on HTTP 202 waiting responses), as well as Standard 60-card
+deck building (`ptcg pool` and `ptcg submit-deck`).
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8765"
@@ -75,16 +77,21 @@ def _request_with_long_poll(
     notified_wait = False
     while status == 202 or data.get("status") == "waiting":
         if not notified_wait:
+            wait_msg = data.get("message") or (
+                "Waiting for opponent to finish building their deck..."
+                if data.get("waiting_reason") == "deck_building"
+                else "Waiting for opponent's turn..."
+            )
             print(
-                "[Waiting for opponent's turn... please wait, do NOT press Ctrl-C]",
+                f"[{wait_msg} please wait, do NOT press Ctrl-C]",
                 file=sys.stderr,
                 flush=True,
             )
             notified_wait = True
         if time.monotonic() >= deadline:
-            print("Timed out waiting for opponent turn.", file=sys.stderr)
+            print("Timed out waiting for opponent.", file=sys.stderr)
             sys.exit(1)
-        # Never re-POST /api/act; poll /api/state until it is our turn or game over.
+        # Never re-POST /api/act or /api/deck/submit; poll /api/state until ready or game over.
         status, data = _request_once("GET", "/api/state")
     return data
 
@@ -112,6 +119,54 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_act.add_argument("action_id", type=int, help="Zero-based index from Available Actions.")
     p_act.add_argument("--json", action="store_true", help="Output raw JSON.")
+
+    p_pool = sub.add_parser(
+        "pool",
+        help="Browse playable cards available for Standard 60-card deck building.",
+    )
+    p_pool.add_argument(
+        "--category",
+        default="all",
+        choices=["all", "pokemon", "trainer", "energy"],
+        help="Filter by card category (default: all).",
+    )
+    p_pool.add_argument(
+        "--subtype",
+        default="",
+        help="Filter by subtype (e.g. Basic, Stage1, Stage2, Supporter, Item, Tool, Stadium, Basic Energy).",
+    )
+    p_pool.add_argument(
+        "--search",
+        default="",
+        help="Substring filter on card name, ID, type, ability, or effect.",
+    )
+    p_pool.add_argument("--json", action="store_true", help="Output raw JSON.")
+
+    p_submit = sub.add_parser(
+        "submit-deck",
+        help="Submit a custom Standard 60-card decklist (from --file, --deck, or stdin).",
+    )
+    p_submit.add_argument(
+        "source",
+        nargs="?",
+        default=None,
+        help="Optional decklist file path, or '-' to read from stdin.",
+    )
+    p_submit.add_argument(
+        "--file",
+        "-f",
+        dest="deck_file",
+        default=None,
+        help="Path to a decklist file (.txt or .json).",
+    )
+    p_submit.add_argument(
+        "--deck",
+        "-d",
+        dest="deck_text",
+        default=None,
+        help="Inline decklist text or JSON string.",
+    )
+    p_submit.add_argument("--json", action="store_true", help="Output raw JSON.")
 
     p_card = sub.add_parser(
         "card",
@@ -149,6 +204,27 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _load_deck_payload(args: argparse.Namespace) -> Any:
+    if args.deck_text is not None:
+        return args.deck_text
+    file_arg = args.deck_file or args.source
+    if file_arg == "-":
+        return sys.stdin.read()
+    if file_arg is not None:
+        path = Path(file_arg)
+        if not path.exists():
+            print(f"Deck file not found: {path}", file=sys.stderr)
+            sys.exit(1)
+        return path.read_text(encoding="utf-8")
+    if not sys.stdin.isatty():
+        return sys.stdin.read()
+    print(
+        "No deck provided. Pass --file <path>, --deck '<lines>', or pipe decklist on stdin.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+
+
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
 
@@ -158,6 +234,22 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.command == "act":
         data = _request_with_long_poll("POST", "/api/act", {"action_id": args.action_id})
+        sys.exit(_emit(data, as_json=args.json, text_key="rendered"))
+
+    if args.command == "pool":
+        params = urllib.parse.urlencode(
+            {
+                "category": args.category,
+                "subtype": args.subtype,
+                "search": args.search,
+            }
+        )
+        _, data = _request_once("GET", f"/api/pool?{params}")
+        sys.exit(_emit(data, as_json=args.json, text_key="text"))
+
+    if args.command == "submit-deck":
+        deck_payload = _load_deck_payload(args)
+        data = _request_with_long_poll("POST", "/api/deck/submit", {"deck": deck_payload})
         sys.exit(_emit(data, as_json=args.json, text_key="rendered"))
 
     if args.command == "card":
@@ -183,8 +275,9 @@ def main(argv: list[str] | None = None) -> None:
         if args.json:
             print(json.dumps(data, ensure_ascii=False, indent=2))
         else:
+            phase = data.get("phase", "playing")
             print(
-                f"game_over={data['game_over']} result={data['result']} "
+                f"phase={phase} game_over={data['game_over']} result={data['result']} "
                 f"turn={data['turn_number']} steps={data['total_steps']} "
                 f"decisions={data['agent_decisions']} "
                 f"prizes_left=({data['agent_prizes_remaining']} vs {data['opponent_prizes_remaining']})"

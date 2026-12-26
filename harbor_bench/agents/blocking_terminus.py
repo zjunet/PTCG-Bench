@@ -18,7 +18,7 @@ import re
 from harbor.agents.terminus_2.terminus_2 import Command, Terminus2
 from harbor.agents.terminus_2.tmux_session import TmuxSession
 
-_BLOCKING_PTCG_CMD = re.compile(r"\bptcg\s+(?:state|act)\b")
+_BLOCKING_PTCG_CMD = re.compile(r"\bptcg\s+(?:state|act|submit-deck)\b")
 
 
 class BlockingTerminus2(Terminus2):

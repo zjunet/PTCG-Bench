@@ -7,6 +7,9 @@
 # are never hardcoded in config files.
 
 deck: charizard_ex
+# Set deck_build: true (or deck: custom) to require blind Standard 60-card deck building before each match.
+deck_build: false
+deck_build_timeout_sec: 300
 seeds: [1, 5]
 symmetric: true
 concurrency: 2

@@ -21,16 +21,15 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from ptcgbench.harbor.arena_session import ArenaMatchConfig, TwoSeatMatch, parse_player_side
+from ptcgbench.harbor.session import GameSessionConfig, PTCGIndexedSession
+
 _COSMETIC_SUFFIX_RE = re.compile(r"\s+\(base;\s+[^)]+with effects\)$")
 
 
 def _canonical_action_text(text: str) -> str:
     return _COSMETIC_SUFFIX_RE.sub("", text.strip())
 
-from ptcg.core.enums import PlayerId
-
-from ptcgbench.harbor.arena_session import ArenaMatchConfig, TwoSeatMatch, parse_player_side
-from ptcgbench.harbor.session import GameSessionConfig, PTCGIndexedSession
 
 OFFICIAL_SINGLE_AGENT_OPPONENTS = {"random", "charizard_heuristic"}
 
@@ -117,12 +116,26 @@ def verify_single_agent_match(
         opponent=opponent,
         max_steps=int(report.get("max_steps", 500)),
         auto_single_action=bool(report.get("auto_single_action", True)),
+        deck_build_mode=bool(report.get("deck_build_mode", False)),
     )
     session = PTCGIndexedSession(cfg)
 
     for idx, ev in enumerate(events):
         etype = ev.get("event")
-        if etype == "agent_action":
+        if etype == "deck_submitted":
+            deck_lines = ev.get("deck_lines")
+            res = session.submit_deck(deck_lines)
+            if not res.get("ok"):
+                errors.append(
+                    f"Replay rejected deck_submitted #{idx}: {res.get('message')}"
+                )
+                break
+        elif etype == "deck_submission_failed":
+            res = session.submit_deck("")
+            if res.get("ok"):
+                errors.append(f"Expected deck_submission_failed at event #{idx}, but replay succeeded.")
+                break
+        elif etype == "agent_action":
             action_id = ev.get("action_id")
             res = session.act(action_id)
             if not res.get("ok"):
@@ -219,16 +232,33 @@ def verify_arena_match(
         p2_label=str(report["p2_label"]),
         max_steps=int(report.get("max_steps", 500)),
         auto_single_action=bool(report.get("auto_single_action", True)),
+        deck_build_mode=bool(report.get("deck_build_mode", False)),
         # Disable real-time wall-clock expiration during offline deterministic replay.
         move_timeout_sec=10**9,
         player_clock_sec=10**9,
         connect_timeout_sec=10**9,
+        deck_build_timeout_sec=10**9,
     )
     match = TwoSeatMatch(cfg)
 
     for idx, ev in enumerate(events):
         etype = ev.get("event")
-        if etype == "agent_action":
+        if etype == "deck_submitted":
+            side = parse_player_side(str(ev["side"]))
+            deck_lines = ev.get("deck_lines")
+            res = match.submit_deck(side, deck_lines, wait_sec=0.0)
+            if not res.get("ok"):
+                errors.append(
+                    f"Replay rejected deck_submitted #{idx} ({side.name}): {res.get('message')}"
+                )
+                break
+        elif etype == "deck_submission_failed":
+            side = parse_player_side(str(ev["side"]))
+            res = match.submit_deck(side, "", wait_sec=0.0)
+            if res.get("ok"):
+                errors.append(f"Expected deck_submission_failed at event #{idx}, but replay succeeded.")
+                break
+        elif etype == "agent_action":
             side = parse_player_side(str(ev["side"]))
             action_id = ev.get("action_id")
             res = match.act(side, action_id, wait_sec=0.0)

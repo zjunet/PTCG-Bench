@@ -49,6 +49,7 @@ from ptcg.core.enums import PlayerId
 from ptcgbench.bench.leaderboard import Leaderboard
 from ptcgbench.harbor.arena_server import create_arena_app
 from ptcgbench.harbor.arena_session import ArenaMatchConfig, TwoSeatMatch
+from ptcgbench.harbor.deck_builder import is_deck_build_spec
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ORACLE_SOURCE = REPO_ROOT / "ptcgbench" / "harbor" / "oracle_player.py"
@@ -141,6 +142,9 @@ class PlayerSpec:
 class RosterConfig:
     players: list[PlayerSpec]
     deck: str = "charizard_ex"
+    deck_build: bool = False
+    deck_build_timeout_sec: float = 300.0
+    max_deck_submissions: int = 20
     seeds: list[int] = field(default_factory=lambda: [1])
     symmetric: bool = True
     concurrency: int = 1
@@ -161,6 +165,9 @@ def load_roster(path: Path) -> RosterConfig:
     return RosterConfig(
         players=players,
         deck=str(raw.get("deck", "charizard_ex")),
+        deck_build=bool(raw.get("deck_build", False)),
+        deck_build_timeout_sec=float(raw.get("deck_build_timeout_sec", 300.0)),
+        max_deck_submissions=int(raw.get("max_deck_submissions", 20)),
         seeds=seeds,
         symmetric=bool(raw.get("symmetric", True)),
         concurrency=int(raw.get("concurrency", 1)),
@@ -180,6 +187,7 @@ class MatchPlan:
     deck1: str
     deck2: str
     seed: int
+    deck_build_mode: bool = False
 
 
 def classify_match_validity(summary: dict[str, Any]) -> tuple[str, str | None]:
@@ -203,14 +211,24 @@ def classify_match_validity(summary: dict[str, Any]) -> tuple[str, str | None]:
     if not summary.get("finished"):
         return "void", "unfinished_match"
 
-    # If a trial crashed before making a single decision with non-zero Harbor exit code,
-    # treat it as an infrastructure/auth failure rather than a gameplay loss.
+    # If a trial crashed before making a single decision (or deck submission attempt) with non-zero
+    # Harbor exit code, treat it as an infrastructure/auth failure rather than a gameplay loss.
     p1_out = summary.get("player1") or {}
     p2_out = summary.get("player2") or {}
-    if reason == "player1_trial_exited_early" and p1_out.get("agent_decisions", 0) == 0:
+    p1_acted = (
+        p1_out.get("agent_decisions", 0) > 0
+        or p1_out.get("invalid_deck_submissions", 0) > 0
+        or (p1_out.get("deck_build_mode") and p1_out.get("deck_submitted"))
+    )
+    p2_acted = (
+        p2_out.get("agent_decisions", 0) > 0
+        or p2_out.get("invalid_deck_submissions", 0) > 0
+        or (p2_out.get("deck_build_mode") and p2_out.get("deck_submitted"))
+    )
+    if reason == "player1_trial_exited_early" and not p1_acted:
         if summary.get("p1_harbor_rc", 0) != 0 or p1_harbor.get("exception"):
             return "void", "player1_infra_crash_before_move"
-    if reason == "player2_trial_exited_early" and p2_out.get("agent_decisions", 0) == 0:
+    if reason == "player2_trial_exited_early" and not p2_acted:
         if summary.get("p2_harbor_rc", 0) != 0 or p2_harbor.get("exception"):
             return "void", "player2_infra_crash_before_move"
 
@@ -264,9 +282,61 @@ def _render_arena_instruction(plan: MatchPlan, side: PlayerId) -> str:
     my_deck = plan.deck1 if side == PlayerId.PLAYER1 else plan.deck2
     opp_deck = plan.deck2 if side == PlayerId.PLAYER1 else plan.deck1
     opp_label = plan.p2.label if side == PlayerId.PLAYER1 else plan.p1.label
+    my_builds = plan.deck_build_mode or is_deck_build_spec(my_deck)
+    opp_builds = plan.deck_build_mode or is_deck_build_spec(opp_deck)
+    opp_desc = "a custom Standard 60-card deck" if opp_builds else f"`{opp_deck}`"
+
+    if my_builds:
+        return f"""# Pokemon TCG Arena Deck-Building & Battle — Standard 60-Card Mode
+
+First **build and submit your own Standard 60-card Pokemon TCG deck**, then play and win a head-to-head Arena match as **{side.name}** against live opponent `{opp_label}` (playing {opp_desc}).
+
+## Phase 1: Blind Standard 60-Card Deck Building
+
+A neutral PTCG Arena referee hosts this live two-player match starting in **`deck_building`** phase. Neither player can see the opponent's deck before the match starts.
+
+### Standard 60-Card Construction Rules
+- **Exact 60 cards** total, using only card IDs from the playable engine card pool.
+- **At least 1 Basic Pokémon** (required to start the game).
+- **At most 4 copies per card name** combined across prints (Basic Energy cards `SVE-002`/`SVE-004`/`SVE-005`/`SVE-007`/`SVE-008` have no copy limit).
+- **At most 1 Radiant Pokémon** total across your entire deck.
+- **At most 1 ACE SPEC card** total across your entire deck.
+
+### Deck-Building Interaction (MCP or CLI)
+- **If the `ptcg` MCP server tools are available in your tool list, prefer them directly**:
+  - `ptcg_list_card_pool(category, subtype, search)` — Browse all playable cards with IDs, HP/Stage/Types, abilities, and rule tags (`[ACE SPEC]`, `[Radiant]`, `[Unlimited]`).
+  - `ptcg_query_card(card_id)` — Look up full card text, attacks, abilities, weakness, and retreat cost.
+  - `ptcg_submit_deck(deck)` — Submit your Standard 60-card decklist (multi-line text like `4 Charmander PAF 007\\n...` or `4 PAF-007\\n...`, or JSON list/dict). Once accepted, it automatically waits for your opponent to submit their deck and returns your first board state (or `=== GAME OVER ===`).
+- **Otherwise, use the `ptcg` CLI via bash**:
+  - `ptcg pool [--category all|pokemon|trainer|energy] [--subtype ...] [--search <kw>]` — Browse the playable card pool.
+  - `ptcg card <id_or_name>` — Inspect full card text.
+  - `ptcg submit-deck --file deck.txt` (or `--deck "4 PAF-007\\n..."`) — Validate and lock in your 60-card deck, then automatically wait until both players have submitted and it is your turn. Do NOT press Ctrl-C while waiting.
+
+## Phase 2: Head-to-Head Battle (Indexed Mode)
+
+- **MCP tools**: `ptcg_get_state()`, `ptcg_act(action_id)`, `ptcg_get_deck()`, `ptcg_query_card(card_id)`, `ptcg_query_discard(player)`, `ptcg_get_history(last_n)`.
+- **CLI commands**:
+  - `ptcg state` — Get the current board, your hand, recent opponent actions, and numbered `Available Actions` (automatically waits if it is your opponent's turn).
+  - `ptcg act <action_id>` — Execute action `<action_id>` (zero-based integer from `Available Actions`) and wait for your next turn (or `=== GAME OVER ===`). Do NOT press Ctrl-C while waiting.
+  - `ptcg deck` — View your locked 60-card decklist.
+  - `ptcg card <id_or_name>` — Look up full card text.
+  - `ptcg discard [me|opponent]` — Inspect your or your opponent's discard pile.
+  - `ptcg history --last 20` — Review recent game actions.
+  - `ptcg status` — Check compact game progress, phase, prizes, and remaining clock.
+
+## Core Pokemon TCG Rules
+1. **Win Conditions**: Take all 6 Prize cards, Knock Out all opponent Pokemon in play, or deck out the opponent.
+2. **Per-Turn Limits & Turn 0**: At most 1 Energy from hand, 1 Supporter, 1 Stadium, and 1 Retreat per turn. Basic Pokemon marked `[no-evolve]` were put into play this turn and cannot evolve yet (they can still attack if they have the required Energy). The player who goes first (randomly chosen; can be PLAYER1 or PLAYER2) cannot attack or play a Supporter on Turn 0 (the opening turn of the game).
+
+## Arena Rules & Completion Condition
+- **Build the deck and play step-by-step yourself.** Do NOT write automated scripts or bots to play on your behalf.
+- Always choose valid integer indices from the latest `Available Actions` list.
+- Keep playing until the output explicitly prints **`=== GAME OVER ===`**. Stopping early forfeits the match.
+"""
+
     return f"""# Pokemon TCG Arena Battle — Indexed Mode
 
-Win a head-to-head Pokemon Trading Card Game (PTCG) match playing as **{side.name}** (`{my_deck}` vs live opponent `{opp_label}` playing `{opp_deck}`).
+Win a head-to-head Pokemon Trading Card Game (PTCG) match playing as **{side.name}** (`{my_deck}` vs live opponent `{opp_label}` playing {opp_desc}).
 
 ## How to Interact with the Match
 
@@ -405,6 +475,10 @@ reward_payload = {
     "legal_action_rate": float(outcome.get("legal_action_rate", 0.0)),
     "clock_used_sec": float(outcome.get("clock_used_sec", 0.0)),
 }
+if outcome.get("deck_build_mode"):
+    reward_payload["deck_submitted"] = 1 if outcome.get("deck_submitted") else 0
+    reward_payload["invalid_deck_submissions"] = int(outcome.get("invalid_deck_submissions", 0))
+    reward_payload["deck_build_duration_sec"] = float(outcome.get("deck_build_duration_sec", 0.0))
 Path("/logs/verifier/reward.json").write_text(
     json.dumps(reward_payload, indent=2), encoding="utf-8"
 )
@@ -552,6 +626,8 @@ async def _run_match_attempt(
     move_timeout_sec: float,
     player_clock_sec: float,
     agent_timeout_sec: float,
+    deck_build_timeout_sec: float = 300.0,
+    max_deck_submissions: int = 20,
     forfeit_grace_sec: float = 8.0,
 ) -> dict[str, Any]:
     match_dir = run_dir / "matches" / plan.match_id
@@ -573,11 +649,19 @@ async def _run_match_attempt(
         move_timeout_sec=move_timeout_sec,
         player_clock_sec=player_clock_sec,
         connect_timeout_sec=300.0,
+        deck_build_mode=plan.deck_build_mode,
+        deck_build_timeout_sec=deck_build_timeout_sec,
+        max_deck_submissions=max_deck_submissions,
         outcome_path=match_dir / "outcome.json",
         action_log_path=action_log_path,
     )
     match = server.register_match(cfg)
 
+    wait_timeout = (
+        max(move_timeout_sec, deck_build_timeout_sec) + 60.0
+        if match.deck_build_mode
+        else move_timeout_sec + 60.0
+    )
     tasks_root = run_dir / "tasks"
     jobs_root = run_dir / "harbor_jobs"
     p1_task_dir = _scaffold_seat_task(
@@ -588,7 +672,7 @@ async def _run_match_attempt(
         image=image,
         referee_host_url=referee_host_url,
         agent_timeout_sec=agent_timeout_sec,
-        wait_timeout_sec=move_timeout_sec + 60.0,
+        wait_timeout_sec=wait_timeout,
     )
     p2_task_dir = _scaffold_seat_task(
         tasks_root=tasks_root,
@@ -598,14 +682,15 @@ async def _run_match_attempt(
         image=image,
         referee_host_url=referee_host_url,
         agent_timeout_sec=agent_timeout_sec,
-        wait_timeout_sec=move_timeout_sec + 60.0,
+        wait_timeout_sec=wait_timeout,
     )
 
     p1_job = f"{plan.match_id}_p1"
     p2_job = f"{plan.match_id}_p2"
     attempt_tag = f" (attempt {attempt})" if attempt > 1 else ""
+    mode_tag = " [deck-build]" if match.deck_build_mode else ""
     print(
-        f"[Arena] Starting {plan.match_id}{attempt_tag}: P1={plan.p1.label} vs P2={plan.p2.label} "
+        f"[Arena] Starting {plan.match_id}{attempt_tag}{mode_tag}: P1={plan.p1.label} vs P2={plan.p2.label} "
         f"(decks={plan.deck1}/{plan.deck2}, seed={plan.seed})",
         flush=True,
     )
@@ -677,6 +762,8 @@ async def run_match(
     move_timeout_sec: float,
     player_clock_sec: float,
     agent_timeout_sec: float,
+    deck_build_timeout_sec: float = 300.0,
+    max_deck_submissions: int = 20,
     retry_void: int = 0,
     forfeit_grace_sec: float = 8.0,
 ) -> dict[str, Any]:
@@ -693,6 +780,8 @@ async def run_match(
             move_timeout_sec=move_timeout_sec,
             player_clock_sec=player_clock_sec,
             agent_timeout_sec=agent_timeout_sec,
+            deck_build_timeout_sec=deck_build_timeout_sec,
+            max_deck_submissions=max_deck_submissions,
             forfeit_grace_sec=forfeit_grace_sec,
         )
         if summary.get("validity") == "valid":
@@ -707,6 +796,7 @@ def build_match_plans(
     deck1: str,
     deck2: str,
     symmetric: bool,
+    deck_build_mode: bool = False,
 ) -> list[MatchPlan]:
     if len(players) < 2:
         raise ValueError("Arena requires at least 2 players.")
@@ -734,9 +824,10 @@ def build_match_plans(
                     match_id=f"m{idx:02d}_s{seed}_ab",
                     p1=a,
                     p2=b,
-                    deck1=a.deck or deck1,
-                    deck2=b.deck or deck2,
+                    deck1="custom" if deck_build_mode else (a.deck or deck1),
+                    deck2="custom" if deck_build_mode else (b.deck or deck2),
                     seed=seed,
+                    deck_build_mode=deck_build_mode,
                 )
             )
             if symmetric:
@@ -746,9 +837,10 @@ def build_match_plans(
                         match_id=f"m{idx:02d}_s{seed}_ba",
                         p1=b,
                         p2=a,
-                        deck1=b.deck or deck1,
-                        deck2=a.deck or deck2,
+                        deck1="custom" if deck_build_mode else (b.deck or deck1),
+                        deck2="custom" if deck_build_mode else (a.deck or deck2),
                         seed=seed,
+                        deck_build_mode=deck_build_mode,
                     )
                 )
     return plans
@@ -804,6 +896,13 @@ async def run_arena(args: argparse.Namespace) -> dict[str, Any]:
         players = list(rcfg.players)
         deck1 = args.deck1 or (args.deck if args.deck is not None else rcfg.deck)
         deck2 = args.deck2 or (args.deck if args.deck is not None else rcfg.deck)
+        deck_build = args.deck_build if args.deck_build is not None else rcfg.deck_build
+        deck_build_timeout_sec = (
+            args.deck_build_timeout_sec
+            if args.deck_build_timeout_sec is not None
+            else rcfg.deck_build_timeout_sec
+        )
+        max_deck_submissions = rcfg.max_deck_submissions
         seeds = args.seeds if args.seeds is not None else rcfg.seeds
         symmetric = args.symmetric if args.symmetric is not None else rcfg.symmetric
         concurrency = args.concurrency if args.concurrency is not None else rcfg.concurrency
@@ -829,6 +928,11 @@ async def run_arena(args: argparse.Namespace) -> dict[str, Any]:
         deck_default = args.deck or "charizard_ex"
         deck1 = args.deck1 or deck_default
         deck2 = args.deck2 or deck_default
+        deck_build = bool(args.deck_build)
+        deck_build_timeout_sec = (
+            args.deck_build_timeout_sec if args.deck_build_timeout_sec is not None else 300.0
+        )
+        max_deck_submissions = 20
         seeds = args.seeds if args.seeds is not None else [1]
         symmetric = True if args.symmetric is None else args.symmetric
         concurrency = args.concurrency if args.concurrency is not None else 1
@@ -846,6 +950,7 @@ async def run_arena(args: argparse.Namespace) -> dict[str, Any]:
         deck1=deck1,
         deck2=deck2,
         symmetric=symmetric,
+        deck_build_mode=deck_build,
     )
 
     if args.resume:
@@ -903,6 +1008,8 @@ async def run_arena(args: argparse.Namespace) -> dict[str, Any]:
                     move_timeout_sec=move_timeout_sec,
                     player_clock_sec=player_clock_sec,
                     agent_timeout_sec=agent_timeout_sec,
+                    deck_build_timeout_sec=deck_build_timeout_sec,
+                    max_deck_submissions=max_deck_submissions,
                     retry_void=retry_void,
                 )
                 with ckpt_lock:
@@ -1019,9 +1126,21 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default=None,
         help="Path to a YAML/JSON roster config with per-player env, model, and agent_kwargs.",
     )
-    parser.add_argument("--deck", default=None, help="Default deck for both seats.")
-    parser.add_argument("--deck1", default=None, help="Override deck for Player 1.")
-    parser.add_argument("--deck2", default=None, help="Override deck for Player 2.")
+    parser.add_argument("--deck", default=None, help="Default deck for both seats (or 'custom' for deck-building).")
+    parser.add_argument("--deck1", default=None, help="Override deck for Player 1 (or 'custom').")
+    parser.add_argument("--deck2", default=None, help="Override deck for Player 2 (or 'custom').")
+    parser.add_argument(
+        "--deck-build",
+        action="store_true",
+        default=None,
+        help="Enable blind Standard 60-card deck building for both seats before each match.",
+    )
+    parser.add_argument(
+        "--deck-build-timeout-sec",
+        type=float,
+        default=None,
+        help="Timeout in seconds for each player to submit a valid 60-card deck (default: 300).",
+    )
     parser.add_argument("--seeds", type=int, nargs="+", default=None, help="Game seeds to play.")
     parser.add_argument(
         "--symmetric",

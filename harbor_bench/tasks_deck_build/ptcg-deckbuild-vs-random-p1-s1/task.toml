@@ -1,0 +1,52 @@
+schema_version = "1.4"
+
+[task]
+name = "ptcg-bench/ptcg-deckbuild-vs-random-p1-s1"
+version = "1.0.0"
+description = "Build a Standard 60-card deck and win a full Pokemon TCG game (vs random, player1, seed 1) via the indexed referee API/MCP."
+keywords = ["ptcg", "pokemon-tcg", "card-game", "strategy", "mcp", "indexed", "deck-building"]
+
+[metadata]
+difficulty = "medium"
+category = "game-playing"
+tags = ["ptcg-bench", "custom", "opponent-random", "player1", "deck-building"]
+
+[agent]
+timeout_sec = 1200.0
+user = "agent"
+
+[verifier]
+timeout_sec = 60.0
+user = "root"
+
+[environment]
+docker_image = "ptcg-bench-harbor:latest"
+network_mode = "public"
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
+
+[environment.env]
+PTCG_DECK1 = "custom"
+PTCG_DECK2 = "charizard_ex"
+PTCG_OPPONENT = "random"
+PTCG_AGENT_SIDE = "player1"
+PTCG_SEED = "1"
+PTCG_MAX_STEPS = "500"
+PTCG_AUTO_SINGLE_ACTION = "true"
+PTCG_DECK_BUILD_MODE = "true"
+PTCG_DECK_BUILD_TIMEOUT_SEC = "300.0"
+PTCG_MAX_DECK_SUBMISSIONS = "20"
+
+[environment.healthcheck]
+command = "curl -sf --noproxy '*' http://127.0.0.1:8765/health"
+interval_sec = 1.0
+timeout_sec = 5.0
+start_period_sec = 2.0
+start_interval_sec = 1.0
+retries = 15
+
+[[environment.mcp_servers]]
+name = "ptcg"
+transport = "streamable-http"
+url = "http://127.0.0.1:8765/mcp"

@@ -3,6 +3,7 @@ set -euo pipefail
 
 OUTCOME_FILE="/var/lib/ptcg/outcome.json"
 ACTION_LOG="/var/lib/ptcg/action_log.jsonl"
+AGENT_DECK="/var/lib/ptcg/agent_deck.txt"
 mkdir -p /logs/verifier
 
 if [ ! -f "$OUTCOME_FILE" ]; then
@@ -14,6 +15,9 @@ fi
 cp "$OUTCOME_FILE" /logs/verifier/outcome.json
 if [ -f "$ACTION_LOG" ]; then
   cp "$ACTION_LOG" /logs/verifier/action_log.jsonl
+fi
+if [ -f "$AGENT_DECK" ]; then
+  cp "$AGENT_DECK" /logs/verifier/agent_deck.txt
 fi
 
 python3 - <<'PY'
@@ -32,6 +36,10 @@ reward_payload = {
     "illegal_actions": int(outcome.get("illegal_actions", 0)),
     "legal_action_rate": float(outcome.get("legal_action_rate", 0.0)),
 }
+if outcome.get("deck_build_mode"):
+    reward_payload["deck_submitted"] = 1 if outcome.get("deck_submitted") else 0
+    reward_payload["invalid_deck_submissions"] = int(outcome.get("invalid_deck_submissions", 0))
+    reward_payload["deck_build_duration_sec"] = float(outcome.get("deck_build_duration_sec", 0.0))
 Path("/logs/verifier/reward.json").write_text(
     json.dumps(reward_payload, indent=2), encoding="utf-8"
 )

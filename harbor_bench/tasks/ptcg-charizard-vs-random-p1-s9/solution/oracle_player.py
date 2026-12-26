@@ -21,6 +21,40 @@ _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 _STRONG_ATTACKERS = {"Charizard ex", "Radiant Charizard", "Pidgeot ex"}
 _PIVOT_POKEMON = {"Cleffa", "Manaphy", "Pidgey", "Bidoof", "Jirachi", "Rotom V", "Lumineon V"}
 
+# Valid Standard 60-card deck submitted by Oracle when a task uses deck_building phase.
+_ORACLE_CUSTOM_DECK = """\
+3 Charmander PAF 007
+1 Charmander OBF 026
+1 Charmeleon PAF 008
+3 Charizard ex PAF 054
+2 Pidgey MEW 016
+2 Pidgeot ex OBF 164
+1 Radiant Charizard CRZ 020
+1 Bidoof CRZ 111
+1 Bibarel BRS 121
+1 Rotom V CRZ 045
+1 Lumineon V BRS 040
+1 Cleffa OBF 080
+1 Manaphy BRS 041
+1 Jirachi PAR 126
+4 Arven OBF 186
+3 Iono PAF 080
+2 Boss's Orders PAL 265
+1 Professor Turo's Scenario PAR 257
+4 Buddy-Buddy Poffin TEF 144
+4 Rare Candy PAF 089
+4 Ultra Ball PAF 091
+2 Super Rod PAL 188
+1 Counter Catcher PAR 160
+1 Lost Vacuum CRZ 135
+1 Prime Catcher TEF 157
+1 Forest Seal Stone SIT 156
+1 Defiance Band SVI 169
+1 Collapsed Stadium BRS 137
+2 Nest Ball PAF 084
+8 Fire Energy SVE 002
+"""
+
 
 def _req_once(method: str, path: str, payload: dict[str, Any] | None = None) -> tuple[int, dict[str, Any]]:
     url = os.environ.get("PTCG_REFEREE_URL", DEFAULT_BASE_URL).rstrip("/") + path
@@ -229,6 +263,15 @@ def _score_action(desc: str, payload: dict[str, Any]) -> float:
 
 def run_oracle() -> dict[str, Any]:
     state = _req("GET", "/api/state")
+    if (
+        state.get("phase") == "deck_building"
+        and not state.get("deck_submitted")
+        and not state.get("game_over")
+    ):
+        state = _req("POST", "/api/deck/submit", {"deck": _ORACLE_CUSTOM_DECK})
+        if not state.get("ok"):
+            print(f"Oracle deck submission error: {state.get('message')}", file=sys.stderr)
+            return state
     while not state.get("game_over"):
         actions = state.get("available_actions") or []
         if not actions:
