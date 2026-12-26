@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-22T05:55:48.766679+00:00",
+  "n_submissions": 3,
+  "n_verified_matches": 7,
+  "leaderboard": [
+    {
+      "rank": 1,
+      "agent_id": "oracle",
+      "mu": 1860.65,
+      "phi": 193.53,
+      "sigma": 0.06,
+      "wins": 5,
+      "losses": 0,
+      "draws": 0,
+      "games": 5,
+      "win_rate": 1.0,
+      "avg_prize_diff": 5.8,
+      "legal_action_rate": 1.0,
+      "avg_cost_usd": null
+    },
+    {
+      "rank": 2,
+      "agent_id": "cc-chat",
+      "mu": 1662.31,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0,
+      "games": 1,
+      "win_rate": 1.0,
+      "avg_prize_diff": 6.0,
+      "legal_action_rate": 1.0,
+      "avg_cost_usd": 4.4414
+    },
+    {
+      "rank": 3,
+      "agent_id": "bt2-chat",
+      "mu": 1662.31,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0,
+      "games": 1,
+      "win_rate": 1.0,
+      "avg_prize_diff": -3.0,
+      "legal_action_rate": 1.0,
+      "avg_cost_usd": 0.0688
+    },
+    {
+      "rank": 4,
+      "agent_id": "baseline:charizard_heuristic",
+      "mu": 1337.69,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "games": 1,
+      "win_rate": 0.0,
+      "avg_prize_diff": -5.0,
+      "legal_action_rate": 1.0,
+      "avg_cost_usd": null
+    },
+    {
+      "rank": 5,
+      "agent_id": "cc-reasoner",
+      "mu": 1337.69,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "games": 1,
+      "win_rate": 0.0,
+      "avg_prize_diff": -6.0,
+      "legal_action_rate": 1.0,
+      "avg_cost_usd": 1.9225
+    },
+    {
+      "rank": 6,
+      "agent_id": "bt2-reasoner",
+      "mu": 1337.69,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "games": 1,
+      "win_rate": 0.0,
+      "avg_prize_diff": 3.0,
+      "legal_action_rate": 1.0,
+      "avg_cost_usd": 0.4217
+    },
+    {
+      "rank": 7,
+      "agent_id": "baseline:random",
+      "mu": 1164.94,
+      "phi": 208.56,
+      "sigma": 0.06,
+      "wins": 0,
+      "losses": 4,
+      "draws": 0,
+      "games": 4,
+      "win_rate": 0.0,
+      "avg_prize_diff": -6.0,
+      "legal_action_rate": 1.0,
+      "avg_cost_usd": null
+    }
+  ],
+  "ratings": {
+    "oracle": {
+      "mu": 1860.65,
+      "phi": 193.53,
+      "sigma": 0.06,
+      "wins": 5,
+      "losses": 0,
+      "draws": 0
+    },
+    "cc-chat": {
+      "mu": 1662.31,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0
+    },
+    "bt2-chat": {
+      "mu": 1662.31,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0
+    },
+    "baseline:charizard_heuristic": {
+      "mu": 1337.69,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0
+    },
+    "cc-reasoner": {
+      "mu": 1337.69,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0
+    },
+    "bt2-reasoner": {
+      "mu": 1337.69,
+      "phi": 290.32,
+      "sigma": 0.06,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0
+    },
+    "baseline:random": {
+      "mu": 1164.94,
+      "phi": 208.56,
+      "sigma": 0.06,
+      "wins": 0,
+      "losses": 4,
+      "draws": 0
+    }
+  }
+}

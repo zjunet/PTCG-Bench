@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "submission_id": "2026-12-22_claude-code_deepseek_arena",
+  "submitted_at": "2026-12-22T05:55:30.929281+00:00",
+  "submitter": "ptcg-bench",
+  "mode": "arena",
+  "players": [
+    "cc-chat",
+    "cc-reasoner"
+  ],
+  "frozen_players": [],
+  "trajectory_url": null,
+  "notes": "Claude Code + DeepSeek MCP head-to-head Arena match (seed=5).",
+  "matches": [
+    {
+      "match_id": "m01_s5_ab",
+      "p1_label": "cc-chat",
+      "p2_label": "cc-reasoner",
+      "deck1": "charizard_ex",
+      "deck2": "charizard_ex",
+      "seed": 5,
+      "winner_label": "cc-chat",
+      "validity": "valid"
+    }
+  ]
+}

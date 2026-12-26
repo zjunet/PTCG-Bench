@@ -1,0 +1,21 @@
+# ptcg-charizard-vs-random-p1-s1
+
+## What the agent does
+Plays a full Pokemon TCG game as `player1` using `charizard_ex` against `random` (`charizard_ex`, seed `1`) via the indexed `ptcg` CLI or MCP server. See [instruction.md](instruction.md).
+
+## Environment
+- Image: `ptcg-bench-harbor:latest` (built from `harbor_bench/docker/Dockerfile`)
+- Privilege separation: Referee daemon runs as `root` (`/opt/ptcg-referee`, `/var/lib/ptcg` mode `0700`); evaluated agent runs as non-root `agent` user and interacts only through `http://127.0.0.1:8765` (`/api/*` via `ptcg` CLI, `/mcp` via MCP Streamable HTTP).
+- Timeout: `900s`
+
+## Verifier
+Runs as `root`, copies `/var/lib/ptcg/outcome.json`, `action_log.jsonl`, and (in deck-building mode) `agent_deck.txt` into `/logs/verifier/`, and writes `/logs/verifier/reward.json`.
+
+## Running
+```bash
+# Oracle verification
+harbor run -p harbor_bench/tasks/ptcg-charizard-vs-random-p1-s1 -a oracle
+
+# DeepSeek evaluation via Terminus-2
+env -u all_proxy -u ALL_PROXY harbor run -p harbor_bench/tasks/ptcg-charizard-vs-random-p1-s1 -a terminus-2 -m deepseek/deepseek-chat
+```

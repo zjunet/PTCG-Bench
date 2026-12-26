@@ -1,0 +1,103 @@
+name: PTCG-Bench Public Leaderboard
+
+on:
+  pull_request:
+    paths:
+      - "leaderboard/submissions/**"
+      - "leaderboard/generated/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "leaderboard/submissions/**"
+  workflow_dispatch:
+
+concurrency:
+  group: ptcg-leaderboard-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONHASHSEED: "0"
+
+jobs:
+  verify-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reject manual edits to leaderboard/generated/
+        run: |
+          if ! git cat-file -e "origin/${{ github.base_ref }}:leaderboard/generated/LEADERBOARD.md" 2>/dev/null; then
+            echo "Bootstrapping leaderboard/generated/ for the first time on ${{ github.base_ref }}; skipping manual-edit guard."
+            exit 0
+          fi
+          CHANGED_GEN=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- leaderboard/generated/)
+          if [ -n "$CHANGED_GEN" ]; then
+            echo "ERROR: Do not manually edit files under leaderboard/generated/."
+            echo "Only add your submission folder under leaderboard/submissions/<submission_id>/."
+            echo "CI automatically rebuilds leaderboard/generated/ after your PR is merged."
+            echo "$CHANGED_GEN"
+            exit 1
+          fi
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12 and install dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Deterministically replay-verify changed submissions
+        run: |
+          CHANGED_SUBS=$(git diff --name-only --diff-filter=ACMR origin/${{ github.base_ref }}...HEAD -- leaderboard/submissions/)
+          if [ -z "$CHANGED_SUBS" ]; then
+            echo "No submission files added or modified."
+            exit 0
+          fi
+          echo "Verifying changed submission files:"
+          echo "$CHANGED_SUBS"
+          uv run python -m ptcgbench.harbor.leaderboard_cli verify --changed-files $CHANGED_SUBS
+
+      - name: Dry-run global Glicko-2 leaderboard rebuild
+        run: |
+          uv run python -m ptcgbench.harbor.leaderboard_cli rebuild --skip-verify
+          cat leaderboard/generated/LEADERBOARD.md
+
+  rebuild-on-main:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12 and install dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Verify all submissions and rebuild global leaderboard
+        run: |
+          uv run python -m ptcgbench.harbor.leaderboard_cli verify --all
+          uv run python -m ptcgbench.harbor.leaderboard_cli rebuild --skip-verify
+
+      - name: Commit updated leaderboard/generated/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leaderboard/generated/
+          if git diff --cached --quiet; then
+            echo "Leaderboard artifacts are already up to date."
+            exit 0
+          fi
+          git commit -m "chore(leaderboard): rebuild global Glicko-2 ratings [skip ci]"
+          git push

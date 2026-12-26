@@ -41,6 +41,7 @@ recordings/
 # Benchmark and agent runtime artifacts
 bench_data/
 .ptcg/
+jobs/
 
 # Environment and local config
 .env
