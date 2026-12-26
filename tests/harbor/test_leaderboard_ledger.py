@@ -5,7 +5,6 @@ and the GitHub Public Leaderboard (pack, deterministic replay verify, rebuild).
 from __future__ import annotations
 
 import json
-import os
 import threading
 from pathlib import Path
 
@@ -15,7 +14,6 @@ from ptcg.core.enums import PlayerId
 
 from ptcgbench.bench.leaderboard import Leaderboard
 from ptcgbench.harbor.arena import (
-    PlayerSpec,
     build_match_plans,
     classify_match_validity,
     expand_env_vars,

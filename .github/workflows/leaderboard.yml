@@ -31,6 +31,10 @@ jobs:
 
       - name: Reject manual edits to leaderboard/generated/
         run: |
+          if ! git cat-file -e "origin/${{ github.base_ref }}:leaderboard/generated/LEADERBOARD.md" 2>/dev/null; then
+            echo "Bootstrapping leaderboard/generated/ for the first time on ${{ github.base_ref }}; skipping manual-edit guard."
+            exit 0
+          fi
           CHANGED_GEN=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- leaderboard/generated/)
           if [ -n "$CHANGED_GEN" ]; then
             echo "ERROR: Do not manually edit files under leaderboard/generated/."
